@@ -1,21 +1,120 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Uniwaffle Crypto Wallet | Hagos Alema Portfolio</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Deep-dive technical case study of Uniwaffle: Security-first Android Crypto Wallet featuring MPC secret sharing, native C++ JNI modules, and USB cold backup.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/main.css">
-  <script src="../js/app.js" defer></script>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniWaffle Crypto Wallet | Hagos Alema Portfolio</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Case study of UniWaffle: a multi-chain self-custody crypto wallet for Android with no seed phrase. Keys are split into secret shares bound to PIN, face, device and server. Architecture design and lead Android engineering by Hagos Alema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
+<link rel="stylesheet" href="../styles/main.css">
+<script src="../js/app.js" defer></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f9,#0f0f10);--card:light-dark(#fff,#1e1e22);--raised:light-dark(#f2f2f7,#151518);--line:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.1));--ink:light-dark(#000,#fff);--body:light-dark(#56565b,#a6a6a7);--body2:light-dark(#56565b,#a6a6a7);--mute:light-dark(#727276,#838385);--mint:light-dark(#4d2ced,#5d9bff);--fill:light-dark(#4d2ced,#5d9bff);--onfill:light-dark(#fff,#000);--soft:light-dark(rgba(173,157,255,.15),rgba(93,155,255,.2));--navbg:light-dark(rgba(246,246,249,.9),rgba(15,15,16,.88));--dash:light-dark(#c7c7c7,#313135);--glow:light-dark(rgba(77,44,237,.16),rgba(93,155,255,.2));--shadow:light-dark(rgba(45,41,62,.14),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Wanted Sans Variable","Wanted Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig b{font-family:"Wanted Sans Variable","Wanted Sans",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:700;letter-spacing:-.025em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.01em;max-width:22ch}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+a{color:var(--mint)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--body);max-width:60ch}
+.mute{color:var(--mute)}
+.kick{color:var(--mint);font-weight:600;font-size:15px;margin-bottom:12px}
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--glow),transparent 60%),var(--bg);padding-top:calc(clamp(32px,5vw,72px) + 80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{margin-bottom:18px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.meta div span{display:block;color:var(--mute);font-size:14px}
+.meta div b{font-weight:500}
+.phones{position:relative;aspect-ratio:1/1.16;max-width:620px;width:100%;margin-inline:auto}
+.phone{position:absolute;width:44%;aspect-ratio:1080/2400;border-radius:28px;border:6px solid #1b242e;background:#000;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone.a{left:2%;top:10%;transform:rotate(-6deg)}
+.phone.b{left:28%;top:0;z-index:2}
+.phone.c{left:54%;top:10%;transform:rotate(6deg)}
+.chip{left:50%;bottom:2%;transform:translateX(-50%);max-width:94%;text-align:center;position:absolute;z-index:3;background:var(--fill);color:var(--onfill);font:600 14px "Wanted Sans Variable",system-ui,sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.figs{background:var(--fill);color:var(--onfill)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+.fig b{display:block;font-size:clamp(34px,4vw,48px)}
+.fig span{font-size:15px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.two>div>p+p{margin-top:14px}
+.gaps{display:grid;gap:2px;border-radius:18px;overflow:hidden}
+.gaps div{background:var(--card);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.gaps b{font-weight:600}
+.gaps span{color:var(--mute);font-size:15px}
+.gaps div.ans{background:var(--soft)}
+.gaps div.ans span{color:var(--ink)}
+.alt{background:var(--card)}
+ul.own{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+ul.own li{padding:14px 16px;background:var(--raised);border-radius:14px}
+ul.own li b{display:block;font-weight:600}
+ul.own li span{color:var(--mute);font-size:15px}
+.note{margin-top:20px;padding:14px 16px;border:1px dashed var(--dash);border-radius:14px;color:var(--body);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.steps div{border-top:3px solid var(--line);padding-top:12px}
+.steps div.on{border-color:var(--mint)}
+.steps b{display:block;font-weight:700;font-size:15px;color:var(--mint)}
+.steps span{font-size:15px}
+figure{margin:32px 0 0}
+.dia{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.dia svg{display:block;width:100%;min-width:720px;height:auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:15px;margin-top:12px;max-width:70ch}
+.fold{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fold .tab{border-radius:22px;border:6px solid #1b242e;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cards h3{margin-bottom:8px}
+.cards p{color:var(--body2);font-size:15.5px}
+.cards small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+.hard{display:grid;gap:14px;margin-top:28px}
+.hard div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.hard h3{color:var(--ink)}
+.hard p{font-size:15.5px;color:var(--body2)}
+.hard p b{display:block;color:var(--mute);font-weight:500;font-size:14px;margin-bottom:4px}
+.status{margin-top:28px}
+.status>div{border-radius:18px;padding:22px}
+.status .ok{background:var(--soft)}
+.status h3{margin-bottom:12px}
+.status ul{margin:0;padding-left:20px;list-style:disc;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px;font-size:15.5px}
+.gp-badge{display:inline-block;margin:18px 0 0 -8px;line-height:0}
+.gp-badge img{height:72px;width:auto}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.links .pdf{margin-top:18px;font-weight:600}
+.keyart{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 30px 60px var(--shadow)}
+.keyart svg{display:block;width:100%;height:auto;color:var(--ink)}
+.cards div .tagline{display:block;margin-top:10px;color:var(--mute);font:500 12.5px "Fira Code",monospace}
+#built .cards{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
+.facts div{background:var(--raised);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:15px}
+@media(max-width:860px){
+ .hero .wrap,.two,.fold{grid-template-columns:minmax(0,1fr)}
+ .hard div{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:520px){.gaps div{grid-template-columns:minmax(0,1fr);gap:4px}.meta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.chip{white-space:normal;width:max-content;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 <body>
-  <!-- Header -->
+
+
+<!-- Header -->
   <header class="site-header" id="site-header">
     <div class="header-container">
       <a href="../index.html" class="logo" aria-label="Hagos Alema Home">
@@ -37,149 +136,195 @@
     </div>
   </header>
 
-  <main>
-    <!-- Project Detail Hero -->
-    <section class="project-detail-hero">
-      <div class="section-container">
-        <div class="project-badge-row">
-          <span class="badge-android">Android Native App</span>
-          <span class="tech-badge">MPC Secret Sharing</span>
-          <span class="tech-badge">C++ JNI</span>
-          <span class="tech-badge">EVM & Solana</span>
-        </div>
-        <h1 class="project-detail-title">Uniwaffle Crypto Wallet</h1>
-        <p class="project-detail-subtitle">
-          A security-first Android cryptocurrency wallet engineered with Multi-Party Computation (MPC) secret sharing, custom C++ cryptographic modules, external USB hardware cold backup, and biometric authentication.
-        </p>
+<section class="band hero" id="top"><div class="wrap">
+ <div>
+  <p class="kick">Case study · Android app · LTCware</p>
+  <h1>UniWaffle: a crypto wallet without a seed phrase</h1>
+  <p class="lede">A multi-chain self-custody wallet that never stores a private key in one piece. Each key is split into secret shares bound to the user's PIN, face, device and a server, so losing one factor can be recovered and stealing one is useless.</p>
+  <div class="meta">
+   <div><span>Role</span><b>Android engineer: architecture designer and lead contributor</b></div>
+   <div><span>Timeline</span><b>September 2022 to now, v0.2 to v1.0.8</b></div>
+   <div><span>Platform</span><b>Android 8+, phones and foldables, 5 languages</b></div>
+   <div><span>Stack</span><b>Kotlin, Jetpack Compose, Hilt, Room, Trust Wallet Core, C++/JNI, Firebase</b></div>
+  </div>
+  <div class="links">
+   <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.ltcware.uniwaffle" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="186" height="72"></a>
+   <a class="pdf" href="uniwaffle/Hagos_Alema_UniWaffle_Case_Study.pdf" target="_blank" rel="noopener">Download the PDF case study</a>
+  </div>
+ </div>
+ <div class="keyart">
+  <svg viewBox="0 0 520 500" role="img" aria-label="A private key is split on the device into four shares, PIN, face, device and server. Recovery shares are kept in Google Block Store, the cloud or a USB drive. The shares are combined on the device only to sign.">
+   <defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+   <g font-family="Wanted Sans Variable,system-ui,sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
+    <rect x="160" y="14" width="200" height="56" rx="14" fill="none" stroke="currentColor" stroke-dasharray="5 5" stroke-opacity=".6"/>
+    <text x="260" y="38" font-weight="600">Private key</text>
+    <text x="260" y="57" font-size="12" opacity=".7">never stored in one piece</text>
+    <line x1="260" y1="70" x2="260" y2="104" stroke="currentColor" stroke-opacity=".6" marker-end="url(#k)"/>
+    <rect x="110" y="108" width="300" height="50" rx="14" style="fill:var(--fill)"/>
+    <text x="260" y="130" font-weight="600" style="fill:var(--onfill)">Split on the device</text>
+    <text x="260" y="148" font-size="12" style="fill:var(--onfill)">Shamir secret sharing, C++ over JNI</text>
+    <g stroke="currentColor" stroke-opacity=".55" fill="none" marker-end="url(#k)">
+     <path d="M180 158 C180 178 75 180 75 200"/><path d="M230 158 C230 182 200 184 200 200"/><path d="M290 158 C290 182 320 184 320 200"/><path d="M340 158 C340 178 445 180 445 200"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-opacity=".6">
+     <rect x="14" y="204" width="122" height="74" rx="12"/><rect x="139" y="204" width="122" height="74" rx="12"/><rect x="264" y="204" width="122" height="74" rx="12"/><rect x="389" y="204" width="122" height="74" rx="12"/>
+    </g>
+    <text x="75" y="236" font-weight="600">PIN</text><text x="75" y="256" font-size="12" opacity=".7">you know it</text>
+    <text x="200" y="236" font-weight="600">Face</text><text x="200" y="256" font-size="12" opacity=".7">on-device liveness</text>
+    <text x="325" y="236" font-weight="600">Device</text><text x="325" y="256" font-size="12" opacity=".7">you hold it</text>
+    <text x="450" y="236" font-weight="600">Server</text><text x="450" y="256" font-size="12" opacity=".7">held server-side</text>
+    <rect x="14" y="306" width="497" height="82" rx="14" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="6 6"/>
+    <text x="262" y="330" font-weight="600">Recovery shares</text>
+    <g font-size="13">
+     <rect x="34" y="344" width="146" height="30" rx="15" fill="currentColor" fill-opacity=".08"/><text x="107" y="364">Google Block Store</text>
+     <rect x="190" y="344" width="146" height="30" rx="15" fill="currentColor" fill-opacity=".08"/><text x="263" y="364">Encrypted cloud</text>
+     <rect x="346" y="344" width="146" height="30" rx="15" fill="currentColor" fill-opacity=".08"/><text x="419" y="364">USB cold storage</text>
+    </g>
+    <line x1="260" y1="388" x2="260" y2="420" stroke="currentColor" stroke-opacity=".6" marker-end="url(#k)"/>
+    <rect x="110" y="424" width="300" height="56" rx="14" fill="none" style="stroke:var(--mint)" stroke-width="2"/>
+    <text x="260" y="448" font-weight="600" style="fill:var(--mint)">Combined on the device to sign</text>
+    <text x="260" y="467" font-size="12" opacity=".7">a stolen share on its own is useless</text>
+   </g>
+  </svg>
+ </div>
+</div></section>
 
-        <!-- Project Metadata Grid -->
-        <div class="project-meta-grid">
-          <div class="meta-card">
-            <div class="meta-label">My Role</div>
-            <div class="meta-value">Lead Android Developer</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Timeline</div>
-            <div class="meta-value">2021.11 – Present</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Organization</div>
-            <div class="meta-value">LTCWare (Hanyang Univ)</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Core Tech</div>
-            <div class="meta-value">Kotlin, C++, TrustWalletCore</div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="band figs" aria-label="Key figures"><div class="wrap">
+ <div class="fig"><b>1,621</b><span>commits by me, 40% of the project</span></div>
+ <div class="fig"><b>19</b><span>Gradle modules in an architecture I designed</span></div>
+ <div class="fig"><b>203K</b><span>lines of Kotlin</span></div>
+ <div class="fig"><b>15</b><span>blockchains, incl. Bitcoin, Ethereum, Solana, Sui, Tron</span></div>
+ <div class="fig"><b>~300</b><span>single-purpose use cases</span></div>
+ <div class="fig"><b>4 yrs</b><span>from v0.2 to the v1.0.x line on Google Play</span></div>
+</div></section>
 
-    <!-- Deep-Dive Details Section -->
-    <section class="project-section-block">
-      <div class="section-container">
-        <h2 class="section-title">Technical Highlights & Architecture</h2>
-        <p class="section-desc">
-          Uniwaffle eliminates single points of failure in private key management by replacing raw seed phrases with threshold cryptographic key splitting.
-        </p>
+<section class="band" id="problem"><div class="wrap two">
+ <div>
+  <p class="kick">The problem</p>
+  <h2>A seed phrase is one point of failure for both loss and theft</h2>
+  <p class="lede" style="margin-top:18px">Self-custody wallets put the whole private key behind 12 or 24 words. Most people are not equipped to keep them safe, and the alternatives ask them to trust someone else.</p>
+ </div>
+ <div class="gaps">
+  <div><b>Lose the phrase</b><span>The funds are gone. There is no one to call.</span></div>
+  <div><b>Someone finds it</b><span>The funds are stolen, from anywhere in the world.</span></div>
+  <div><b>Custodial wallets</b><span>The exchange holds the key, so the user is trusting a company, not holding their own assets.</span></div>
+  <div class="ans"><b>UniWaffle's answer</b><span>Split the key and bind each share to a different factor: something you know, something you are and something you have. One lost factor can be recovered, and one stolen factor is useless.</span></div>
+ </div>
+</div></section>
 
-        <div class="tech-highlight-grid">
-          <div class="tech-highlight-card">
-            <h3>Native C++ MPC Key Splitting</h3>
-            <p>
-              Engineered high-speed C++ cryptographic algorithm implementing Shamir's Secret Sharing (t-of-n threshold) integrated directly into Kotlin using Android NDK and JNI.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">C++17</span>
-              <span class="tech-badge">JNI</span>
-              <span class="tech-badge">NDK</span>
-            </div>
-          </div>
+<section class="band alt" id="role"><div class="wrap two">
+ <div>
+  <p class="kick">My role</p>
+  <h2>I designed the architecture and built most of the wallet</h2>
+  <p class="lede" style="margin-top:18px">I joined in September 2022, before v0.2, and have been the project's most active engineer since, on a team of about four Android engineers.</p>
+  <p class="note">Figures come from the project's git history as of December 2026: 4,006 commits across all branches, 1,621 of them mine. More than 250 of my commits reference Jira tickets, and changes go through Bitbucket pull requests.</p>
+ </div>
+ <div>
+  <ul class="own">
+   <li><b>Architecture</b><span>Designed the multi-module clean architecture the whole team builds on, and grew it as the product grew.</span></li>
+   <li><b>Wallet and Web3</b><span>Signing and transfers for Bitcoin, Ethereum, Solana, Sui and Tron; WalletConnect v2 and Sign-In with Ethereum.</span></li>
+   <li><b>Security</b><span>Key management and recovery, Smart Backup on Block Store, on-device face liveness, App Check with Play Integrity.</span></li>
+   <li><b>UI</b><span>Main author of the design system module used by every screen, and much of the Compose UI.</span></li>
+   <li><b>Release</b><span>Bitbucket Pipelines and fastlane for signed builds, the v1.0.x release line, crash triage and store compliance.</span></li>
+  </ul>
+ </div>
+</div>
+<div class="wrap steps" aria-label="Timeline">
+ <div class="on"><b>2022</b><span>Joined, crypto import and asset management, shipped v0.2</span></div>
+ <div class="on"><b>2023</b><span>v0.3 to v0.5: send pipeline and Bitcoin, more chains</span></div>
+ <div class="on"><b>2024</b><span>v0.6 to v0.7: WalletConnect, Solana NFTs, native Tron signing</span></div>
+ <div class="on"><b>2025</b><span>v0.8 to v0.9: Sui, stablecoin account, cloud recovery</span></div>
+ <div class="on"><b>2026</b><span>v1.0.0 to v1.0.8: cold storage, liveness, Navigation 3, Smart Backup</span></div>
+</div>
+</section>
 
-          <div class="tech-highlight-card">
-            <h3>USB Hardware Cold Storage</h3>
-            <p>
-              Developed OTG USB hardware communication layer using libusb to write encrypted secret key shares onto physical USB tokens for offline cold recovery.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">libusb</span>
-              <span class="tech-badge">Android OTG</span>
-              <span class="tech-badge">Cold Storage</span>
-            </div>
-          </div>
+<section class="band" id="architecture"><div class="wrap">
+ <div class="two">
+ <div>
+  <p class="kick">Architecture</p>
+  <h2>Security-critical code gets a module of its own</h2>
+ </div>
+ <div>
+  <p class="lede">I designed the app's clean architecture across 19 Gradle modules. Domain modules are pure Kotlin, with entities, repository interfaces and about 300 single-purpose use cases on a shared base class. Data modules implement those interfaces and are bound with Hilt. The UI is entirely Jetpack Compose, with Coroutines and Flow from the database to the screen.</p>
+  <p style="margin-top:14px" class="mute">Secret sharing, the native face module, the wallet core and USB storage each live in their own module, so each can change, be reviewed and be tested on its own, and a new chain or recovery method doesn't touch the others. Over time I moved the build to the Kotlin DSL, added the design system, USB and Navigation 3 compatibility modules, and removed modules the app no longer needed.</p>
+ </div>
+ </div>
+ <figure>
+  <div class="dia">
+   <svg viewBox="0 0 760 430" role="img" aria-label="Four layers. Presentation: app and designsystem. Domain: crypto, keymanagement, secretsharing, bio, access, user, securechatting, common and two app-domain modules. Data: datasource, walletcore, secretshare, bioinfo in C++, usblib and cold storage. External: Trust Wallet Core, Reown WalletKit, Firebase, dlib, CameraX and ML Kit, chain RPC.">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-size="13" fill="currentColor" font-family="Wanted Sans Variable,system-ui,sans-serif">
+     <g font-size="12" font-weight="600" opacity=".7" letter-spacing=".06em"><text x="16" y="52">PRESENTATION</text><text x="16" y="152">DOMAIN</text><text x="16" y="262">DATA</text><text x="16" y="372">EXTERNAL</text></g>
+     <g fill="none" stroke="currentColor" stroke-opacity=".5">
+      <rect x="140" y="22" width="604" height="50" rx="12"/>
+      <rect x="140" y="110" width="604" height="80" rx="12"/>
+      <rect x="140" y="226" width="604" height="72" rx="12" stroke-opacity="0"/>
+      <rect x="140" y="338" width="604" height="72" rx="12" stroke-dasharray="6 6" stroke-opacity=".35"/>
+     </g>
+     <rect x="140" y="226" width="604" height="72" rx="12" fill="none" style="stroke:var(--mint)" stroke-width="1.5"/>
+     <text x="442" y="52" text-anchor="middle">:app (Compose screens, ViewModels, StateFlow)  ·  :designsystem</text>
+     <text x="442" y="140" text-anchor="middle">:domain:crypto · :domain:keymanagement · :domain:secretsharing</text>
+     <text x="442" y="161" text-anchor="middle">:domain:bio · :domain:access · :domain:user · :domain:securechatting</text>
+     <text x="442" y="181" text-anchor="middle" opacity=".75">:domain:common · :appdomain:access · :appdomain:coldstorage   (pure Kotlin)</text>
+     <text x="442" y="254" text-anchor="middle">:data:datasource (Room, Retrofit) · :data:walletcore · :data:secretshare</text>
+     <text x="442" y="276" text-anchor="middle">:data:bioinfo (C++/JNI) · :appdata:usblib · :appdata:coldstorage · :appdata:datasource</text>
+     <text x="442" y="366" text-anchor="middle" opacity=".85">Trust Wallet Core · Reown WalletKit · Firebase (Auth, Firestore, FCM, App Check)</text>
+     <text x="442" y="388" text-anchor="middle" opacity=".85">dlib · CameraX + ML Kit · Google Block Store · chain RPC and indexers</text>
+     <g stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar2)"><line x1="442" y1="72" x2="442" y2="107"/><line x1="442" y1="223" x2="442" y2="193"/><line x1="442" y1="298" x2="442" y2="335"/></g>
+     <text x="452" y="94" font-size="12" opacity=".7">calls use cases</text>
+     <text x="452" y="214" font-size="12" opacity=".7">implements repository interfaces (Hilt)</text>
+    </g>
+   </svg>
+  </div>
+  <figcaption>The domain layer depends on nothing: the UI calls into it, and the data layer implements its interfaces. Native C++ sits behind data modules only.</figcaption>
+ </figure>
+</div></section>
 
-          <div class="tech-highlight-card">
-            <h3>Biometric & Face Auth</h3>
-            <p>
-              Integrated Dlib computer vision for biometric face verification alongside Android Keystore hardware-backed encryption prior to signing key assembly.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">Dlib</span>
-              <span class="tech-badge">Android Keystore</span>
-              <span class="tech-badge">Biometrics</span>
-            </div>
-          </div>
+<section class="band alt" id="built"><div class="wrap">
+ <p class="kick">What I built</p>
+ <h2>From the key on the device to the dApp in the browser</h2>
+ <div class="cards">
+  <div><h3>Multi-chain transaction engine</h3><p>Per-chain sign and transfer use cases behind one shared transfer base, for Bitcoin's UTXOs, Ethereum and Tron's secp256k1 and Solana and Sui's Ed25519. I refactored the send pipeline, added native Tron signing and co-built Sui and NFT support.</p><span class="tagline">Trust Wallet Core · Coroutines · Paging 3 · Room</span></div>
+  <div><h3>Key management and recovery</h3><p>Main author of the key-management domain and the cold-storage feature: share creation, reset, single- and multi-share recovery, cloud recovery, and USB export and recovery on a USB mass-storage library with GPT support.</p><span class="tagline">Secret sharing · Android USB host · Hilt</span></div>
+  <div><h3>Smart Backup on Block Store</h3><p>Encrypted shares backed up to Google Block Store, with the cloud copy end-to-end encrypted. A background refresher rewrites the backup when the shares on the device change, and recovery runs through email and phone verification, a new PIN and face.</p><span class="tagline">Google Block Store · end-to-end encryption · Hilt</span></div>
+  <div><h3>On-device face liveness</h3><p>dlib through a C++ and JNI wrapper built with CMake. Randomized head-pose challenges with gesture animations and a 2-of-3 frame vote resist photos and replays.</p><span class="tagline">C++ · JNI · CMake · NDK · CameraX · ML Kit</span></div>
+  <div><h3>WalletConnect and One-Click Auth</h3><p>WalletConnect v2 pairing, sessions and signing requests, and the Sign-In with Ethereum approval flow, plus the in-app dApp browser. Requests wait until the PIN screen is cleared, and signing keys never travel through navigation routes.</p><span class="tagline">Reown WalletKit · SIWE (EIP-4361) · WebView</span></div>
+  <div><h3>Platform and release</h3><p>Navigation 3, AGP 9 and Gradle 9.6, 16 KB page-size support, Firebase App Check with Play Integrity, a Remote Config force update, and Bitbucket Pipelines with fastlane for signed releases up to v1.0.8.</p><span class="tagline">AGP 9 · NDK 29 · R8 · fastlane · Crashlytics</span></div>
+ </div>
+</div></section>
 
-          <div class="tech-highlight-card">
-            <h3>Multi-Chain Transaction Engine</h3>
-            <p>
-              Integrated Trust Wallet Core SDK for cross-chain transaction formatting, support for ERC-20, SPL tokens, EVM networks, and Solana blockchains.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">TrustWalletCore</span>
-              <span class="tech-badge">EVM</span>
-              <span class="tech-badge">Solana</span>
-            </div>
-          </div>
-        </div>
+<section class="band" id="hard"><div class="wrap">
+ <p class="kick">Hard parts</p>
+ <h2>Problems that only show up on a live product</h2>
+ <div class="hard">
+  <div><h3>Navigation 3 without a rewrite</h3><p><b>Problem</b>Moving a large app to Navigation 3 at once would freeze feature work and touch every screen.</p><p><b>Fix</b>A compatibility module that keeps the Navigation 2 API on top of Navigation 3, so screens moved to typed keys one at a time while releases kept shipping.</p></div>
+  <div><h3>Face checks on mid-range phones</h3><p><b>Problem</b>The face model was large and slow, and a native failure could take down the whole app process.</p><p><b>Fix</b>Switch from dlib's 68-point to its 5-point landmark model to cut size and latency, and return native failures to Kotlin as recoverable errors.</p></div>
+  <div><h3>A backup that goes stale</h3><p><b>Problem</b>After a share reset, the Block Store backup no longer matched the shares on the device, and comparing encrypted text can't tell whether the shares really changed.</p><p><b>Fix</b>A refresher that compares the shares themselves and rewrites the backup automatically, and only asks the user to back up again if that fails.</p></div>
+  <div><h3>Secrets in the wrong places</h3><p><b>Problem</b>Share values and decrypted backups could appear in debug logs, a signing key was passed through a navigation route, and WalletConnect requests could show above the PIN lock.</p><p><b>Fix</b>Remove secrets from logs and routes, lock the app after process death, and hold dApp requests until the user has unlocked.</p></div>
+  <div><h3>16 KB pages on Android 15</h3><p><b>Problem</b>Devices with 16 KB memory pages can't load native libraries aligned for 4 KB, and the app ships C++ for face recognition.</p><p><b>Fix</b>Rebuild the native face module with 16 KB-aligned libraries so it loads on these devices.</p></div>
+ </div>
+</div></section>
 
-        <!-- Code Preview Box -->
-        <div class="architecture-box">
-          <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--text-primary);">Native JNI Module (SecretSharing.cpp)</h3>
-          <div class="hero-mock-code" style="max-width: 100%;">
-            <div class="code-header">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="file-name">SecretSharing.cpp</span>
-            </div>
-            <pre class="code-body"><code><span class="k">extern</span> <span class="n">"C"</span>
-<span class="t">JNIEXPORT</span> <span class="t">jobjectArray</span> <span class="t">JNICALL</span>
-<span class="nc">Java_com_wallet_MpcCore_splitSecret</span><span class="p">(</span>
-    <span class="t">JNIEnv</span>* <span class="py">env</span>, <span class="t">jobject</span> <span class="py">thiz</span>,
-    <span class="t">jbyteArray</span> <span class="py">secret</span>, <span class="t">jint</span> <span class="py">n</span>, <span class="t">jint</span> <span class="py">t</span>
-<span class="p">) {</span>
-    <span class="c">// Perform Galois Field GF(2^8) polynomial secret splitting</span>
-    <span class="t">std::vector</span>&lt;<span class="t">Share</span>&gt; <span class="py">shares</span> = <span class="nc">ShamirMPC</span>::<span class="py">split</span>(<span class="py">secretData</span>, <span class="py">n</span>, <span class="py">t</span>);
-    <span class="k">return</span> <span class="nc">JniUtils</span>::<span class="py">toJavaShareArray</span>(<span class="py">env</span>, <span class="py">shares</span>);
-<span class="p">}</span></code></pre>
-          </div>
-        </div>
+<section class="band alt" id="status"><div class="wrap">
+ <p class="kick">Status</p>
+ <h2>Live on Google Play, at v1.0.8</h2>
+ <p class="lede" style="margin-top:18px">UniWaffle is built by LTCware. It is available in Korean, English, Spanish, Japanese and Simplified Chinese.</p>
+ <div class="status">
+  <div class="ok"><h3>Shipped</h3><ul>
+   <li>Crypto, stablecoin and NFT accounts across 15 blockchains</li>
+   <li>Seedless keys: PIN, face, device and server shares</li>
+   <li>Recovery from Block Store, the cloud, a USB drive or a mnemonic</li>
+   <li>WalletConnect v2, One-Click Auth and a dApp browser</li>
+   <li>Secure chat backed by Firestore</li>
+   <li>Layouts for foldables and large screens</li>
+  </ul></div>
+ </div>
+</div></section>
 
-        <!-- Key Metrics -->
-        <div class="metrics-grid">
-          <div class="metric-box">
-            <div class="metric-number">2-of-3</div>
-            <div class="metric-label">MPC Threshold Scheme</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-number">0.02s</div>
-            <div class="metric-label">Native Key Splitting Speed</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-number">100%</div>
-            <div class="metric-label">Zero Seed Phrase Risk</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<footer class="band"><div class="wrap">
+ <span>UniWaffle · Kotlin · Jetpack Compose · Android<br><small>Google Play and the Google Play logo are trademarks of Google LLC.</small></span>
+ <span><a href="uniwaffle/Hagos_Alema_UniWaffle_Case_Study.pdf" target="_blank" rel="noopener">PDF case study</a> · <a href="https://play.google.com/store/apps/details?id=com.ltcware.uniwaffle" target="_blank" rel="noopener">Google Play</a></span>
+</div></footer>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="section-container footer-content">
-      <p class="copyright">&copy; 2026 Hagos Alema. All rights reserved.</p>
-      <a href="../index.html#projects" class="back-link">Back to Portfolio</a>
-    </div>
-  </footer>
 </body>
 </html>

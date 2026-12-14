@@ -7,12 +7,12 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Portfolio of Hagos Alema, a Senior Android Engineer & Blockchain Developer specializing in Jetpack Compose, Kotlin, secure MPC crypto wallets, and decentralized applications (DApps).">
-  <meta name="keywords" content="Hagos Alema, Android Engineer, Kotlin, Jetpack Compose, Crypto Wallet, MPC, Secret Sharing, Blockchain Developer, Solidity, Seoul National University">
+  <meta name="description" content="Portfolio of Hagos Alema, a Senior Android Engineer & Blockchain Developer specializing in Jetpack Compose, Kotlin, seedless crypto wallets, and decentralized applications (DApps).">
+  <meta name="keywords" content="Hagos Alema, Android Engineer, Kotlin, Jetpack Compose, Crypto Wallet, Threshold Secret Sharing, Web3, Blockchain Developer, Solidity, Seoul National University">
   
   <!-- Open Graph -->
   <meta property="og:title" content="Hagos Alema | Android Specialist & Blockchain Developer">
-  <meta property="og:description" content="Discover premium Android architectures, secure MPC wallets, and full-stack DApps. SNU M.Sc graduate with 6+ years of experience.">
+  <meta property="og:description" content="Discover premium Android architectures, seedless crypto wallets, and full-stack DApps. SNU M.Sc graduate with 6+ years of experience.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hagosalema.dev">
   
@@ -136,16 +136,18 @@
               <span class="dot red"></span>
               <span class="dot yellow"></span>
               <span class="dot green"></span>
-              <span class="file-name">SecretSharing.cpp</span>
+              <span class="file-name">UniSecretShareInf.kt</span>
             </div>
-            <pre class="code-body"><code><span class="k">extern</span> <span class="n">"C"</span>
-<span class="t">JNIEXPORT</span> <span class="t">jobjectArray</span> <span class="t">JNICALL</span>
-<span class="nc">Java_com_wallet_MpcCore_splitSecret</span><span class="p">(</span>
-    <span class="t">JNIEnv</span>* <span class="py">env</span>, <span class="t">jobject</span> <span class="py">thiz</span>,
-    <span class="t">jbyteArray</span> <span class="py">secret</span>, <span class="t">jint</span> <span class="py">n</span>, <span class="t">jint</span> <span class="py">t</span>
-<span class="p">) {</span>
-    <span class="k">auto</span> <span class="py">shares</span> = <span class="t">MpcCrypto::generateShares</span><span class="p">(</span><span class="py">secret</span>, <span class="py">n</span>, <span class="py">t</span><span class="p">);</span>
-    <span class="k">return</span> <span class="t">MpcJni::convertToJniArray</span><span class="p">(</span><span class="py">env</span>, <span class="py">shares</span><span class="p">);</span>
+            <pre class="code-body"><code><span class="p">// :data:secretshare, C++ via JNI</span>
+<span class="k">interface</span> <span class="nc">UniSecretShareInf</span> <span class="p">{</span>
+    <span class="k">fun</span> <span class="py">split</span><span class="p">(</span>
+        <span class="py">required</span>: <span class="t">Int</span>,
+        <span class="py">total</span>: <span class="t">Int</span>,
+        <span class="py">xValues</span>: <span class="t">List</span>&lt;<span class="t">String</span>&gt;,
+        <span class="py">secretKey</span>: <span class="t">String</span>,
+    <span class="p">)</span>: <span class="t">List</span>&lt;<span class="t">String</span>&gt;
+
+    <span class="p">// combine() rebuilds the key</span>
 <span class="p">}</span></code></pre>
           </div>
         </div>
@@ -172,7 +174,7 @@
               <li>Kotlin & Java</li>
               <li>Jetpack Compose & XML</li>
               <li>C / C++ Native Modules (JNI)</li>
-              <li>MPC-Based Cryptography</li>
+              <li>Threshold Secret Sharing</li>
               <li>Clean Architecture & MVVM</li>
               <li>Room, Flow, Coroutines</li>
               <li>Trust Wallet Core & usblib</li>
@@ -271,7 +273,7 @@
             </div>
             <div class="project-body">
               <h4 class="project-title">Uniwaffle</h4>
-              <p class="project-text">Security-first crypto wallet utilizing MPC (Multi-Party Computation) and Secret Sharing algorithms. Features external USB backup and custom face authentication.</p>
+              <p class="project-text">Multi-chain crypto wallet with no seed phrase: each key is split into secret shares bound to PIN, face, device and server. I designed its 19-module architecture and built its signing, recovery and face liveness.</p>
             </div>
             <div class="project-footer">
               <a href="projects/uniwaffle.html" class="btn btn-sm btn-outline">View Case Study &rarr;</a>
@@ -626,7 +628,7 @@
                         <li>Smart Contract Engineering</li>
                       </ul>
                       <h6>Expertise</h6>
-                      <p>MPC cryptography, hardware integration (USB cold backup), reactive programming (Kotlin Flow, RxJava), and on-device ML (ML Kit, MediaPipe).</p>
+                      <p>Threshold secret sharing, hardware integration (USB cold backup), reactive programming (Kotlin Flow, RxJava), and on-device ML (ML Kit, MediaPipe).</p>
                     </div>
                   </div>
                 </div>
@@ -741,7 +743,7 @@ fun Greeting() {
             <div class="timeline-content">
               <h4>Android Engineer - Crypto Wallet</h4>
               <h5 class="timeline-company">Hanyang University - LTCWare, Seoul, South Korea</h5>
-              <p>Specializing in Jetpack Compose, modular architecture, and secure MPC-based secret sharing. Built C++ native modules splitting mnemonics into multiple shares. Integrated Trust Wallet Core for multi-chain signing (EVM and Solana). Implemented low-level external USB storage read/write in C for cold storage. Managed Room DB caching and schema migrations.</p>
+              <p>Designed the 19-module clean architecture of UniWaffle, a seedless multi-chain crypto wallet, and lead its development (1,621 commits, 40% of the project). Built signing for Bitcoin, Ethereum, Solana, Sui and Tron with Trust Wallet Core, secret-share key management with recovery from Google Block Store, the cloud and USB cold storage, on-device face liveness in C++ over JNI, and WalletConnect v2 with Sign-In with Ethereum. Moved the app to Navigation 3 and AGP 9 and run releases with Bitbucket Pipelines and fastlane.</p>
             </div>
           </div>
 
@@ -837,7 +839,7 @@ fun Greeting() {
           <div class="skills-card" style="padding: 2rem; border-radius: var(--radius-md);">
             <h5 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 0.2rem;">Prof. MinSu Yu (유민수)</h5>
             <p style="font-size: 0.85rem; color: var(--accent-purple); font-weight: 500; margin-bottom: 0.8rem;">CEO at LTCware Inc. / Hanyang University Prof.</p>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.2rem;">Supervised my work on Uniwaffle MPC crypto wallet core and native C++ integrations.</p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.2rem;">Supervised my work on Uniwaffle secret-sharing crypto wallet core and native C++ integrations.</p>
             <div class="ref-contact" style="font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.3rem;">
               <span><strong>Phone:</strong> +82-2-2220-1737</span>
               <span><strong>Email:</strong> msryu@hanyang.ac.kr</span>
@@ -875,7 +877,7 @@ fun Greeting() {
         <div class="contact-info-panel">
           <h2 class="section-subtitle">Let's Connect</h2>
           <h3 class="section-title">Start a Conversation</h3>
-          <p class="section-desc">If you have technical inquiries regarding MPC wallets, DApp smart contracts, or consulting opportunities, reach out directly.</p>
+          <p class="section-desc">If you have technical inquiries regarding crypto wallets, DApp smart contracts, or consulting opportunities, reach out directly.</p>
           
           <div class="contact-details">
             <div class="contact-item">
