@@ -1,18 +1,121 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PulseCheck — Camera Pulse & HRV Signal Engine | Hagos Alema Portfolio</title>
-  <meta name="description" content="Technical case study of PulseCheck: Zero-network, privacy-first Android app measuring Heart-Rate Variability (HRV) using phone camera rPPG, zero-phase signal filtering, and Clean Architecture.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/main.css">
-  <script src="../js/app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseCheck — Camera Pulse & HRV Signal Engine | Hagos Alema Portfolio</title>
+<meta name="description" content="Technical case study of PulseCheck: a zero-network, privacy-first Android app measuring Heart-Rate Variability (HRV) through the phone camera, with zero-phase signal filtering, sub-sample peak fitting and Clean Architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/main.css">
+<script src="../js/app.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8f4,#14181a);--card:light-dark(#fff,#1e2428);--ink:light-dark(#1e2a32,#f2f0ea);--mute:light-dark(#5d6872,#9ba3aa);
+--line:light-dark(#e7e2d9,#2a3034);--teal:light-dark(#3e7c74,#5fb2a3);--tealbg:light-dark(#e8f2ef,#1c3430);--coral:light-dark(#d4513a,#ff8268);
+--night:#121a1b;--nightink:#f2f0ea;--nightmute:#a3adb3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Pretendard,"Pretendard Variable",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band img,.band svg{max-width:100%;display:block}.band img{height:auto}
+main a,footer a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.6vw,42px);max-width:22ch}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+p{margin:.8em 0 0;max-width:66ch}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--mute)}
+.kick{color:var(--teal);font-weight:700;font-size:15px;margin-bottom:12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}
+
+/* site header from the portfolio stylesheet; this page clears it */
+body{padding-top:80px}
+.site-header{font-family:var(--font-sans)}
+/* hero: night band in both themes, as the app's measuring screen is */
+.hero{background:radial-gradient(120% 90% at 80% 20%,#1d2f2d 0%,var(--night) 60%);color:var(--nightink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .lede{color:var(--nightmute);max-width:34ch}
+.hero h1 span{display:block;font-size:.42em;font-weight:600;color:#ff8268;letter-spacing:-.01em;margin-top:14px;line-height:1.2}
+.trace{width:100%;height:70px;margin:22px 0 4px}
+.trace path{fill:none;stroke:#ff8268;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;animation:draw 3.2s linear infinite}
+@keyframes draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dasharray:none}}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin-top:28px;padding-top:24px;border-top:1px solid #2b3638}
+.meta dt{font-size:13px;color:var(--nightmute)}.meta dd{margin:2px 0 0;font-weight:600;font-size:15px;line-height:1.4}
+.phone{justify-self:center;width:min(300px,100%);border-radius:34px;padding:10px;background:#0b0f10;box-shadow:0 0 0 1px #2e3a3c,0 30px 80px -20px #000,0 0 120px -30px #ff826855}
+.phone img{border-radius:26px;width:100%}
+
+/* theme-matched screenshots */
+.d{display:none}
+@media(prefers-color-scheme:dark){.d{display:block}.l{display:none}}
+:root[data-theme=light] .d{display:none}:root[data-theme=light] .l{display:block}
+:root[data-theme=dark] .d{display:block}:root[data-theme=dark] .l{display:none}
+
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-block:1px solid var(--line)}
+.figs div{padding:28px 22px 26px 0}
+.figs strong{display:block;font-size:clamp(36px,4.4vw,52px);line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--teal)}
+.figs div:first-child strong{color:var(--coral)}
+.figs span{display:block;margin-top:10px;font-size:15px;color:var(--mute);line-height:1.4;max-width:22ch}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.rows{margin-top:28px;display:grid;gap:0;border-top:2px solid var(--ink)}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:700}.rows p{margin:0;color:var(--mute)}
+
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.wide{overflow-x:auto;margin-top:32px}
+.wide svg{min-width:760px;width:100%;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.cards article{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.alt .cards article{background:var(--bg)}
+.cards p{font-size:16px;color:var(--mute);margin-top:8px}
+.cards em{font-style:normal;color:var(--coral);font-weight:700}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--mute);margin-top:10px;max-width:60ch}
+#peak{width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:18px}
+
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);margin-top:32px}
+.shots figure img{border-radius:22px;border:1px solid var(--line)}
+.shots h3{margin-top:14px;font-size:18px}
+.shots p{font-size:15px;color:var(--mute);margin-top:4px}
+.small{font-size:14px;color:var(--mute)}
+
+pre{white-space:pre;word-break:normal;overflow-wrap:normal;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.55;overflow-x:auto;margin:20px 0 0}
+.fail{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.fail img{border-radius:22px;border:1px solid var(--line);max-width:280px;width:100%}
+
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.steps i{width:10px;height:10px;border-radius:50%;background:var(--teal);margin-top:8px}
+.steps b{display:block}.steps span{color:var(--mute);font-size:15px}
+
+.story{border-left:3px solid var(--coral);padding:4px 0 4px 20px;margin-top:28px}
+.story h3{color:var(--coral)}
+
+.open{background:var(--tealbg)}
+.open ul{margin:18px 0 0;padding-left:20px;max-width:66ch;list-style:disc}.open li{margin-top:8px}
+footer{background:var(--night);color:var(--nightmute);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer a{color:#5fb2a3}footer strong{color:var(--nightink)}
+
+@media(max-width:820px){
+ .hero .in,.two,.fail{grid-template-columns:minmax(0,1fr)}
+ .phone{width:min(240px,70%)}
+ .rows div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .shots figure{scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
-  <!-- Header -->
+
+<!-- Header -->
   <header class="site-header" id="site-header">
     <div class="header-container">
       <a href="../index.html" class="logo" aria-label="Hagos Alema Home">
@@ -34,160 +137,288 @@
     </div>
   </header>
 
-  <main>
-    <!-- Project Detail Hero -->
-    <section class="project-detail-hero">
-      <div class="section-container">
-        <div class="project-badge-row">
-          <span class="badge-android">Android Native</span>
-          <span class="tech-badge">Photoplethysmography (rPPG)</span>
-          <span class="tech-badge">DSP / HRV Engine</span>
-          <span class="tech-badge">Zero-Network Privacy</span>
-        </div>
-        <h1 class="project-detail-title">PulseCheck — Camera Pulse & HRV Engine</h1>
-        <p class="project-detail-subtitle">
-          A zero-network, privacy-first Android wellbeing app that measures Heart-Rate Variability (HRV / RMSSD) and nervous system state using nothing but the smartphone's camera. Engineered with pure-Kotlin digital signal processing, zero-phase bandpass filtering, parabolic sub-sample peak interpolation, and Clean Architecture.
-        </p>
+<header class="hero band">
+<div class="in">
+ <div>
+  <h1>Pulse Check<span>Heart-rate variability from the phone camera, entirely on the device</span></h1>
+  <svg class="trace" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40h70l12-4 10 4h40l10-32 14 58 12-30 8 4h80l12-4 10 4h40l10-32 14 58 12-30 8 4h80l12-4 10 4h40l10-32 14 58 12-30 8 4h40"/></svg>
+  <p class="lede">Hold a fingertip over the rear camera for a minute. The torch lights the skin, and tiny changes in brightness with each heartbeat become a pulse wave. The app turns that into a stress reading against your own baseline, guides a three-minute breathing reset, then measures again to show what changed.</p>
+  <dl class="meta">
+   <div><dt>Role</dt><dd>Solo: product, design, Android, signal processing</dd></div>
+   <div><dt>Timeline</dt><dd>Aug – Dec 2026 · 202 commits</dd></div>
+   <div><dt>Stack</dt><dd>Kotlin, Jetpack Compose, CameraX, Room, Hilt, Health Connect</dd></div>
+   <div><dt>Status</dt><dd>v0.3.0 on Google Play internal testing</dd></div>
+  </dl>
+ </div>
+ <div class="phone"><img src="img/pulsecheck/06_measure_recording.jpg" alt="Measuring screen: a coral fingertip circle with a progress ring, a 0:38 countdown and a live pulse waveform" width="540" height="1201"></div>
+</div>
+</header>
 
-        <!-- Project Metadata Grid -->
-        <div class="project-meta-grid">
-          <div class="meta-card">
-            <div class="meta-label">My Role</div>
-            <div class="meta-value">Creator & Architect</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Privacy Guarantee</div>
-            <div class="meta-value">0 INTERNET Permission</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Architecture</div>
-            <div class="meta-value">Clean Ring Architecture</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Core Technologies</div>
-            <div class="meta-value">Kotlin, Compose, CameraX, Room</div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="band" aria-label="Key figures" style="padding-block:0">
+<div class="in figs">
+ <div><strong>0.45 ms</strong><span>error in recovered RMSSD at 30 fps, on synthetic pulses with known answers</span></div>
+ <div><strong>119</strong><span>unit and screenshot tests; the signal and domain layers run without an emulator</span></div>
+ <div><strong>0</strong><span>network permissions. CI fails the build if one appears</span></div>
+ <div><strong>5</strong><span>languages: English, French, Spanish, Korean and right-to-left Arabic</span></div>
+</div>
+</section>
 
-    <!-- Deep-Dive Details Section -->
-    <section class="project-section-block">
-      <div class="section-container">
-        <h2 class="section-title">Technical Architecture & Signal Pipeline</h2>
-        <p class="section-desc">
-          PulseCheck converts subtle fingertip tissue brightness variations under camera torch illumination into precision cardiac inter-beat interval streams entirely on-device.
-        </p>
+<section id="problem" class="band">
+<div class="in two">
+ <div>
+  <div class="kick">The problem</div>
+  <h2>Every stress tracker wants a watch or your data</h2>
+  <p>Welltory, Samsung Health, Fitbit, Garmin, Oura and Whoop either need hardware you already bought or upload what they measure. That leaves out someone with a budget phone and no wearable, which is exactly the person hardware makers have no reason to serve.</p>
+  <p>Pulse Check takes neither position. The phone is the sensor, nothing leaves the device, and the number is only the start: measure, do something about it, measure again.</p>
+ </div>
+ <div>
+  <div class="kick">Constraints, designed for</div>
+  <div class="rows">
+   <div><b>30 fps rounds beat timing to 33 ms</b><p>RMSSD itself is 20–60 ms. Peaks are fitted to sub-frame precision, and filtering is zero-phase so it never moves them.</p></div>
+   <div><b>Camera pulses are fragile</b><p>Motion, poor coverage and ambient light all corrupt the signal. Hard quality gates; a bad reading says “try again”.</p></div>
+   <div><b>No baseline for the first week</b><p>The breathe-and-re-measure loop gives value on day one, because a before/after change needs no history.</p></div>
+   <div><b>Play's health policy</b><p>Wellness framing only. No “detect”, “diagnose” or “treat” anywhere, and a disclaimer on every result.</p></div>
+  </div>
+ </div>
+</div>
+</section>
 
-        <div class="tech-highlight-grid">
-          <div class="tech-highlight-card">
-            <h3>Camera rPPG & Uniform Resampling</h3>
-            <p>
-              Captures raw green-channel frame brightness via CameraX. Because frame delivery rates jitter, signal frames are resampled onto a strict uniform temporal grid before digital filtering to eliminate phase distortion.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">CameraX</span>
-              <span class="tech-badge">Uniform Resampling</span>
-              <span class="tech-badge">Kotlin</span>
-            </div>
-          </div>
+<section id="pipeline" class="band alt">
+<div class="in">
+ <div class="kick">Signal pipeline · pure Kotlin, 32 tests</div>
+ <h2>From brightness changes to a number you can trust</h2>
+ <p class="lede">Each camera frame contributes one value: the mean brightness of a central patch. Six stages turn that stream into heart-rate variability, and each decision that carries accuracy is pinned by a test against synthetic recordings with known ground truth.</p>
+ <div class="wide">
+ <figure>
+ <svg viewBox="0 0 1060 170" role="img" aria-label="Pipeline: camera frames are resampled, band-pass filtered in both directions, peak-detected to sub-sample precision, cleaned of artifacts and checked spectrally before HRV is computed">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g font-size="15" text-anchor="middle" fill="currentColor">
+   <g id="stages"></g>
+  </g>
+ </svg>
+ <figcaption>The stages, left to right. Coral marks the two that keep beat timing exact; teal marks the two that decide whether to answer at all.</figcaption>
+ </figure>
+ </div>
 
-          <div class="tech-highlight-card">
-            <h3>Zero-Phase Bandpass Filtering</h3>
-            <p>
-              Filters raw brightness signals forward and backward to cancel phase delay shifts, preserving the exact timing of systolic peaks required for accurate RMSSD calculation.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">Filtfilt</span>
-              <span class="tech-badge">DSP</span>
-              <span class="tech-badge">Pure Kotlin</span>
-            </div>
-          </div>
+ <div class="two" style="margin-top:48px">
+  <figure>
+   <svg id="peak" viewBox="0 0 520 260" role="img" aria-label="A pulse peak sampled every 33 milliseconds. The highest sample sits away from the true peak; a parabola through the top three samples lands on it."></svg>
+   <figcaption>Why sub-sample peaks matter. At 30 fps the highest sample can sit up to 16 ms from the true peak. A parabola through the top three samples recovers it; 30 fps and 60 fps then agree to within 0.02 ms, so no high-frame-rate camera mode is needed.</figcaption>
+  </figure>
+  <div class="cards" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+   <article><h3>Resample before filtering</h3><p>Camera frames arrive with several milliseconds of jitter. Filters assume a fixed sample period, so the stream is moved onto a uniform grid first.</p></article>
+   <article><h3>Filter forwards, then backwards</h3><p>A one-way filter delays frequencies by different amounts and shifts the peaks that HRV is computed from. Running it both ways <em>cancels the phase shift exactly</em>.</p></article>
+   <article><h3>Check the spectrum, not just the beats</h3><p>Band-limited noise produces maxima a few hundred milliseconds apart that look like heartbeats. Only the spectrum's purity tells them apart.</p></article>
+  </div>
+ </div>
+</div>
+</section>
 
-          <div class="tech-highlight-card">
-            <h3>Parabolic Sub-Sample Peak Interpolation</h3>
-            <p>
-              Fits quadratic parabola curves over discrete 30 fps sample points, achieving sub-millisecond inter-beat interval precision (&lt;0.02 ms error compared to 60 fps capture).
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">Sub-sample Precision</span>
-              <span class="tech-badge">Quadratic Fit</span>
-            </div>
-          </div>
+<section id="failure" class="band">
+<div class="in fail">
+ <figure>
+  <img class="d" src="img/pulsecheck/07_measure_failed.jpg" alt="Failed measurement screen: Too much movement. Get comfortable first, then hold still for the minute. Try again." width="540" height="1201">
+  <img class="l" src="img/pulsecheck/07_measure_failed_light.jpg" alt="Failed measurement screen: Too much movement. Get comfortable first, then hold still for the minute. Try again." width="540" height="1201">
+ </figure>
+ <div>
+  <div class="kick">The decision I'd defend in any interview</div>
+  <h2>A reading that can't be trusted returns a failure, not a number</h2>
+  <p>Calibration showed why this matters. Noise jitters every peak slightly without making any single interval implausible enough to reject, so the artifact ratio stays at zero while RMSSD inflates several times over.</p>
+  <p>That error only runs one way: upwards. More variability reads as <strong>less stress</strong>, so a corrupted reading is false reassurance for someone who opened the app because they feel wound up. Confidence is therefore the worse of two independent judgements, one from the artifact ratio and one from spectral purity.</p>
+  <p>The domain model makes the same promise in types. A caller cannot render a verdict the data doesn't support, because there is no such case to render:</p>
+<pre><code>sealed interface StressAssessment {
+    val reading: PulseReading
 
-          <div class="tech-highlight-card">
-            <h3>Spectral Purity & Artifact Rejection</h3>
-            <p>
-              Validates signal confidence by evaluating spectral power density alongside local median artifact rejection, refusing to output misleading numbers under motion noise.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">Spectral Density</span>
-              <span class="tech-badge">Artifact Rejection</span>
-            </div>
-          </div>
-        </div>
+    data class Calibrating(override val reading: PulseReading,
+                           val readingsRemaining: Int) : StressAssessment
+    data class LowConfidence(override val reading: PulseReading) : StressAssessment
+    data class Assessed(override val reading: PulseReading,
+                        val deviation: Double,
+                        val band: StressBand) : StressAssessment
+}</code></pre>
+ </div>
+</div>
+</section>
 
-        <!-- System Architecture Blueprint -->
-        <div style="margin-top: 3rem;">
-          <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Clean Ring Architecture</h3>
-          <div class="architecture-box">
-<pre class="code-body">
-         :app            Jetpack Compose UI, ViewModels, Navigation, DI
-           │
-           ▼
-       :core:data        Room Database · DataStore · Health Connect · CameraX
-           │
-           ▼
-      :core:domain       Entities · Repository Contracts · HRV Use Cases
-                         (Pure Kotlin · Zero Android Framework Dependencies)
+<section id="loop" class="band alt">
+<div class="in">
+ <div class="kick">The product loop</div>
+ <h2>Measure, breathe, measure again</h2>
+ <p class="lede">Absolute HRV means little across people: healthy resting RMSSD spans about an order of magnitude. So every verdict compares you with <em>your</em> normal, and the loop shows a change you can see on the very first day.</p>
+ <div class="shots">
+  <figure>
+   <img class="d" src="img/pulsecheck/08_result.jpg" alt="Result screen with a plain-word verdict and practical tips" width="540" height="1201" loading="lazy">
+   <img class="l" src="img/pulsecheck/08_result_light.jpg" alt="Result screen with a plain-word verdict and practical tips" width="540" height="1201" loading="lazy">
+   <h3>Your normal, in one word</h3>
+   <p>Calm, Normal, A bit stressed or Stressed, judged against a median and MAD of ln(RMSSD) over three weeks. No “stress: 73”: a number would claim precision the measurement doesn't have.</p>
+  </figure>
+  <figure>
+   <img class="d" src="img/pulsecheck/09_breathe.jpg" alt="Breathing reset screen with a heart that paces each breath" width="540" height="1201" loading="lazy">
+   <img class="l" src="img/pulsecheck/09_breathe_light.jpg" alt="Breathing reset screen with a heart that paces each breath" width="540" height="1201" loading="lazy">
+   <h3>Three-minute reset</h3>
+   <p>Six breaths a minute, four seconds in and six out, paced by a heart with haptics. The longer exhale is where the slowing happens.</p>
+  </figure>
+  <figure>
+   <img class="d" src="img/pulsecheck/10_comparison.jpg" alt="What changed screen comparing variability before and after the reset" width="540" height="1201" loading="lazy">
+   <img class="l" src="img/pulsecheck/10_comparison_light.jpg" alt="What changed screen comparing variability before and after the reset" width="540" height="1201" loading="lazy">
+   <h3>An honest before and after</h3>
+   <p>The copy says plainly that slow breathing lifts variability while you do it. It shows a shift in the moment, not a cure.</p>
+  </figure>
+ </div>
+ <div class="rows" style="margin-top:40px">
+  <div><b>Readings after a reset never enter the baseline</b><p>Slow breathing raises variability while it happens. Counting those readings would drift everyone's normal upwards forever.</p></div>
+  <div><b>A reading never votes on its own verdict</b><p>Each one is judged against a baseline built from every other reading, and nothing is said at all until seven eligible readings exist.</p></div>
+ </div>
+ <p class="small">Screens are rendered by the app's own screenshot tests, with sample readings.</p>
+</div>
+</section>
 
-      :core:signal       Resampling · Filtering · Peak Detection · HRV Engine
-                         (Pure Kotlin · Zero Dependencies · Millisecond JVM Unit Tests)
-</pre>
-          </div>
-        </div>
+<section id="architecture" class="band">
+<div class="in two">
+ <div>
+  <div class="kick">Architecture</div>
+  <h2>The riskiest code is the easiest to test</h2>
+  <p>Clean architecture with one Gradle module per ring, and dependencies that point inward only. The domain declares what it needs (<code>ReadingRepository</code>, <code>MeasurementAnalyzer</code>, <code>TimeProvider</code>) and never learns that storage is a local database or that the pulse comes from a camera.</p>
+  <p>Because <code>:core:signal</code> and <code>:core:domain</code> are pure Kotlin, every physiological rule runs on the JVM in milliseconds, and both modules build on a machine with no Android SDK at all. Building the signal core first was deliberate: if camera HRV couldn't clear a usable noise floor, I wanted to find out in days through unit tests, not after weeks of camera UI.</p>
+ </div>
+ <figure>
+  <svg viewBox="0 0 440 330" role="img" aria-label="Module graph: app depends on core data, which depends on core domain and core signal. Domain and signal are pure Kotlin.">
+   <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+   <g fill="none" stroke="currentColor" stroke-width="1.5" color="var(--ink)">
+    <rect x="110" y="10" width="220" height="62" rx="14" fill="var(--card)" stroke="var(--line)"/>
+    <rect x="110" y="128" width="220" height="62" rx="14" fill="var(--card)" stroke="var(--line)"/>
+    <rect x="10" y="252" width="200" height="66" rx="14" fill="var(--tealbg)" stroke="var(--teal)"/>
+    <rect x="230" y="252" width="200" height="66" rx="14" fill="var(--tealbg)" stroke="var(--teal)"/>
+    <path d="M220 72v52" marker-end="url(#ar2)" style="color:var(--ink)"/>
+    <path d="M180 190l-50 58" marker-end="url(#ar2)" style="color:var(--ink)"/>
+    <path d="M260 190l50 58" marker-end="url(#ar2)" style="color:var(--ink)"/>
+   </g>
+   <g text-anchor="middle" fill="var(--ink)">
+    <text x="220" y="38" font-weight="800" font-size="17">:app</text>
+    <text x="220" y="58" font-size="13" fill="var(--mute)">Compose UI · ViewModels · DI</text>
+    <text x="220" y="156" font-weight="800" font-size="17">:core:data</text>
+    <text x="220" y="176" font-size="13" fill="var(--mute)">Room · DataStore · CameraX · Health Connect</text>
+    <text x="110" y="280" font-weight="800" font-size="17">:core:domain</text>
+    <text x="110" y="300" font-size="13" fill="var(--mute)">rules · 38 tests</text>
+    <text x="330" y="280" font-weight="800" font-size="17">:core:signal</text>
+    <text x="330" y="300" font-size="13" fill="var(--mute)">DSP · 32 tests</text>
+    <text x="232" y="102" font-size="12" text-anchor="start" fill="var(--mute)">depends on</text>
+   </g>
+  </svg>
+  <figcaption>Teal modules are pure Kotlin: no Android, no framework. The domain's <code>StressAssessment</code> rules are tested on the JVM alongside the signal maths.</figcaption>
+ </figure>
+</div>
+</section>
 
-        <!-- Signal Pipeline Architecture -->
-        <div style="margin-top: 2.5rem;">
-          <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">Signal Pipeline Flow</h3>
-          <div class="architecture-box">
-<pre class="code-body">
-Camera Frames  ──►  Uniform Resample  ──►  Zero-Phase Band-Pass  ──►  Sub-Sample Peak Fit  ──►  Spectral Purity  ──►  ln(RMSSD) Baseline
-</pre>
-          </div>
-        </div>
+<section id="shipping" class="band alt">
+<div class="in two">
+ <div>
+  <div class="kick">Shipping</div>
+  <h2>Private by construction, and checked on every push</h2>
+  <p>No account, no server, no analytics, no ads, no crash-reporting SDK. The manifest holds no <code>INTERNET</code> permission, so “your health data never leaves your phone” is literally true. When monetisation came up, an ad SDK would have broken that promise; the answer was one optional thank-you purchase through Play Billing, which adds no permissions to the app.</p>
+  <ul class="steps">
+   <li><i></i><div><b>Unit tests</b><span>signal and domain on the JVM, plus ViewModel tests</span></div></li>
+   <li><i></i><div><b>Screenshot tests in five languages</b><span>Roborazzi renders every screen, dark and light, Arabic mirrored</span></div></li>
+   <li><i></i><div><b>The APK cannot reach the network</b><span>the build fails if a network permission appears</span></div></li>
+   <li><i></i><div><b>R8 kept the names resolved at runtime</b><span>checks the minified bundle, then crawls it on real devices in Firebase Test Lab</span></div></li>
+   <li><i></i><div><b>Store assets fit Play's rules</b><span>listing graphics generated from the app's own renders by Python tooling; release notes held to 500 characters per language</span></div></li>
+  </ul>
+ </div>
+ <div>
+  <div class="story">
+   <h3>Version 1 crashed on launch for every tester</h3>
+   <p>R8 renamed a class that Navigation resolves by name, so the app died on the first frame of its first screen. Nothing in the project could have caught it, because every test ran on the JVM against unminified code. The fix went beyond keep rules: CI now inspects the minified bundle for the names that must survive, and a device-test workflow crawls that exact build on physical phones before an upload.</p>
+  </div>
+  <div class="story">
+   <h3>Play rejected a Health Connect permission, and was right</h3>
+   <p>The app read resting heart rate only to display it; nothing computed with it. Rather than rewrite the declaration to sound better, I removed the permission. That surfaced an older bug: wearable readings without a resting rate had been printing “0 bpm”. Resubmitted as 0.3.0.</p>
+  </div>
+  <div class="story">
+   <h3>Five languages, one source of truth</h3>
+   <p>English, French, Spanish, Korean and Arabic, in the app and in the store listing. CI fails if a translation drifts from English, and the store screenshots show the app in each language rather than English pictures under translated text.</p>
+  </div>
+ </div>
+</div>
+</section>
 
-        <!-- Metrics Grid -->
-        <div style="margin-top: 3rem;">
-          <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Engineering Metrics</h3>
-          <div class="metrics-grid">
-            <div class="metric-card">
-              <div class="metric-number">0</div>
-              <div class="metric-label">INTERNET Permissions</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-number">&lt;0.02ms</div>
-              <div class="metric-label">Sub-sample Peak Accuracy</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-number">100%</div>
-              <div class="metric-label">On-Device Privacy</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-number">57+</div>
-              <div class="metric-label">JVM Signal Unit Tests</div>
-            </div>
-          </div>
-        </div>
+<section id="open" class="band open">
+<div class="in two">
+ <div>
+  <div class="kick">What's still open</div>
+  <h2>Synthetic pulses are not skin</h2>
+  <p>The pipeline is accurate against recordings whose answers are known. Every threshold for whether a frame shows a lit fingertip was reasoned about rather than measured on hardware, and the first real fingertip is where that reasoning gets tested.</p>
+ </div>
+ <div>
+  <h3>Next</h3>
+  <ul>
+   <li>Validate against a chest strap or pulse oximeter and publish the error on real users.</li>
+   <li>Run the closed test that Google Play requires before production: 12 testers over 14 days.</li>
+   <li>Have native speakers review the four translations, especially the medical disclaimer.</li>
+  </ul>
+  <p class="small">How it was built: I set the product direction and reviewed each decision in a written decisions log; much of the implementation was paired with an AI coding agent.</p>
+ </div>
+</div>
+</section>
 
-      </div>
-    </section>
-  </main>
+<footer class="band" style="padding-block:28px">
+<div class="in">
+ <span><strong>Pulse Check</strong> · a wellbeing tool, not a medical device</span>
+ <span>Built by Hagos Alema · <a href="https://github.com/HagosAlema/pulsecheck">Source on GitHub</a></span>
+</div>
+</footer>
 
-  <footer class="site-footer">
-    <div class="footer-content">
-      <p>&copy; 2026 Hagos Alema. Built with Vanilla Web Technologies.</p>
-    </div>
-  </footer>
+<script>
+{
+const ns='http://www.w3.org/2000/svg';
+const stages=[
+ ['Camera frames','patch brightness','line'],
+ ['Resample','onto a uniform grid','line'],
+ ['Band-pass','both directions','coral'],
+ ['Peak detect','sub-sample fit','coral'],
+ ['Artifact reject','local-median check','teal'],
+ ['Spectral gate','pulse or noise?','teal'],
+ ['HRV','RMSSD, SDNN, pNN50','ink']
+];
+const g=document.getElementById('stages');
+const w=134,gap=18,x0=4,y=40,h=86;
+g.innerHTML=stages.map(([t,s,c],i)=>{
+ const x=x0+i*(w+gap);
+ const stroke=c==='coral'?'var(--coral)':c==='teal'?'var(--teal)':c==='ink'?'var(--ink)':'var(--line)';
+ const fill=c==='ink'?'var(--ink)':'var(--bg)';
+ const tc=c==='ink'?'var(--bg)':'currentColor';
+ const arrow=i<stages.length-1?`<path d="M${x+w+3} ${y+h/2}h${gap-6}" stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>`:'';
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="${c==='line'?1.5:2.5}"/>
+ <text x="${x+w/2}" y="${y+38}" font-weight="800" fill="${tc}">${t}</text>
+ <text x="${x+w/2}" y="${y+60}" font-size="12" fill="${c==='ink'?'var(--bg)':'var(--mute)'}">${s}</text>${arrow}`;
+}).join('');
+
+/* sub-sample peak figure */
+const svg=document.getElementById('peak');
+const L=40,R=500,T=30,B=210,mu=0.59,sd=0.15;
+const f=t=>Math.exp(-((t-mu)**2)/(2*sd*sd));
+const X=t=>L+t*(R-L),Y=v=>B-v*(B-T-20);
+let curve='';for(let i=0;i<=200;i++){const t=i/200;curve+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}
+const step=1/10,pts=[];for(let t=step/2;t<1;t+=step)pts.push(t);
+let best=0;pts.forEach((t,i)=>{if(f(t)>f(pts[best]))best=i});
+const [a,b,c]=[f(pts[best-1]),f(pts[best]),f(pts[best+1])];
+const off=0.5*(a-c)/(a-2*b+c),tp=pts[best]+off*step;
+const vp=b-0.25*(a-c)*off;
+const dots=pts.map((t,i)=>`<circle cx="${X(t)}" cy="${Y(f(t))}" r="${i===best?6:4}" fill="${i===best?'var(--mute)':'var(--bg)'}" stroke="var(--mute)" stroke-width="1.6"/>`).join('');
+const p1=X(pts[best]),p2=X(tp);
+svg.innerHTML=`
+<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="var(--line)" stroke-width="1.5"/>
+<path d="${curve}" fill="none" stroke="var(--coral)" stroke-width="3" opacity=".9"/>
+${dots}
+<line x1="${p1}" x2="${p1}" y1="${Y(b)}" y2="${B}" stroke="var(--mute)" stroke-dasharray="4 4"/>
+<line x1="${p2}" x2="${p2}" y1="${Y(vp)}" y2="${B}" stroke="var(--teal)" stroke-width="2"/>
+<circle cx="${p2}" cy="${Y(vp)}" r="6" fill="var(--teal)"/>
+<text x="${p2+8}" y="${Y(vp)-14}" fill="var(--teal)" font-size="14" font-weight="700">fitted peak</text>
+<text x="${p1-14}" y="${Y(b)+5}" fill="var(--mute)" font-size="14" text-anchor="end">highest sample</text>
+<path d="M${X(pts[1])} ${B+18}h${X(pts[2])-X(pts[1])}" stroke="var(--mute)" stroke-width="1.5"/>
+<path d="M${X(pts[1])} ${B+12}v12M${X(pts[2])} ${B+12}v12" stroke="var(--mute)" stroke-width="1.5"/>
+<text x="${(X(pts[1])+X(pts[2]))/2}" y="${B+42}" fill="var(--mute)" font-size="13" text-anchor="middle">33 ms</text>
+<text x="${R}" y="${B+42}" fill="var(--mute)" font-size="13" text-anchor="end">time →</text>`;
+}
+</script>
 </body>
 </html>
