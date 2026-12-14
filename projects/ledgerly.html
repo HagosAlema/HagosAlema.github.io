@@ -102,6 +102,7 @@ figcaption{color:var(--mute);font-size:15px;margin-top:12px;max-width:70ch}
 .ea .hint.err{color:light-dark(#b42318,#ff8a80)}
 .ea .sent{margin-top:18px;padding:16px;border-radius:14px;background:var(--soft)}
 .ea .sent[hidden]{display:none}
+.ea .go:disabled{opacity:.6;cursor:progress}
 .ea .sent p{color:var(--ink)}
 .ea .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ea .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
@@ -349,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div>
    <h3>Get early access</h3>
    <p>Ledgerly is in closed testing on Google Play. Send the email address of the Google account on your Play Store, and I'll add you to the tester list so you can use the app until the public release.</p>
-   <p>Android only for now. Your email is used only for the test invite.</p>
+   <p>Android only for now. Your email is sent to me through Web3Forms and used only for the test invite.</p>
   </div>
   <form id="ea-form" novalidate>
    <label for="ea-email">Google Play email</label>
@@ -357,10 +358,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <input id="ea-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required aria-describedby="ea-hint">
     <button class="go" type="submit">Request early access</button>
    </div>
-   <p class="hint" id="ea-hint">The Google account signed in to the Play Store on your Android phone. This opens your email app with the request ready to send.</p>
+   <input type="checkbox" name="botcheck" id="ea-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+   <p class="hint" id="ea-hint">The Google account signed in to the Play Store on your Android phone.</p>
+   <div class="sent" id="ea-done" hidden>
+    <p><b>Request sent.</b> I'll add <span id="ea-done-email"></span> to the tester list and email you the link to join the test.</p>
+   </div>
    <div class="sent" id="ea-sent" hidden>
-    <p><b>Your email app should open with the request ready to send.</b> If it didn't, send it another way:</p>
+    <p><b>The request couldn't be sent automatically.</b> Please send it yourself instead:</p>
     <div class="row">
+     <a class="btn" id="ea-mail" href="#">Open email app</a>
      <a class="btn" id="ea-gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a>
      <button class="btn" type="button" id="ea-copy-to">Copy address</button>
      <button class="btn" type="button" id="ea-copy-msg">Copy message</button>
@@ -383,11 +389,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <script>
 {
-const form=document.getElementById('ea-form'),input=document.getElementById('ea-email'),hint=document.getElementById('ea-hint'),sent=document.getElementById('ea-sent'),out=document.getElementById('ea-copied');
+const KEY='01714c45-e823-41bb-b0db-cfddaa243b60';
+const form=document.getElementById('ea-form'),input=document.getElementById('ea-email'),go=form.querySelector('.go'),bot=document.getElementById('ea-bot');
+const hint=document.getElementById('ea-hint'),done=document.getElementById('ea-done'),sent=document.getElementById('ea-sent'),out=document.getElementById('ea-copied');
 const to=['hagosalema.mit','gmail.com'].join('@');
-const hintText=hint.textContent;
+const hintText=hint.textContent,goText=go.textContent;
 let subject='',body='';
-form.addEventListener('submit',e=>{
+const fallback=()=>{
+ const su=encodeURIComponent(subject),bo=encodeURIComponent(body);
+ document.getElementById('ea-mail').href='mailto:'+to+'?subject='+su+'&body='+bo;
+ document.getElementById('ea-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+su+'&body='+bo;
+ document.getElementById('ea-to').textContent=to;
+ document.getElementById('ea-subject').textContent=subject;
+ document.getElementById('ea-body').textContent=body;
+ out.textContent='';
+ sent.hidden=false;
+};
+form.addEventListener('submit',async e=>{
  e.preventDefault();
  const email=input.value.trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
@@ -397,18 +415,21 @@ form.addEventListener('submit',e=>{
  hint.textContent=hintText;hint.classList.remove('err');input.removeAttribute('aria-invalid');
  subject='Ledgerly early access: '+email;
  body="Hi Hagos,\nI'd like to get an early access of Ledgerly on Google Play.\nGoogle Play email: "+email+"\nThanks";
- const su=encodeURIComponent(subject),bo=encodeURIComponent(body);
- document.getElementById('ea-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+su+'&body='+bo;
- document.getElementById('ea-to').textContent=to;
- document.getElementById('ea-subject').textContent=subject;
- document.getElementById('ea-body').textContent=body;
- out.textContent='';
- sent.hidden=false;
- location.href='mailto:'+to+'?subject='+su+'&body='+bo;
+ done.hidden=true;sent.hidden=true;
+ go.disabled=true;go.textContent='Sending…';
+ try{
+  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:KEY,subject,from_name:'Ledgerly early access',email,message:body,botcheck:bot.checked})});
+  const data=await res.json();
+  if(!res.ok||!data.success)throw new Error(data.message||res.status);
+  document.getElementById('ea-done-email').textContent=email;
+  done.hidden=false;form.reset();
+ }catch(err){fallback()}
+ finally{go.disabled=false;go.textContent=goText}
 });
 const copy=(text,what)=>{
- const done=()=>{out.textContent=what+' copied.'},fail=()=>{out.textContent='Copying is blocked here. Select the text above instead.'};
- try{navigator.clipboard.writeText(text).then(done,fail)}catch(err){fail()}
+ const ok=()=>{out.textContent=what+' copied.'},fail=()=>{out.textContent='Copying is blocked here. Select the text above instead.'};
+ try{navigator.clipboard.writeText(text).then(ok,fail)}catch(err){fail()}
 };
 document.getElementById('ea-copy-to').addEventListener('click',()=>copy(to,'Address'));
 document.getElementById('ea-copy-msg').addEventListener('click',()=>copy(body,'Message'));
