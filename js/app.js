@@ -17,6 +17,8 @@ function initTheme() {
   document.documentElement.setAttribute('data-theme', savedTheme);
   document.documentElement.style.colorScheme = savedTheme;
 
+  if (!themeToggle) return;
+
   themeToggle.addEventListener('click', () => {
     const currentTheme = document.documentElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
@@ -36,15 +38,16 @@ function initHeader() {
 
   // Shrink header on scroll
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+    if (header) {
+      header.classList.toggle('scrolled', window.scrollY > 50);
     }
     
     // Active navigation highlight based on section scroll positions
     highlightActiveSection();
   });
+
+  // The mobile menu only exists on the homepage; case-study pages skip it
+  if (!mobileNavToggle || !mobileNav) return;
 
   // Mobile navigation drawer toggle
   mobileNavToggle.addEventListener('click', () => {
@@ -142,7 +145,7 @@ function initProjectDialogs() {
     const closeBtn = dialog.querySelector('.dialog-close-btn');
 
     // Close when tapping exit icon
-    closeBtn.addEventListener('click', () => {
+    closeBtn?.addEventListener('click', () => {
       dialog.close();
     });
 
@@ -165,6 +168,8 @@ function initContactForm() {
   const form = document.getElementById('contact-form');
   const toast = document.getElementById('contact-toast');
   const toastMessage = document.getElementById('toast-message');
+
+  if (!form) return;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
