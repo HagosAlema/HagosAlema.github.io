@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly Money Manager | Hagos Alema Portfolio</title>
+<meta name="description" content="Case study of Ledgerly: an offline-first, multi-currency money manager for Android and iOS built with Kotlin Multiplatform. Payment alerts become transactions you confirm with one tap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/main.css">
+<script src="../js/app.js" defer></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#0a0e13);--card:light-dark(#fff,#10161d);--raised:light-dark(#eeede7,#18212b);--line:light-dark(#e4e2da,#1e2833);--ink:light-dark(#0f1720,#e8eef2);--mute:light-dark(#5b6773,#8a99a8);--body:light-dark(#3e4a56,#c4ced6);--body2:light-dark(#3e4a56,#b7c2cb);--mint:light-dark(#0a7d5e,#4de8b8);--fill:#4de8b8;--soft:light-dark(rgba(10,125,94,.1),rgba(77,232,184,.14));--navbg:light-dark(rgba(247,246,242,.9),rgba(10,14,19,.88));--dash:light-dark(#cfcdc4,#2a3744);--glow:light-dark(rgba(77,232,184,.35),rgba(77,232,184,.22));--shadow:light-dark(rgba(15,23,32,.22),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig b{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.01em;max-width:22ch}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+a{color:var(--mint)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--body);max-width:60ch}
+.mute{color:var(--mute)}
+.kick{color:var(--mint);font-weight:600;font-size:15px;margin-bottom:12px}
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--glow),transparent 60%),var(--bg);padding-top:calc(clamp(32px,5vw,72px) + 80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{margin-bottom:18px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.meta div span{display:block;color:var(--mute);font-size:14px}
+.meta div b{font-weight:500}
+.phones{position:relative;aspect-ratio:1/1.16;max-width:620px;width:100%;margin-inline:auto}
+.phone{position:absolute;width:44%;aspect-ratio:1080/2400;border-radius:28px;border:6px solid #1b242e;background:#000;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone.a{left:2%;top:10%;transform:rotate(-6deg)}
+.phone.b{left:28%;top:0;z-index:2}
+.phone.c{left:54%;top:10%;transform:rotate(6deg)}
+.chip{left:50%;bottom:2%;transform:translateX(-50%);max-width:94%;text-align:center;position:absolute;z-index:3;background:var(--fill);color:#0a0e13;font:600 14px Inter,sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.figs{background:var(--fill);color:#0a0e13}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+.fig b{display:block;font-size:clamp(34px,4vw,48px)}
+.fig span{font-size:15px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.two>div>p+p{margin-top:14px}
+.gaps{display:grid;gap:2px;border-radius:18px;overflow:hidden}
+.gaps div{background:var(--card);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.gaps b{font-weight:600}
+.gaps span{color:var(--mute);font-size:15px}
+.gaps div.ans{background:var(--soft)}
+.gaps div.ans span{color:var(--ink)}
+.alt{background:var(--card)}
+ul.own{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+ul.own li{padding:14px 16px;background:var(--raised);border-radius:14px}
+ul.own li b{display:block;font-weight:600}
+ul.own li span{color:var(--mute);font-size:15px}
+.note{margin-top:20px;padding:14px 16px;border:1px dashed var(--dash);border-radius:14px;color:var(--body);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
+.steps div{border-top:3px solid var(--line);padding-top:12px}
+.steps div.on{border-color:var(--mint)}
+.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:15px;color:var(--mint)}
+.steps span{font-size:15px}
+figure{margin:32px 0 0}
+.dia{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.dia svg{display:block;width:100%;min-width:720px;height:auto;color:var(--ink)}
+figcaption{color:var(--mute);font-size:15px;margin-top:12px;max-width:70ch}
+.fold{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fold .tab{border-radius:22px;border:6px solid #1b242e;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
+.cards div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.cards h3{margin-bottom:8px}
+.cards p{color:var(--body2);font-size:15.5px}
+.cards small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+.hard{display:grid;gap:14px;margin-top:28px}
+.hard div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.hard h3{color:var(--ink)}
+.hard p{font-size:15.5px;color:var(--body2)}
+.hard p b{display:block;color:var(--mute);font-weight:500;font-size:14px;margin-bottom:4px}
+.status{margin-top:28px}
+.status>div{border-radius:18px;padding:22px}
+.status .ok{background:var(--soft)}
+.status h3{margin-bottom:12px}
+.status ul{margin:0;padding-left:20px;list-style:disc;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px;font-size:15.5px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:15px}
+@media(max-width:860px){
+ .hero .wrap,.two,.fold{grid-template-columns:minmax(0,1fr)}
+ .hard div{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:520px){.gaps div{grid-template-columns:minmax(0,1fr);gap:4px}.meta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.chip{white-space:normal;width:max-content;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <a href="../index.html" class="logo" aria-label="Hagos Alema Home">
+        <span class="logo-accent">&lt;</span>Hagos<span class="logo-last"> Alema</span><span class="logo-accent">/&gt;</span>
+      </a>
+      <a href="../index.html#projects" class="back-link">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Projects
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+<section class="band hero" id="top"><div class="wrap">
+ <div>
+  <p class="kick">Case study · Android &amp; iOS app</p>
+  <h1>Ledgerly: a money manager that fills itself in</h1>
+  <p class="lede">An offline-first budgeting app that turns the payment alerts already on your phone into transactions you confirm with one tap. No bank login, any currency, one Kotlin codebase for Android and iOS.</p>
+  <div class="meta">
+   <div><span>Role</span><b>Solo: product, design direction, engineering, release</b></div>
+   <div><span>Timeline</span><b>December 2026, spec to v0.1.0</b></div>
+   <div><span>Platforms</span><b>Android 8+ and iOS, phones and foldables</b></div>
+   <div><span>Stack</span><b>Kotlin Multiplatform, Compose Multiplatform, SQLDelight, Koin, Ktor, Firebase</b></div>
+  </div>
+ </div>
+ <div class="phones" role="img" aria-label="Three Ledgerly screens: the budget, the capture inbox and the new-expense keypad">
+  <div class="phone a"><img src="ledgerly/1-budget.jpg" alt=""></div>
+  <div class="phone b"><img src="ledgerly/6-inbox.jpg" alt=""></div>
+  <div class="phone c"><img src="ledgerly/3-add.jpg" alt=""></div>
+  <span class="chip">Captured payment, waiting to be confirmed</span>
+ </div>
+</div></section>
+
+<section class="band figs" aria-label="Key figures"><div class="wrap">
+ <div class="fig"><b>1</b><span>Kotlin codebase for Android and iOS</span></div>
+ <div class="fig"><b>28.6k</b><span>lines of Kotlin in 8 modules</span></div>
+ <div class="fig"><b>8</b><span>languages, incl. Arabic (RTL) and Amharic</span></div>
+ <div class="fig"><b>8</b><span>regions of bank and wallet message formats</span></div>
+ <div class="fig"><b>145</b><span>unit tests</span></div>
+ <div class="fig"><b>52</b><span>logged design decisions</span></div>
+</div></section>
+
+<section class="band" id="problem"><div class="wrap two">
+ <div>
+  <p class="kick">The problem</p>
+  <h2>Budgeting apps either break, get abandoned, or cost $100 a year</h2>
+  <p class="lede" style="margin-top:18px">Before writing code I wrote a product spec and looked at reviews and competitors in 8 launch regions: Korea, the US, the UK, China, Japan, Ethiopia, Spain and the UAE. Four gaps came up again and again.</p>
+ </div>
+ <div class="gaps">
+  <div><b>Bank sync</b><span>Aggregators like Plaid are US/EU-centric and break often, the top complaint in 1–3★ reviews.</span></div>
+  <div><b>Manual entry</b><span>Cheap apps are manual only, and people stop using them.</span></div>
+  <div><b>Zero-based budgeting</b><span>YNAB costs about $99–109 a year and allows one currency per budget.</span></div>
+  <div><b>Local SMS trackers</b><span>One app per country, mostly Android, single currency.</span></div>
+  <div class="ans"><b>Ledgerly's answer</b><span>Read the payment alerts already on the phone, keep everything on the device, support any currency, and run the same on both platforms.</span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="role"><div class="wrap two">
+ <div>
+  <p class="kick">My role</p>
+  <h2>I owned the product from spec to store</h2>
+  <p class="lede" style="margin-top:18px">A solo project, from the first product spec to a signed release in closed alpha testing on Google Play.</p>
+  <p class="note">Built with AI-assisted development (Claude Code). I set the product direction, made and logged the decisions, reviewed every area of the app, ran QA and shipped the release.</p>
+ </div>
+ <div>
+  <ul class="own">
+   <li><b>Product</b><span>Spec, principles and region research; scope cuts recorded as decisions.</span></li>
+   <li><b>Design direction</b><span>"Calm Ink" theme and Envelope icon, reviewed and approved one area of the app at a time.</span></li>
+   <li><b>Architecture</b><span>Module layout, conventions (integer money, pure domain, constructor injection), database migrations.</span></li>
+   <li><b>Quality</b><span>Unit tests, a written QA report on a release build before upload.</span></li>
+   <li><b>Release</b><span>Signing, versioning, store listings and graphics in 7 languages, data-safety form and privacy policy.</span></li>
+  </ul>
+ </div>
+</div>
+<div class="wrap steps" aria-label="Timeline">
+ <div class="on"><b>5 Dec</b><span>Product spec and region research</span></div>
+ <div class="on"><b>6 Dec</b><span>KMP skeleton, domain and data layers</span></div>
+ <div class="on"><b>6–7 Dec</b><span>Calm Ink redesign, area by area</span></div>
+ <div class="on"><b>7–10 Dec</b><span>Receipts, capture, i18n, privacy, store prep</span></div>
+ <div class="on"><b>11 Dec</b><span>QA report, v0.1.0 tagged and uploaded</span></div>
+</div>
+</section>
+
+<section class="band" id="capture"><div class="wrap">
+ <p class="kick">How capture works</p>
+ <h2>Capture, then confirm: automation never writes to the ledger on its own</h2>
+ <p class="lede" style="margin-top:18px">Payment messages are parsed on the phone by region-specific rule packs, checked for duplicates and held in an Inbox. The user confirms, edits or skips each one.</p>
+ <figure>
+  <div class="dia">
+   <svg viewBox="0 0 900 290" role="img" aria-label="Payment messages from four sources are parsed by rule packs, deduplicated and held in the Inbox until the user confirms them into the ledger, all on the phone">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <rect x="6" y="6" width="888" height="250" rx="18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="6 6"/>
+    <text x="22" y="278" font-size="13" fill="currentColor" opacity=".7">Everything inside the dashed line runs on the phone. Message text never leaves it.</text>
+    <g font-size="13" fill="currentColor" font-family="Inter,sans-serif">
+     <g fill="none" stroke="currentColor" stroke-opacity=".5"><rect x="24" y="28" width="190" height="40" rx="10"/><rect x="24" y="84" width="190" height="40" rx="10"/><rect x="24" y="140" width="190" height="40" rx="10"/><rect x="24" y="196" width="190" height="40" rx="10"/></g>
+     <text x="119" y="53" text-anchor="middle">Bank / wallet push</text>
+     <text x="119" y="109" text-anchor="middle">Bank SMS notification</text>
+     <text x="119" y="165" text-anchor="middle">Apple Pay (Shortcuts)</text>
+     <text x="119" y="221" text-anchor="middle">Paste or share</text>
+     <g stroke="currentColor" stroke-opacity=".6" fill="none" marker-end="url(#ar)"><path d="M214 48 C240 48 240 120 262 124"/><path d="M214 104 C236 104 240 128 262 130"/><path d="M214 160 C236 160 240 136 262 136"/><path d="M214 216 C240 216 240 144 262 142"/></g>
+     <rect x="266" y="100" width="150" height="66" rx="12" fill="none" stroke="currentColor"/>
+     <text x="341" y="128" text-anchor="middle" font-weight="600">Rule packs</text>
+     <text x="341" y="148" text-anchor="middle" opacity=".7">8 regions</text>
+     <line x1="416" y1="133" x2="462" y2="133" stroke="currentColor" marker-end="url(#ar)"/>
+     <text x="439" y="122" text-anchor="middle" font-size="12" opacity=".7">amount</text>
+     <rect x="466" y="100" width="150" height="66" rx="12" fill="none" stroke="currentColor"/>
+     <text x="541" y="128" text-anchor="middle" font-weight="600">Duplicate check</text>
+     <text x="541" y="148" text-anchor="middle" opacity=".7">10 min window</text>
+     <line x1="616" y1="133" x2="662" y2="133" stroke="currentColor" marker-end="url(#ar)"/>
+     <text x="639" y="122" text-anchor="middle" font-size="12" opacity=".7">new</text>
+     <rect x="666" y="100" width="100" height="66" rx="12" fill="#4de8b8"/>
+     <text x="716" y="138" text-anchor="middle" font-weight="600" fill="#0a0e13">Inbox</text>
+     <line x1="766" y1="133" x2="790" y2="133" style="stroke:var(--mint)" stroke-width="2" marker-end="url(#ar)"/>
+     <text x="778" y="92" text-anchor="middle" font-size="12" style="fill:var(--mint)">1 tap</text>
+     <rect x="794" y="100" width="86" height="66" rx="12" fill="none" stroke="currentColor"/>
+     <text x="837" y="138" text-anchor="middle" font-weight="600">Ledger</text>
+    </g>
+   </svg>
+  </div>
+  <figcaption>On Android, bank SMS are read from the Messages app's notification, so Ledgerly needs no SMS permission. On iOS, Shortcuts automations hand Apple Pay's amount and merchant to an App Intent.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band alt" id="architecture"><div class="wrap two">
+ <div>
+  <p class="kick">Architecture</p>
+  <h2>Pure Kotlin at the core, thin platform shells at the edges</h2>
+  <p class="lede" style="margin-top:18px">All screens, navigation and logic are shared. The domain layer has no Android, iOS or database code, so the budget engine and every parser are tested as plain Kotlin.</p>
+  <p style="margin-top:14px" class="mute">Gradle convention plugins keep the 8 modules' build setup in one place. SQLDelight migrations are verified against saved schemas, and a test resolves the whole Koin graph so a missing binding fails a unit test instead of crashing on a phone.</p>
+ </div>
+ <figure style="margin:0">
+  <div class="dia">
+   <svg viewBox="0 0 760 400" role="img" aria-label="Module graph: the Android and iOS apps depend on shared, which depends on core data and the design system; data depends on the pure domain module and the database; both depend on model and money">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-size="13" fill="currentColor" font-family="Inter,sans-serif" text-anchor="middle">
+     <g fill="none" stroke="currentColor" stroke-opacity=".55">
+      <rect x="80" y="16" width="260" height="46" rx="10"/><rect x="420" y="16" width="260" height="46" rx="10"/>
+      <rect x="80" y="106" width="600" height="56" rx="10"/>
+      <rect x="80" y="206" width="260" height="46" rx="10"/><rect x="420" y="206" width="260" height="46" rx="10"/>
+      <rect x="420" y="282" width="260" height="46" rx="10"/>
+      <rect x="80" y="342" width="600" height="46" rx="10" stroke-opacity=".35"/>
+     </g>
+     <rect x="80" y="282" width="260" height="46" rx="10" fill="#4de8b8"/>
+     <text x="210" y="44">androidApp</text><text x="550" y="44">iosApp (Swift shell)</text>
+     <text x="380" y="130" font-weight="600">shared</text>
+     <text x="380" y="149" opacity=".7" font-size="12">all screens, navigation, Koin, biometrics, OCR, capture access</text>
+     <text x="210" y="234">core:data · repositories, FX, backup</text>
+     <text x="550" y="234">core:designsystem · Calm Ink</text>
+     <text x="210" y="303" fill="#0a0e13" font-weight="600">core:domain</text>
+     <text x="210" y="320" fill="#0a0e13" font-size="12">budget engine, parsers, no platform code</text>
+     <text x="550" y="310">core:database · SQLDelight</text>
+     <text x="380" y="370">core:model · core:money (integer minor units, exact FX)</text>
+     <g stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar2)">
+      <line x1="210" y1="62" x2="210" y2="104"/><line x1="550" y1="62" x2="550" y2="104"/>
+      <line x1="210" y1="162" x2="210" y2="204"/><line x1="550" y1="162" x2="550" y2="204"/>
+      <line x1="210" y1="252" x2="210" y2="280"/><line x1="300" y1="252" x2="470" y2="280"/>
+     </g>
+     <text x="614" y="88" font-size="12" opacity=".7">Shared.framework</text>
+    </g>
+   </svg>
+  </div>
+  <figcaption>Arrows point to what a module depends on. Domain and database both build on model and money.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band"><div class="wrap fold">
+ <div class="tab"><img src="ledgerly/fold-activity.jpg" alt="Ledgerly on a foldable: the activity list on the left and the transaction editor on the right" loading="lazy"></div>
+ <div>
+  <p class="kick">Adaptive layout</p>
+  <h2>Two panes on foldables and wide screens</h2>
+  <p class="lede" style="margin-top:18px">At 600 dp and wider the bottom bar becomes a side rail and lists open their detail beside them. The same Compose code serves phones, foldables and tablets, with right-to-left layout for Arabic and support for large fonts and reduced motion.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="decisions"><div class="wrap">
+ <p class="kick">Key decisions</p>
+ <h2>Each choice is written down with its reason and how to undo it</h2>
+ <p class="lede" style="margin-top:18px">The repo keeps a log of 52 decisions. These shaped the product most.</p>
+ <div class="cards">
+  <div><h3>Money is an integer, never a float</h3><p>Every amount is a Long of minor units. KRW and JPY have no decimals and USD has two, so floats would drift. Foreign transactions store both the original and the converted amount.</p></div>
+  <div><h3>No SMS permission</h3><p>READ_SMS needs a Play policy exemption a budgeting app is unlikely to get. Reading the Messages app's notification gets the same text with a narrower permission.</p><small>Decision #7</small></div>
+  <div><h3>Automation fills an Inbox, not the ledger</h3><p>Parsers can be wrong, so a capture waits for one tap. Duplicates are the same amount and direction within 10 minutes, unless the two messages name different merchants.</p><small>Decision #34</small></div>
+  <div><h3>Tracking first, budgeting when you're ready</h3><p>Zero-based budgeting is opt-in and off by default, so the app is useful from day one without learning a method.</p><small>Decision #28</small></div>
+  <div><h3>The lock screen covers the app</h3><p>Replacing the screen on re-lock lost half-typed transactions and pending camera results. Covering it keeps them, while blocking Back and hiding the UI from accessibility.</p><small>Decision #29</small></div>
+  <div><h3>Analytics never see money</h3><p>Events carry screen and feature names only, never amounts, names, memos or message text, and can be turned off. Android's automatic cloud backup is off; backups are encrypted and user-placed.</p><small>Decisions #27, #50</small></div>
+ </div>
+</div></section>
+
+<section class="band" id="hard"><div class="wrap">
+ <p class="kick">Hard parts</p>
+ <h2>Problems that only showed up with real data</h2>
+ <div class="hard">
+  <div><h3>Receipt totals in the wrong place</h3><p><b>Problem</b>ML Kit returned the price column after the item column, so "TOTAL" wasn't next to its amount. A euro receipt read with US settings became May 12 for 05/12.</p><p><b>Fix</b>Rebuild printed rows from the OCR text boxes on both platforms, and let the currency printed on the receipt decide day/month order.</p></div>
+  <div><h3>Korean receipts on an English phone</h3><p><b>Problem</b>Only the phone's language model ran, so a Korean receipt was read as Latin text. Sideways photos on iOS gave no text at all.</p><p><b>Fix</b>Also run the CJK model for the account's and home currency's language (KRW → Korean, JPY → Japanese), and pass photo orientation to Vision.</p></div>
+  <div><h3>Android 15 hides bank SMS text</h3><p><b>Problem</b>Android 15 redacts notifications it rates sensitive, including many bank messages, so capture gets no text.</p><p><b>Fix</b>Detect the redaction and tell the user in the Inbox to share the message into Ledgerly instead.</p></div>
+  <div><h3>Old SQLite on old phones</h3><p><b>Problem</b>minSdk 26 ships SQLite 3.18, which has no UPSERT.</p><p><b>Fix</b>A project rule against newer SQL features, and every schema change ships with a migration that is verified against the saved schema.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="status"><div class="wrap">
+ <p class="kick">Status</p>
+ <h2>v0.1.0 is in closed alpha testing on Google Play</h2>
+ <p class="lede" style="margin-top:18px">Released to the closed alpha track, where beta testers are using it before the public launch. Free, with no ads or in-app purchases. Public store links will follow.</p>
+ <div class="status">
+  <div class="ok"><h3>Shipped</h3><ul>
+   <li>Ledger, splits, recurring, reconcile, reports and net worth in any currency</li>
+   <li>Notification capture (Android), Shortcuts and Siri (iOS), receipt OCR</li>
+   <li>Widget, launcher shortcuts, Face ID / fingerprint lock</li>
+   <li>Encrypted backup, CSV import and export (incl. YNAB format)</li>
+   <li>Bank message formats checked against real messages in every region</li>
+   <li>Receipt scanning tested on a real Android phone</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <span>Ledgerly · Kotlin Multiplatform · Android &amp; iOS</span>
+ <span>Screens are from the v0.1.0 build with sample data.</span>
+</div></footer>
+
+</body>
+</html>
