@@ -46,6 +46,9 @@ body{padding-top:80px}
 .trace path{fill:none;stroke:#ff8268;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;animation:draw 3.2s linear infinite}
 @keyframes draw{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dasharray:none}}
+.play{display:inline-flex;align-items:center;gap:10px;margin-top:26px;min-height:48px;padding:12px 22px;border-radius:999px;background:#ff8268;color:#14181a;font-weight:700;font-size:16px;text-decoration:none}
+.play:hover{background:#ff9a85}
+.play svg{display:block;flex:none}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin-top:28px;padding-top:24px;border-top:1px solid #2b3638}
 .meta dt{font-size:13px;color:var(--nightmute)}.meta dd{margin:2px 0 0;font-weight:600;font-size:15px;line-height:1.4}
 .phone{justify-self:center;width:min(300px,100%);border-radius:34px;padding:10px;background:#0b0f10;box-shadow:0 0 0 1px #2e3a3c,0 30px 80px -20px #000,0 0 120px -30px #ff826855}
@@ -143,11 +146,12 @@ footer a{color:#5fb2a3}footer strong{color:var(--nightink)}
   <h1>Pulse Check<span>Heart-rate variability from the phone camera, entirely on the device</span></h1>
   <svg class="trace" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40h70l12-4 10 4h40l10-32 14 58 12-30 8 4h80l12-4 10 4h40l10-32 14 58 12-30 8 4h80l12-4 10 4h40l10-32 14 58 12-30 8 4h40"/></svg>
   <p class="lede">Hold a fingertip over the rear camera for a minute. The torch lights the skin, and tiny changes in brightness with each heartbeat become a pulse wave. The app turns that into a stress reading against your own baseline, guides a three-minute breathing reset, then measures again to show what changed.</p>
+  <a class="play" href="https://play.google.com/store/apps/details?id=com.hagosalema.pulsecheck" target="_blank" rel="noopener"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1.5v15a.8.8 0 0 0 1.2.7l12.6-7.5a.8.8 0 0 0 0-1.4L2.2.8A.8.8 0 0 0 1 1.5z" fill="currentColor"/></svg>Download on Google Play</a>
   <dl class="meta">
    <div><dt>Role</dt><dd>Solo: product, design, Android, signal processing</dd></div>
    <div><dt>Timeline</dt><dd>Aug – Dec 2026 · 202 commits</dd></div>
    <div><dt>Stack</dt><dd>Kotlin, Jetpack Compose, CameraX, Room, Hilt, Health Connect</dd></div>
-   <div><dt>Status</dt><dd>v0.3.0 on Google Play internal testing</dd></div>
+   <div><dt>Status</dt><dd>Live on Google Play</dd></div>
   </dl>
  </div>
  <div class="phone"><img src="img/pulsecheck/06_measure_recording.jpg" alt="Measuring screen: a coral fingertip circle with a progress ring, a 0:38 countdown and a live pulse waveform" width="540" height="1201"></div>
@@ -352,7 +356,6 @@ footer a{color:#5fb2a3}footer strong{color:var(--nightink)}
   <h3>Next</h3>
   <ul>
    <li>Validate against a chest strap or pulse oximeter and publish the error on real users.</li>
-   <li>Run the closed test that Google Play requires before production: 12 testers over 14 days.</li>
    <li>Have native speakers review the four translations, especially the medical disclaimer.</li>
   </ul>
   <p class="small">How it was built: I set the product direction and reviewed each decision in a written decisions log; much of the implementation was paired with an AI coding agent.</p>
@@ -363,7 +366,7 @@ footer a{color:#5fb2a3}footer strong{color:var(--nightink)}
 <footer class="band" style="padding-block:28px">
 <div class="in">
  <span><strong>Pulse Check</strong> · a wellbeing tool, not a medical device</span>
- <span>Built by Hagos Alema · <a href="https://github.com/HagosAlema/pulsecheck">Source on GitHub</a></span>
+ <span>Built by Hagos Alema · <a href="https://play.google.com/store/apps/details?id=com.hagosalema.pulsecheck" target="_blank" rel="noopener">Get it on Google Play</a></span>
 </div>
 </footer>
 
