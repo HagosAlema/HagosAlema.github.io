@@ -192,23 +192,46 @@ function initContactForm() {
       return;
     }
 
-    // Simulate sending message
+    // Send through Web3Forms (the access key is public by design)
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
+    const name = document.getElementById('form-name').value.trim();
+    const email = document.getElementById('form-email').value.trim();
+    const message = document.getElementById('form-message').value.trim();
+    const botcheck = document.getElementById('form-botcheck');
     submitBtn.disabled = true;
     submitBtn.innerHTML = 'Sending...';
 
-    setTimeout(() => {
-      // Success
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalText;
-      form.reset();
-      
-      showToast('Thank you! Hagos will get back to you shortly.', false);
-    }, 1500);
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: '01714c45-e823-41bb-b0db-cfddaa243b60',
+        subject: 'Portfolio message from ' + name,
+        from_name: name,
+        name,
+        email,
+        message,
+        botcheck: botcheck ? botcheck.checked : false
+      })
+    })
+      .then(res => res.json().then(data => {
+        if (!res.ok || !data.success) throw new Error(data.message || res.status);
+      }))
+      .then(() => {
+        form.reset();
+        showToast('Thank you! Hagos will get back to you shortly.', false);
+      })
+      .catch(() => {
+        showToast('Your message could not be sent. Please try again, or email hagosalema.mit@gmail.com.', true, 8000);
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      });
   });
 
-  function showToast(message, isError = false) {
+  function showToast(message, isError = false, duration = 4000) {
     toastMessage.textContent = message;
     toast.className = 'toast-notification show';
     
@@ -221,6 +244,6 @@ function initContactForm() {
     setTimeout(() => {
       toast.classList.remove('show');
       toast.setAttribute('aria-hidden', 'true');
-    }, 4000);
+    }, duration);
   }
 }
