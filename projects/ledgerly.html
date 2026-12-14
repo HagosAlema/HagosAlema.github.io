@@ -85,10 +85,33 @@ figcaption{color:var(--mute);font-size:15px;margin-top:12px;max-width:70ch}
 .status .ok{background:var(--soft)}
 .status h3{margin-bottom:12px}
 .status ul{margin:0;padding-left:20px;list-style:disc;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px;font-size:15.5px}
+.cta{display:inline-flex;align-items:center;margin-top:24px;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--fill);color:#0a0e13;font-weight:600;text-decoration:none}
+.cta:hover{background:#7ff0cc}
+.ea{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.ea h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
+.ea p{color:var(--body2);font-size:15.5px}
+.ea p+p{margin-top:10px}
+.ea label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.ea .field{display:flex;flex-wrap:wrap;gap:10px}
+.ea input{flex:1 1 220px;min-height:48px;font:16px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--dash);background:var(--card);color:var(--ink)}
+.ea input[aria-invalid=true]{border-color:light-dark(#b42318,#ff8a80)}
+.ea .go{flex:none;min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:var(--fill);color:#0a0e13;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.ea .go:hover{background:#7ff0cc}
+.ea input:focus-visible,.ea button:focus-visible,.ea a:focus-visible,.cta:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.ea .hint{font-size:14px;color:var(--mute);margin-top:8px}
+.ea .hint.err{color:light-dark(#b42318,#ff8a80)}
+.ea .sent{margin-top:18px;padding:16px;border-radius:14px;background:var(--soft)}
+.ea .sent[hidden]{display:none}
+.ea .sent p{color:var(--ink)}
+.ea .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ea .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.ea dl{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.ea dt{color:var(--mute)}
+.ea dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:15px}
 @media(max-width:860px){
- .hero .wrap,.two,.fold{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.two,.fold,.ea{grid-template-columns:minmax(0,1fr)}
  .hard div{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 @media(max-width:520px){.gaps div{grid-template-columns:minmax(0,1fr);gap:4px}.meta{grid-template-columns:minmax(0,1fr)}}
@@ -125,6 +148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <p class="kick">Case study · Android &amp; iOS app</p>
   <h1>Ledgerly: a money manager that fills itself in</h1>
   <p class="lede">An offline-first budgeting app that turns the payment alerts already on your phone into transactions you confirm with one tap. No bank login, any currency, one Kotlin codebase for Android and iOS.</p>
+  <a class="cta" href="#early-access">Get early access</a>
   <div class="meta">
    <div><span>Role</span><b>Solo: product, design direction, engineering, release</b></div>
    <div><span>Timeline</span><b>December 2026, spec to v0.1.0</b></div>
@@ -320,6 +344,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
    <li>Receipt scanning tested on a real Android phone</li>
   </ul></div>
  </div>
+
+ <div class="ea" id="early-access">
+  <div>
+   <h3>Get early access</h3>
+   <p>Ledgerly is in closed testing on Google Play. Send the email address of the Google account on your Play Store, and I'll add you to the tester list so you can use the app until the public release.</p>
+   <p>Android only for now. Your email is used only for the test invite.</p>
+  </div>
+  <form id="ea-form" novalidate>
+   <label for="ea-email">Google Play email</label>
+   <div class="field">
+    <input id="ea-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required aria-describedby="ea-hint">
+    <button class="go" type="submit">Request early access</button>
+   </div>
+   <p class="hint" id="ea-hint">The Google account signed in to the Play Store on your Android phone. This opens your email app with the request ready to send.</p>
+   <div class="sent" id="ea-sent" hidden>
+    <p><b>Your email app should open with the request ready to send.</b> If it didn't, send it another way:</p>
+    <div class="row">
+     <a class="btn" id="ea-gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+     <button class="btn" type="button" id="ea-copy-to">Copy address</button>
+     <button class="btn" type="button" id="ea-copy-msg">Copy message</button>
+    </div>
+    <dl>
+     <dt>To</dt><dd id="ea-to"></dd>
+     <dt>Subject</dt><dd id="ea-subject"></dd>
+     <dt>Message</dt><dd id="ea-body"></dd>
+    </dl>
+    <p class="hint" id="ea-copied" aria-live="polite"></p>
+   </div>
+  </form>
+ </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
@@ -327,5 +381,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <span>Screens are from the v0.1.0 build with sample data.</span>
 </div></footer>
 
+<script>
+{
+const form=document.getElementById('ea-form'),input=document.getElementById('ea-email'),hint=document.getElementById('ea-hint'),sent=document.getElementById('ea-sent'),out=document.getElementById('ea-copied');
+const to=['hagosalema.mit','gmail.com'].join('@');
+const hintText=hint.textContent;
+let subject='',body='';
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const email=input.value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  hint.textContent='Enter the email address of your Google Play account, like you@gmail.com.';
+  hint.classList.add('err');input.setAttribute('aria-invalid','true');input.focus();return;
+ }
+ hint.textContent=hintText;hint.classList.remove('err');input.removeAttribute('aria-invalid');
+ subject='Ledgerly early access: '+email;
+ body="Hi Hagos,\nI'd like to get an early access of Ledgerly on Google Play.\nGoogle Play email: "+email+"\nThanks";
+ const su=encodeURIComponent(subject),bo=encodeURIComponent(body);
+ document.getElementById('ea-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+su+'&body='+bo;
+ document.getElementById('ea-to').textContent=to;
+ document.getElementById('ea-subject').textContent=subject;
+ document.getElementById('ea-body').textContent=body;
+ out.textContent='';
+ sent.hidden=false;
+ location.href='mailto:'+to+'?subject='+su+'&body='+bo;
+});
+const copy=(text,what)=>{
+ const done=()=>{out.textContent=what+' copied.'},fail=()=>{out.textContent='Copying is blocked here. Select the text above instead.'};
+ try{navigator.clipboard.writeText(text).then(done,fail)}catch(err){fail()}
+};
+document.getElementById('ea-copy-to').addEventListener('click',()=>copy(to,'Address'));
+document.getElementById('ea-copy-msg').addEventListener('click',()=>copy(body,'Message'));
+}
+</script>
 </body>
 </html>
