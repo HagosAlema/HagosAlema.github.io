@@ -377,9 +377,7 @@ function initToTop() {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'to-top';
-  btn.setAttribute('aria-label', STRINGS[LANG].toTop);
-  btn.title = STRINGS[LANG].toTop;
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.innerHTML = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${STRINGS[LANG].toTop}</span>`;
   document.body.appendChild(btn);
 
   const mobile = window.matchMedia('(max-width: 760px)');
