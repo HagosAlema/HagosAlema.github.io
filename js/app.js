@@ -11,6 +11,7 @@ const STRINGS = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     copied: 'Copied',
+    toTop: 'Go to top',
     selected: 'Selected',
     fixErrors: 'Please correct form errors before sending.',
     sending: 'Sending...',
@@ -23,6 +24,7 @@ const STRINGS = {
     openMenu: '메뉴 열기',
     closeMenu: '메뉴 닫기',
     copied: '복사됨',
+    toTop: '맨 위로',
     selected: '선택됨',
     fixErrors: '보내기 전에 입력 내용을 확인해 주세요.',
     sending: '보내는 중...',
@@ -40,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyButtons();
   initProjectDialogs();
   initContactForm();
+  initToTop();
 });
 
 // Theme: follow the system until the visitor picks one, then remember it
@@ -367,4 +370,39 @@ function initContactForm() {
       toast.setAttribute('aria-hidden', 'true');
     }, duration);
   }
+}
+
+// "Go to top" button for phones: appears once the visitor has scrolled well down the page
+function initToTop() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'to-top';
+  btn.setAttribute('aria-label', STRINGS[LANG].toTop);
+  btn.title = STRINGS[LANG].toTop;
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(btn);
+
+  const mobile = window.matchMedia('(max-width: 760px)');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    // Shown after about one and a half screens of scrolling, on phone-sized screens only
+    const show = mobile.matches && window.scrollY > window.innerHeight * 1.5;
+    btn.classList.toggle('is-shown', show);
+    btn.tabIndex = show ? 0 : -1;
+    btn.setAttribute('aria-hidden', String(!show));
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  mobile.addEventListener('change', update);
+  update();
+
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    // Move keyboard focus to the top too, without a second jump
+    const target = document.querySelector('.brand');
+    if (target) target.focus({ preventScroll: true });
+  });
 }
