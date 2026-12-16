@@ -1110,6 +1110,19 @@ body.nav-open { overflow: hidden; }
   color: var(--mute);
   letter-spacing: .02em;
 }
+/* University names in Education: styled like selected text, swept in when the entry scrolls into view */
+.hl-select {
+  padding: 1px 4px;
+  margin-right: 2px;
+  font-weight: 600;
+  color: var(--on-signal);
+  background: linear-gradient(var(--signal), var(--signal)) left / 100% 100% no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.js .reveal:not(.visible) .hl-select { color: inherit; background-size: 0 100%; }
+.js .reveal .hl-select { transition: background-size .7s var(--ease) .35s, color .2s linear .5s; }
+@media (prefers-reduced-motion: reduce) { .js .reveal .hl-select { transition: none; } }
 .log-body p:not(.log-org) { margin-top: var(--s3); max-width: 72ch; color: var(--ink-2); }
 .log-now .log-body h3 { color: var(--ink); }
 .log-edu .log-item { padding: var(--s5) 0; }
