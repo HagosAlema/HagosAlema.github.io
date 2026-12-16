@@ -1,149 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unilapse NFT Platform | Hagos Alema Portfolio</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Technical case study of Unilapse NFT Marketplace: Decentralized digital asset minting platform built with React, Node.js, Solidity, MariaDB, MongoDB, and IPFS.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/main.css">
-  <script src="../js/app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unilapse NFT Platform | Hagos Alema Portfolio</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Technical case study of Unilapse NFT Marketplace: Decentralized digital asset minting platform built with React, Node.js, Solidity, MariaDB, MongoDB, and IPFS.">
+<link rel="alternate" hreflang="en" href="unilapse.html">
+<link rel="alternate" hreflang="ko" href="unilapse.ko.html">
+<link rel="alternate" hreflang="x-default" href="unilapse.html">
+<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/main.css">
+<link rel="stylesheet" href="../styles/case.css">
+<script src="../js/app.js" defer></script>
 </head>
 <body>
-  <!-- Header -->
-  <header class="site-header" id="site-header">
-    <div class="header-container">
-      <a href="../index.html" class="logo" aria-label="Hagos Alema Home">
-        <span class="logo-accent">&lt;</span>Hagos<span class="logo-last"> Alema</span><span class="logo-accent">/&gt;</span>
-      </a>
-      <a href="../index.html#projects" class="back-link">
-        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        Back to Projects
-      </a>
-      <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-      </div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="brand" aria-label="Hagos Alema, home">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <span class="brand-name">Hagos Alema</span>
+    </a>
+    <a href="../index.html#projects" class="back-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+      All work
+    </a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Language"><a href="unilapse.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="unilapse.ko.html" hreflang="ko" lang="ko">KO</a></nav>
+      <button id="theme-toggle" class="icon-btn theme-toggle-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- Project Detail Hero -->
-    <section class="project-detail-hero">
-      <div class="section-container">
-        <div class="project-badge-row">
-          <span class="badge-android" style="background-color: rgba(59, 130, 246, 0.15); color: #3B82F6;">Web3 NFT Platform</span>
-          <span class="tech-badge">React.js</span>
-          <span class="tech-badge">Solidity (ERC-721/1155)</span>
-          <span class="tech-badge">Hardhat</span>
-          <span class="tech-badge">IPFS Pinning</span>
-        </div>
-        <h1 class="project-detail-title">Unilapse NFT Marketplace</h1>
-        <p class="project-detail-subtitle">
-          An end-to-end NFT marketplace enabling digital creators to mint, auction, trade, and verify ownership of digital assets using gas-optimized smart contracts and decentralized IPFS storage.
-        </p>
-
-        <!-- Project Metadata Grid -->
-        <div class="project-meta-grid">
-          <div class="meta-card">
-            <div class="meta-label">My Role</div>
-            <div class="meta-value">Full Stack & Smart Contract Eng</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Timeline</div>
-            <div class="meta-value">2023.05 – 2025.09</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Organization</div>
-            <div class="meta-value">Unilapse</div>
-          </div>
-          <div class="meta-card">
-            <div class="meta-label">Core Tech</div>
-            <div class="meta-value">React, Solidity, Hardhat, IPFS</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Deep-Dive Details Section -->
-    <section class="project-section-block">
-      <div class="section-container">
-        <h2 class="section-title">Technical Highlights & Architecture</h2>
-        <p class="section-desc">
-          Designed with a focus on smart contract security, minimal gas consumption, lazy minting signatures, and decentralized media storage.
-        </p>
-
-        <div class="tech-highlight-grid">
-          <div class="tech-highlight-card">
-            <h3>ERC-721 & ERC-1155 Smart Contracts</h3>
-            <p>
-              Developed gas-optimized Solidity smart contracts implementing EIP-2981 royalty standards and batch minting algorithms.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">Solidity</span>
-              <span class="tech-badge">ERC-721A</span>
-              <span class="tech-badge">OpenZeppelin</span>
-            </div>
-          </div>
-
-          <div class="tech-highlight-card">
-            <h3>IPFS Decentralized Storage</h3>
-            <p>
-              Built IPFS pinning pipeline for immutably storing high-resolution media assets and cryptographic metadata JSON schemas.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">IPFS</span>
-              <span class="tech-badge">Pinata</span>
-              <span class="tech-badge">Metadata Schemas</span>
-            </div>
-          </div>
-
-          <div class="tech-highlight-card">
-            <h3>React Web3 Interface</h3>
-            <p>
-              Designed responsive React web interface with Web3.js / Ethers.js integration for real-time live bidding, auction countdown timers, and wallet state management.
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">React.js</span>
-              <span class="tech-badge">Ethers.js</span>
-              <span class="tech-badge">Web3.js</span>
-            </div>
-          </div>
-
-          <div class="tech-highlight-card">
-            <h3>Hybrid Database Architecture</h3>
-            <p>
-              Combined MongoDB (for fast off-chain NFT metadata search) and MariaDB (for structured user profiles and transaction analytics).
-            </p>
-            <div class="project-tags">
-              <span class="tech-badge">MongoDB</span>
-              <span class="tech-badge">MariaDB</span>
-              <span class="tech-badge">Node.js API</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Code Preview Box -->
-        <div class="architecture-box">
-          <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: var(--text-primary);">NFT Royalty Standard (EIP-2981)</h3>
-          <div class="hero-mock-code" style="max-width: 100%;">
-            <div class="code-header">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
-              <span class="file-name">UnilapseNFT.sol</span>
-            </div>
-            <pre class="code-body"><code><span class="k">contract</span> <span class="nc">UnilapseNFT</span> <span class="k">is</span> <span class="t">ERC721Enumerable</span>, <span class="t">ERC2981</span> <span class="p">{</span>
+<main id="main" class="case-page">
+<section class="band hero" id="top"><div class="wrap">
+ <p class="case-mast mono"><span><span class="case-no">Case 06</span> <span class="sep">/</span> Web3 NFT platform <span class="sep">/</span> Unilapse</span><span>2023.05 – 2025.09</span></p>
+ <div>
+  <h1>Unilapse: an NFT marketplace with on-chain royalties</h1>
+  <p class="lede">An end-to-end NFT marketplace enabling digital creators to mint, auction, trade, and verify ownership of digital assets using gas-optimized smart contracts and decentralized IPFS storage.</p>
+  <div class="meta">
+   <div><span>My role</span><b>Full Stack &amp; Smart Contract Engineer</b></div>
+   <div><span>Timeline</span><b>2023.05 – 2025.09</b></div>
+   <div><span>Organization</span><b>Unilapse</b></div>
+   <div><span>Core tech</span><b>React, Solidity, Hardhat, IPFS</b></div>
+  </div>
+  <p class="small mono">React.js · Solidity (ERC-721/1155) · Hardhat · IPFS pinning</p>
+ </div>
+ <figure class="code-figure" style="margin:0">
+  <div class="code-card">
+   <p class="code-card-head"><b>UnilapseNFT.sol</b><i aria-hidden="true"></i></p>
+   <pre><code><span class="k">contract</span> <span class="nc">UnilapseNFT</span> <span class="k">is</span> <span class="t">ERC721Enumerable</span>, <span class="t">ERC2981</span> <span class="p">{</span>
     <span class="k">function</span> <span class="py">mintWithRoyalty</span><span class="p">(</span>
         <span class="t">address</span> <span class="py">to</span>, <span class="t">string</span> <span class="k">memory</span> <span class="py">tokenURI</span>,
         <span class="t">address</span> <span class="py">receiver</span>, <span class="t">uint96</span> <span class="py">feeNumerator</span>
@@ -153,34 +71,58 @@
         <span class="nc">_setTokenRoyalty</span><span class="p">(</span><span class="py">tokenId</span>, <span class="py">receiver</span>, <span class="py">feeNumerator</span><span class="p">);</span>
     <span class="p">}</span>
 <span class="p">}</span></code></pre>
-          </div>
-        </div>
+  </div>
+  <figcaption>NFT royalty standard (EIP-2981)</figcaption>
+ </figure>
+</div></section>
 
-        <!-- Key Metrics -->
-        <div class="metrics-grid">
-          <div class="metric-box">
-            <div class="metric-number">40%</div>
-            <div class="metric-label">Gas Reduction (ERC721A)</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-number">100%</div>
-            <div class="metric-label">IPFS Media Immutability</div>
-          </div>
-          <div class="metric-box">
-            <div class="metric-number">EIP-2981</div>
-            <div class="metric-label">On-Chain Royalty Standard</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<section class="band figs" aria-label="Key figures"><div class="wrap">
+ <div class="fig"><b>40%</b><span>gas reduction (ERC721A)</span></div>
+ <div class="fig"><b>100%</b><span>IPFS media immutability</span></div>
+ <div class="fig"><b>EIP-2981</b><span>on-chain royalty standard</span></div>
+</div></section>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="section-container footer-content">
-      <p class="copyright">&copy; 2026 Hagos Alema. All rights reserved.</p>
-      <a href="../index.html#projects" class="back-link">Back to Portfolio</a>
+<section class="band" id="highlights"><div class="wrap">
+ <div class="two">
+  <div>
+   <p class="kick">Technical highlights &amp; architecture</p>
+   <h2>Secure contracts, minimal gas, decentralized media</h2>
+  </div>
+  <div>
+   <p class="lede">Designed with a focus on smart contract security, minimal gas consumption, lazy minting signatures, and decentralized media storage.</p>
+  </div>
+ </div>
+ <div class="cards">
+  <div><h3>ERC-721 & ERC-1155 Smart Contracts</h3><p>Developed gas-optimized Solidity smart contracts implementing EIP-2981 royalty standards and batch minting algorithms.</p><span class="tagline">Solidity · ERC-721A · OpenZeppelin</span></div>
+  <div><h3>IPFS Decentralized Storage</h3><p>Built IPFS pinning pipeline for immutably storing high-resolution media assets and cryptographic metadata JSON schemas.</p><span class="tagline">IPFS · Pinata · Metadata Schemas</span></div>
+  <div><h3>React Web3 Interface</h3><p>Designed responsive React web interface with Web3.js / Ethers.js integration for real-time live bidding, auction countdown timers, and wallet state management.</p><span class="tagline">React.js · Ethers.js · Web3.js</span></div>
+  <div><h3>Hybrid Database Architecture</h3><p>Combined MongoDB (for fast off-chain NFT metadata search) and MariaDB (for structured user profiles and transaction analytics).</p><span class="tagline">MongoDB · MariaDB · Node.js API</span></div>
+ </div>
+</div></section>
+</main>
+
+<nav class="case-next" aria-label="Next case study">
+  <div class="wrap">
+    <a class="next-link" href="uniwaffle.html">
+      <span class="mono">Next case <span class="sep">/</span> 01 of 06</span>
+      <span class="next-title">UniWaffle <span class="arr" aria-hidden="true">→</span></span>
+      <span class="next-sub">A crypto wallet without a seed phrase</span>
+    </a>
+    <a class="all-work btn btn-line" href="../index.html#projects">All work</a>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <p>Hagos Alema<br><span class="mute">Senior Android Engineer, Seoul</span></p>
     </div>
-  </footer>
+    <div class="footer-end">
+      <p class="copyright mono">&copy; 2026 Hagos Alema</p>
+      <a href="#main" class="btn-scroll-top mono" aria-label="Back to top">Top ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

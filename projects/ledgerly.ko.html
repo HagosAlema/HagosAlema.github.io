@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly 가계부 앱 | Hagos Alema(하고스) 포트폴리오</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Ledgerly 케이스 스터디: Kotlin Multiplatform으로 만든 Android·iOS용 오프라인 우선 다중 통화 가계부 앱. 결제 알림이 탭 한 번으로 확인하는 거래가 됩니다.">
+<link rel="alternate" hreflang="en" href="ledgerly.html">
+<link rel="alternate" hreflang="ko" href="ledgerly.ko.html">
+<link rel="alternate" hreflang="x-default" href="ledgerly.html">
+<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../styles/main.css">
+<link rel="stylesheet" href="../styles/case.css">
+<script src="../js/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="../index.ko.html" class="brand" aria-label="Hagos Alema, 홈">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <span class="brand-name">Hagos Alema</span>
+    </a>
+    <a href="../index.ko.html#projects" class="back-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+      전체 프로젝트
+    </a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="언어"><a href="ledgerly.html" hreflang="en" lang="en">EN</a><a href="ledgerly.ko.html" hreflang="ko" lang="ko" aria-current="page">KO</a></nav>
+      <button id="theme-toggle" class="icon-btn theme-toggle-btn" type="button" aria-label="라이트/다크 테마 전환">
+        <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case-page">
+<section class="band hero" id="top"><div class="wrap">
+ <p class="case-mast mono"><span><span class="case-no">케이스 02</span> <span class="sep">/</span> Android &amp; iOS 앱 <span class="sep">/</span> 1인 개발</span><span class="status"><i class="dot dot-alpha" aria-hidden="true"></i>Google Play 비공개 알파</span></p>
+ <div>
+  <h1>Ledgerly: 알아서 채워지는 가계부</h1>
+  <p class="lede">휴대폰에 이미 도착하는 결제 알림을 탭 한 번으로 확인하는 거래로 바꿔 주는 오프라인 우선 가계부 앱입니다. 은행 로그인이 필요 없고, 어떤 통화든 쓸 수 있으며, Android와 iOS가 하나의 Kotlin 코드베이스를 공유합니다.</p>
+  <a class="cta" href="#early-access">얼리 액세스 신청</a>
+  <div class="meta">
+   <div><span>역할</span><b>1인 개발: 제품 기획, 디자인 방향, 엔지니어링, 출시</b></div>
+   <div><span>기간</span><b>2026년 12월, 스펙 작성부터 v0.1.0까지</b></div>
+   <div><span>플랫폼</span><b>Android 8 이상 및 iOS, 휴대폰과 폴더블</b></div>
+   <div><span>기술 스택</span><b>Kotlin Multiplatform, Compose Multiplatform, SQLDelight, Koin, Ktor, Firebase</b></div>
+  </div>
+ </div>
+ <div class="phones" role="img" aria-label="Ledgerly 화면 3개: 예산, 자동 기록함, 새 지출 입력 키패드">
+  <div class="phone a"><img src="ledgerly/1-budget.jpg" alt=""></div>
+  <div class="phone b"><img src="ledgerly/6-inbox.jpg" alt=""></div>
+  <div class="phone c"><img src="ledgerly/3-add.jpg" alt=""></div>
+  <span class="chip">자동 기록된 결제, 확인 대기 중</span>
+ </div>
+</div></section>
+
+<section class="band figs" aria-label="주요 수치"><div class="wrap">
+ <div class="fig"><b>1</b><span>Android·iOS 공용 Kotlin 코드베이스</span></div>
+ <div class="fig"><b>28.6k</b><span>8개 모듈의 Kotlin 코드 줄 수</span></div>
+ <div class="fig"><b>8</b><span>지원 언어 수 (아랍어(RTL), 암하라어 포함)</span></div>
+ <div class="fig"><b>8</b><span>은행·지갑 메시지 형식을 지원하는 지역 수</span></div>
+ <div class="fig"><b>145</b><span>단위 테스트</span></div>
+ <div class="fig"><b>52</b><span>기록으로 남긴 설계 결정</span></div>
+</div></section>
+
+<section class="band" id="problem"><div class="wrap two">
+ <div>
+  <p class="kick">문제</p>
+  <h2>가계부 앱은 자주 고장 나거나, 금방 방치되거나, 1년에 $100가 듭니다</h2>
+  <p class="lede" style="margin-top:18px">코드를 쓰기 전에 제품 스펙을 작성하고, 출시 대상 8개 지역(한국, 미국, 영국, 중국, 일본, 에티오피아, 스페인, UAE)의 앱 리뷰와 경쟁 앱을 살펴봤습니다. 네 가지 빈틈이 반복해서 드러났습니다.</p>
+ </div>
+ <div class="gaps">
+  <div><b>은행 동기화</b><span>Plaid 같은 애그리게이터는 미국·유럽 중심이고 연결이 자주 끊깁니다. 1–3★ 리뷰에서 가장 많이 나온 불만입니다.</span></div>
+  <div><b>수동 입력</b><span>저렴한 앱은 수동 입력만 지원하고, 사용자는 결국 손을 놓게 됩니다.</span></div>
+  <div><b>제로 기반 예산</b><span>YNAB은 1년에 약 $99–109이며, 예산 하나에 통화 하나만 쓸 수 있습니다.</span></div>
+  <div><b>국가별 문자 가계부 앱</b><span>나라마다 앱이 따로 있고, 대부분 Android 전용이며, 통화도 하나만 지원합니다.</span></div>
+  <div class="ans"><b>Ledgerly의 해법</b><span>휴대폰에 이미 도착하는 결제 알림을 읽고, 모든 데이터를 기기 안에 두고, 어떤 통화든 지원하며, 두 플랫폼에서 똑같이 동작합니다.</span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="role"><div class="wrap two">
+ <div>
+  <p class="kick">나의 역할</p>
+  <h2>스펙부터 스토어까지 제품 전체를 책임졌습니다</h2>
+  <p class="lede" style="margin-top:18px">첫 제품 스펙부터 Google Play 비공개 알파 테스트에 올린 서명된 릴리스까지, 혼자 진행한 프로젝트입니다.</p>
+  <p class="note">AI 지원 개발(Claude Code)로 만들었습니다. 제품 방향을 정하고, 결정을 내려 기록했으며, 앱의 모든 영역을 검토하고, QA를 진행해 릴리스를 출시했습니다.</p>
+ </div>
+ <div>
+  <ul class="own">
+   <li><b>제품</b><span>스펙, 제품 원칙, 지역 조사. 범위 축소도 결정으로 기록.</span></li>
+   <li><b>디자인 방향</b><span>"Calm Ink" 테마와 봉투(Envelope) 아이콘. 앱의 영역을 하나씩 검토하고 승인.</span></li>
+   <li><b>아키텍처</b><span>모듈 구성, 컨벤션(정수 금액, 순수 도메인, 생성자 주입), 데이터베이스 마이그레이션.</span></li>
+   <li><b>품질</b><span>단위 테스트, 업로드 전 릴리스 빌드에 대한 QA 보고서 작성.</span></li>
+   <li><b>출시</b><span>앱 서명, 버전 관리, 7개 언어의 스토어 등록정보와 그래픽, 데이터 보안 양식과 개인정보처리방침.</span></li>
+  </ul>
+ </div>
+</div>
+<div class="wrap steps" aria-label="진행 일정">
+ <div class="on"><b>12월 5일</b><span>제품 스펙과 지역 조사</span></div>
+ <div class="on"><b>12월 6일</b><span>KMP 기본 골격, 도메인·데이터 레이어</span></div>
+ <div class="on"><b>12월 6–7일</b><span>영역별 Calm Ink 리디자인</span></div>
+ <div class="on"><b>12월 7–10일</b><span>영수증, 자동 기록, 다국어(i18n), 개인정보 보호, 스토어 준비</span></div>
+ <div class="on"><b>12월 11일</b><span>QA 보고서, v0.1.0 태그 및 업로드</span></div>
+</div>
+</section>
+
+<section class="band" id="capture"><div class="wrap">
+ <p class="kick">자동 기록의 작동 방식</p>
+ <h2>먼저 기록하고, 그다음 확인: 자동화가 혼자 장부에 쓰는 일은 없습니다</h2>
+ <p class="lede" style="margin-top:18px">결제 메시지는 휴대폰 안에서 지역별 규칙 팩이 파싱하고, 중복 검사를 거쳐 자동 기록함(Inbox)에 보관됩니다. 사용자는 항목마다 확인, 수정, 건너뛰기 중 하나를 고릅니다.</p>
+ <figure>
+  <div class="dia">
+   <svg viewBox="0 0 900 290" role="img" aria-label="네 가지 경로로 들어온 결제 메시지를 규칙 팩이 파싱하고 중복을 걸러 낸 뒤, 사용자가 확인해 장부에 넣을 때까지 자동 기록함에 보관합니다. 모든 과정은 휴대폰 안에서 이루어집니다">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <rect x="6" y="6" width="888" height="250" rx="18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="6 6"/>
+    <text x="22" y="278" font-size="13" fill="currentColor" opacity=".7">점선 안의 모든 과정은 휴대폰에서 실행됩니다. 메시지 텍스트는 휴대폰 밖으로 나가지 않습니다.</text>
+    <g font-size="13" fill="currentColor" font-family="Instrument Sans,system-ui,sans-serif">
+     <g fill="none" stroke="currentColor" stroke-opacity=".5"><rect x="24" y="28" width="190" height="40" rx="10"/><rect x="24" y="84" width="190" height="40" rx="10"/><rect x="24" y="140" width="190" height="40" rx="10"/><rect x="24" y="196" width="190" height="40" rx="10"/></g>
+     <text x="119" y="53" text-anchor="middle">은행·지갑 앱 푸시 알림</text>
+     <text x="119" y="109" text-anchor="middle">은행 문자 알림</text>
+     <text x="119" y="165" text-anchor="middle">Apple Pay (단축어)</text>
+     <text x="119" y="221" text-anchor="middle">붙여넣기 또는 공유</text>
+     <g stroke="currentColor" stroke-opacity=".6" fill="none" marker-end="url(#ar)"><path d="M214 48 C240 48 240 120 262 124"/><path d="M214 104 C236 104 240 128 262 130"/><path d="M214 160 C236 160 240 136 262 136"/><path d="M214 216 C240 216 240 144 262 142"/></g>
+     <rect x="266" y="100" width="150" height="66" rx="12" fill="none" stroke="currentColor"/>
+     <text x="341" y="128" text-anchor="middle" font-weight="600">규칙 팩</text>
+     <text x="341" y="148" text-anchor="middle" opacity=".7">8개 지역</text>
+     <line x1="416" y1="133" x2="462" y2="133" stroke="currentColor" marker-end="url(#ar)"/>
+     <text x="439" y="122" text-anchor="middle" font-size="12" opacity=".7">금액</text>
+     <rect x="466" y="100" width="150" height="66" rx="12" fill="none" stroke="currentColor"/>
+     <text x="541" y="128" text-anchor="middle" font-weight="600">중복 검사</text>
+     <text x="541" y="148" text-anchor="middle" opacity=".7">10분 이내</text>
+     <line x1="616" y1="133" x2="662" y2="133" stroke="currentColor" marker-end="url(#ar)"/>
+     <text x="639" y="122" text-anchor="middle" font-size="12" opacity=".7">신규</text>
+     <rect x="666" y="100" width="100" height="66" rx="12" style="fill:var(--signal)"/>
+     <text x="716" y="138" text-anchor="middle" font-weight="600" style="fill:var(--on-signal)">자동 기록함</text>
+     <line x1="766" y1="133" x2="790" y2="133" style="stroke:var(--mint)" stroke-width="2" marker-end="url(#ar)"/>
+     <text x="778" y="92" text-anchor="middle" font-size="12" style="fill:var(--mint)">탭 한 번</text>
+     <rect x="794" y="100" width="86" height="66" rx="12" fill="none" stroke="currentColor"/>
+     <text x="837" y="138" text-anchor="middle" font-weight="600">장부</text>
+    </g>
+   </svg>
+  </div>
+  <figcaption>Android에서는 메시지 앱의 알림에서 은행 문자를 읽기 때문에 Ledgerly에 SMS 권한이 필요 없습니다. iOS에서는 단축어 자동화가 Apple Pay의 금액과 가맹점을 App Intent로 넘겨줍니다.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band alt" id="architecture"><div class="wrap two">
+ <div>
+  <p class="kick">아키텍처</p>
+  <h2>중심에는 순수 Kotlin, 바깥에는 얇은 플랫폼 셸</h2>
+  <p class="lede" style="margin-top:18px">모든 화면, 내비게이션, 로직을 공유합니다. 도메인 레이어에는 Android, iOS, 데이터베이스 코드가 전혀 없어서, 예산 엔진과 모든 파서를 일반 Kotlin 코드로 테스트합니다.</p>
+  <p style="margin-top:14px" class="mute">Gradle 컨벤션 플러그인으로 8개 모듈의 빌드 설정을 한곳에서 관리합니다. SQLDelight 마이그레이션은 저장된 스키마와 대조해 검증하고, Koin 의존성 그래프 전체를 해석하는 테스트를 두어 바인딩이 빠지면 휴대폰에서 크래시가 나는 대신 단위 테스트가 실패합니다.</p>
+ </div>
+ <figure style="margin:0">
+  <div class="dia">
+   <svg viewBox="0 0 760 400" role="img" aria-label="모듈 그래프: Android 앱과 iOS 앱은 shared에 의존하고, shared는 core data와 디자인 시스템에 의존합니다. data는 순수 도메인 모듈과 데이터베이스에 의존하며, 이 둘은 모두 model과 money에 의존합니다">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-size="13" fill="currentColor" font-family="Instrument Sans,system-ui,sans-serif" text-anchor="middle">
+     <g fill="none" stroke="currentColor" stroke-opacity=".55">
+      <rect x="80" y="16" width="260" height="46" rx="10"/><rect x="420" y="16" width="260" height="46" rx="10"/>
+      <rect x="80" y="106" width="600" height="56" rx="10"/>
+      <rect x="80" y="206" width="260" height="46" rx="10"/><rect x="420" y="206" width="260" height="46" rx="10"/>
+      <rect x="420" y="282" width="260" height="46" rx="10"/>
+      <rect x="80" y="342" width="600" height="46" rx="10" stroke-opacity=".35"/>
+     </g>
+     <rect x="80" y="282" width="260" height="46" rx="10" style="fill:var(--signal)"/>
+     <text x="210" y="44">androidApp</text><text x="550" y="44">iosApp (Swift 셸)</text>
+     <text x="380" y="130" font-weight="600">shared</text>
+     <text x="380" y="149" opacity=".7" font-size="12">모든 화면, 내비게이션, Koin, 생체 인증, OCR, 자동 기록 권한 처리</text>
+     <text x="210" y="234">core:data · 리포지토리, 환율, 백업</text>
+     <text x="550" y="234">core:designsystem · Calm Ink</text>
+     <text x="210" y="303" style="fill:var(--on-signal)" font-weight="600">core:domain</text>
+     <text x="210" y="320" style="fill:var(--on-signal)" font-size="12">예산 엔진, 파서, 플랫폼 코드 없음</text>
+     <text x="550" y="310">core:database · SQLDelight</text>
+     <text x="380" y="370">core:model · core:money (정수 최소 단위, 정확한 환율 계산)</text>
+     <g stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar2)">
+      <line x1="210" y1="62" x2="210" y2="104"/><line x1="550" y1="62" x2="550" y2="104"/>
+      <line x1="210" y1="162" x2="210" y2="204"/><line x1="550" y1="162" x2="550" y2="204"/>
+      <line x1="210" y1="252" x2="210" y2="280"/><line x1="300" y1="252" x2="470" y2="280"/>
+     </g>
+     <text x="614" y="88" font-size="12" opacity=".7">Shared.framework</text>
+    </g>
+   </svg>
+  </div>
+  <figcaption>화살표는 각 모듈이 의존하는 대상을 가리킵니다. domain과 database는 모두 model과 money를 기반으로 합니다.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band"><div class="wrap fold">
+ <div class="tab"><img src="ledgerly/fold-activity.jpg" alt="폴더블에서 실행한 Ledgerly: 왼쪽은 거래 내역 목록, 오른쪽은 거래 편집 화면" loading="lazy"></div>
+ <div>
+  <p class="kick">적응형 레이아웃</p>
+  <h2>폴더블과 넓은 화면에서는 2단 레이아웃</h2>
+  <p class="lede" style="margin-top:18px">화면 너비가 600dp 이상이면 하단 바가 측면 레일로 바뀌고, 목록의 상세 화면이 목록 옆에 열립니다. 같은 Compose 코드로 휴대폰, 폴더블, 태블릿을 모두 지원하며, 아랍어용 오른쪽에서 왼쪽(RTL) 레이아웃과 큰 글꼴, 모션 줄이기 설정도 지원합니다.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="decisions"><div class="wrap">
+ <p class="kick">주요 결정</p>
+ <h2>모든 선택을 이유, 되돌리는 방법과 함께 기록합니다</h2>
+ <p class="lede" style="margin-top:18px">저장소에 52개 결정을 기록한 로그가 있습니다. 그중 제품에 가장 큰 영향을 준 결정입니다.</p>
+ <div class="cards">
+  <div><h3>금액은 항상 정수, float은 쓰지 않음</h3><p>모든 금액은 최소 통화 단위의 Long 값입니다. KRW와 JPY는 소수점이 없고 USD는 소수점 둘째 자리까지 있어서, float을 쓰면 오차가 쌓입니다. 외화 거래는 원래 금액과 환산 금액을 모두 저장합니다.</p></div>
+  <div><h3>SMS 권한 없이</h3><p>READ_SMS를 쓰려면 Play 정책 예외 승인이 필요한데, 가계부 앱이 이를 받기는 어렵습니다. 메시지 앱의 알림을 읽으면 더 좁은 권한으로 같은 텍스트를 얻을 수 있습니다.</p><small>결정 #7</small></div>
+  <div><h3>자동화는 장부가 아닌 자동 기록함을 채움</h3><p>파서는 틀릴 수 있으므로, 자동 기록된 항목은 사용자의 탭 한 번을 기다립니다. 10분 안에 금액과 입출금 방향이 같으면 중복으로 보되, 두 메시지에 적힌 가맹점이 다르면 중복으로 보지 않습니다.</p><small>결정 #34</small></div>
+  <div><h3>기록이 먼저, 예산은 준비됐을 때</h3><p>제로 기반 예산은 직접 켜야 하는 기능으로 기본값은 꺼짐입니다. 그래서 예산 방법론을 따로 배우지 않아도 첫날부터 앱이 쓸모 있습니다.</p><small>결정 #28</small></div>
+  <div><h3>잠금 화면은 앱을 덮는 방식</h3><p>다시 잠길 때 화면을 교체하자 입력하던 거래와 처리 대기 중인 카메라 결과가 사라졌습니다. 화면을 덮는 방식은 이를 그대로 유지하면서, 뒤로 가기를 막고 접근성 서비스에서 UI를 숨깁니다.</p><small>결정 #29</small></div>
+  <div><h3>분석 데이터에 금액은 없음</h3><p>이벤트에는 화면과 기능 이름만 담기고 금액, 이름, 메모, 메시지 텍스트는 절대 담기지 않으며, 수집을 끌 수도 있습니다. Android 자동 클라우드 백업은 꺼 두었고, 백업은 암호화되어 사용자가 정한 위치에 저장됩니다.</p><small>결정 #27, #50</small></div>
+ </div>
+</div></section>
+
+<section class="band" id="hard"><div class="wrap">
+ <p class="kick">어려웠던 점</p>
+ <h2>실제 데이터에서만 드러난 문제들</h2>
+ <div class="hard">
+  <div><h3>엉뚱한 자리에 놓인 영수증 합계</h3><p><b>문제</b>ML Kit이 품목 열 다음에 가격 열을 따로 반환해서 "TOTAL"이 해당 금액 옆에 오지 않았습니다. 미국 설정으로 읽은 유로 영수증에서는 05/12가 5월 12일이 되었습니다.</p><p><b>해결</b>두 플랫폼 모두 OCR 텍스트 박스로 인쇄된 행을 다시 구성하고, 영수증에 인쇄된 통화로 일/월 순서를 정하게 했습니다.</p></div>
+  <div><h3>영어 설정 휴대폰에서 읽는 한국어 영수증</h3><p><b>문제</b>휴대폰 언어에 맞는 모델만 실행되어 한국어 영수증을 라틴 문자로 읽었습니다. iOS에서는 옆으로 찍은 사진에서 텍스트가 전혀 나오지 않았습니다.</p><p><b>해결</b>계좌 통화와 기본 통화의 언어에 맞는 CJK 모델도 함께 실행하고(KRW → 한국어, JPY → 일본어), 사진 방향 정보를 Vision에 넘기도록 했습니다.</p></div>
+  <div><h3>Android 15가 가리는 은행 문자 내용</h3><p><b>문제</b>Android 15는 민감하다고 판단한 알림의 내용을 가리는데, 은행 메시지도 상당수 여기에 해당해 자동 기록이 텍스트를 받지 못합니다.</p><p><b>해결</b>내용이 가려진 것을 감지하면, 자동 기록함에서 사용자에게 대신 메시지를 Ledgerly로 공유하도록 안내합니다.</p></div>
+  <div><h3>구형 휴대폰의 구형 SQLite</h3><p><b>문제</b>minSdk 26 기기에 탑재된 SQLite 3.18에는 UPSERT가 없습니다.</p><p><b>해결</b>최신 SQL 기능을 쓰지 않는다는 프로젝트 규칙을 두고, 모든 스키마 변경에는 저장된 스키마와 대조해 검증한 마이그레이션을 함께 넣습니다.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="status"><div class="wrap">
+ <p class="kick">현황</p>
+ <h2>v0.1.0, Google Play 비공개 알파 테스트 진행 중</h2>
+ <p class="lede" style="margin-top:18px">비공개 알파 트랙에 출시해, 정식 출시 전에 베타 테스터들이 사용하고 있습니다. 무료이며 광고나 인앱 결제가 없습니다. 공개 스토어 링크는 추후 공개할 예정입니다.</p>
+ <div class="status">
+  <div class="ok"><h3>출시된 기능</h3><ul>
+   <li>모든 통화를 지원하는 장부, 분할 거래, 반복 거래, 잔액 맞추기, 리포트, 순자산</li>
+   <li>알림 자동 기록(Android), 단축어와 Siri(iOS), 영수증 OCR</li>
+   <li>위젯, 런처 바로가기, Face ID / 지문 잠금</li>
+   <li>암호화 백업, CSV 가져오기·내보내기(YNAB 형식 포함)</li>
+   <li>모든 지역의 은행 메시지 형식을 실제 메시지로 검증</li>
+   <li>실제 Android 휴대폰에서 영수증 스캔 테스트</li>
+  </ul></div>
+ </div>
+
+ <div class="ea" id="early-access">
+  <div>
+   <h3>얼리 액세스 신청</h3>
+   <p>Ledgerly는 Google Play에서 비공개 테스트 중입니다. Play 스토어에 로그인된 Google 계정의 이메일 주소를 보내 주시면 테스터 목록에 추가해, 정식 출시 전까지 앱을 사용하실 수 있게 해 드리겠습니다.</p>
+   <p>현재는 Android만 지원합니다. 이메일 주소는 Web3Forms를 통해 저에게 전달되며, 테스트 초대에만 사용합니다.</p>
+  </div>
+  <form id="ea-form" novalidate>
+   <label for="ea-email">Google Play 이메일</label>
+   <div class="field">
+    <input id="ea-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required aria-describedby="ea-hint">
+    <button class="go" type="submit">얼리 액세스 요청</button>
+   </div>
+   <input type="checkbox" name="botcheck" id="ea-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+   <p class="hint" id="ea-hint">Android 휴대폰의 Play 스토어에 로그인된 Google 계정입니다.</p>
+   <div class="sent" id="ea-done" hidden>
+    <p><b>요청을 보냈습니다.</b> <span id="ea-done-email"></span> 주소를 테스터 목록에 추가하고, 테스트 참여 링크를 이메일로 보내 드리겠습니다.</p>
+   </div>
+   <div class="sent" id="ea-sent" hidden>
+    <p><b>요청을 자동으로 보내지 못했습니다.</b> 아래 방법으로 직접 보내 주세요.</p>
+    <div class="row">
+     <a class="btn" id="ea-mail" href="#">이메일 앱 열기</a>
+     <a class="btn" id="ea-gmail" href="#" target="_blank" rel="noopener">Gmail에서 열기</a>
+     <button class="btn" type="button" id="ea-copy-to">주소 복사</button>
+     <button class="btn" type="button" id="ea-copy-msg">메시지 복사</button>
+    </div>
+    <dl>
+     <dt>받는 사람</dt><dd id="ea-to"></dd>
+     <dt>제목</dt><dd id="ea-subject"></dd>
+     <dt>메시지</dt><dd id="ea-body"></dd>
+    </dl>
+    <p class="hint" id="ea-copied" aria-live="polite"></p>
+   </div>
+  </form>
+ </div>
+</div></section>
+</main>
+
+<nav class="case-next" aria-label="다음 케이스 스터디">
+  <div class="wrap">
+    <a class="next-link" href="pulsecheck.ko.html">
+      <span class="mono">다음 케이스 <span class="sep">/</span> 03 / 06</span>
+      <span class="next-title">PulseCheck <span class="arr" aria-hidden="true">→</span></span>
+      <span class="next-sub">휴대폰 카메라로 측정하는 심박변이도(HRV)</span>
+    </a>
+    <a class="all-work btn btn-line" href="../index.ko.html#projects">전체 프로젝트</a>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <p>Hagos Alema(하고스)<br><span class="mute">시니어 Android 엔지니어, 서울</span></p>
+    </div>
+    <div class="footer-end">
+      <p class="copyright mono">&copy; 2026 Hagos Alema</p>
+      <a href="#main" class="btn-scroll-top mono" aria-label="맨 위로">위로 ↑</a>
+    </div>
+  </div>
+</footer>
+<script>
+{
+const KEY='01714c45-e823-41bb-b0db-cfddaa243b60';
+const form=document.getElementById('ea-form'),input=document.getElementById('ea-email'),go=form.querySelector('.go'),bot=document.getElementById('ea-bot');
+const hint=document.getElementById('ea-hint'),done=document.getElementById('ea-done'),sent=document.getElementById('ea-sent'),out=document.getElementById('ea-copied');
+const to=['hagosalema.mit','gmail.com'].join('@');
+const hintText=hint.textContent,goText=go.textContent;
+let subject='',body='';
+const fallback=()=>{
+ const su=encodeURIComponent(subject),bo=encodeURIComponent(body);
+ document.getElementById('ea-mail').href='mailto:'+to+'?subject='+su+'&body='+bo;
+ document.getElementById('ea-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+su+'&body='+bo;
+ document.getElementById('ea-to').textContent=to;
+ document.getElementById('ea-subject').textContent=subject;
+ document.getElementById('ea-body').textContent=body;
+ out.textContent='';
+ sent.hidden=false;
+};
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=input.value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  hint.textContent='Google Play 계정의 이메일 주소를 입력해 주세요. 예: you@gmail.com';
+  hint.classList.add('err');input.setAttribute('aria-invalid','true');input.focus();return;
+ }
+ hint.textContent=hintText;hint.classList.remove('err');input.removeAttribute('aria-invalid');
+ subject='Ledgerly early access: '+email;
+ body="안녕하세요 Hagos 님,\nGoogle Play에서 Ledgerly 얼리 액세스를 신청하고 싶습니다.\nGoogle Play 이메일: "+email+"\n감사합니다";
+ done.hidden=true;sent.hidden=true;
+ go.disabled=true;go.textContent='보내는 중…';
+ try{
+  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:KEY,subject,from_name:'Ledgerly early access',email,message:body,botcheck:bot.checked})});
+  const data=await res.json();
+  if(!res.ok||!data.success)throw new Error(data.message||res.status);
+  document.getElementById('ea-done-email').textContent=email;
+  done.hidden=false;form.reset();
+ }catch(err){fallback()}
+ finally{go.disabled=false;go.textContent=goText}
+});
+const copy=(text,what)=>{
+ const ok=()=>{out.textContent=what+'를 복사했습니다.'},fail=()=>{out.textContent='여기서는 복사가 차단되어 있습니다. 위의 텍스트를 직접 선택해 주세요.'};
+ try{navigator.clipboard.writeText(text).then(ok,fail)}catch(err){fail()}
+};
+document.getElementById('ea-copy-to').addEventListener('click',()=>copy(to,'주소'));
+document.getElementById('ea-copy-msg').addEventListener('click',()=>copy(body,'메시지'));
+}
+</script>
+</body>
+</html>

@@ -8,148 +8,46 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Case study of Ledgerly: an offline-first, multi-currency money manager for Android and iOS built with Kotlin Multiplatform. Payment alerts become transactions you confirm with one tap.">
+<link rel="alternate" hreflang="en" href="ledgerly.html">
+<link rel="alternate" hreflang="ko" href="ledgerly.ko.html">
+<link rel="alternate" hreflang="x-default" href="ledgerly.html">
+<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles/main.css">
+<link rel="stylesheet" href="../styles/case.css">
 <script src="../js/app.js" defer></script>
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#0a0e13);--card:light-dark(#fff,#10161d);--raised:light-dark(#eeede7,#18212b);--line:light-dark(#e4e2da,#1e2833);--ink:light-dark(#0f1720,#e8eef2);--mute:light-dark(#5b6773,#8a99a8);--body:light-dark(#3e4a56,#c4ced6);--body2:light-dark(#3e4a56,#b7c2cb);--mint:light-dark(#0a7d5e,#4de8b8);--fill:#4de8b8;--soft:light-dark(rgba(10,125,94,.1),rgba(77,232,184,.14));--navbg:light-dark(rgba(247,246,242,.9),rgba(10,14,19,.88));--dash:light-dark(#cfcdc4,#2a3744);--glow:light-dark(rgba(77,232,184,.35),rgba(77,232,184,.22));--shadow:light-dark(rgba(15,23,32,.22),rgba(0,0,0,.55))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.fig b{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,5.4vw,56px);font-weight:700;letter-spacing:-.02em}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.01em;max-width:22ch}
-h3{font-size:19px;font-weight:600}
-p{margin:0}
-a{color:var(--mint)}
-img{max-width:100%;display:block}
-.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--body);max-width:60ch}
-.mute{color:var(--mute)}
-.kick{color:var(--mint);font-weight:600;font-size:15px;margin-bottom:12px}
-.hero{background:radial-gradient(120% 90% at 85% 10%,var(--glow),transparent 60%),var(--bg);padding-top:calc(clamp(32px,5vw,72px) + 80px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{margin-bottom:18px}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
-.meta div span{display:block;color:var(--mute);font-size:14px}
-.meta div b{font-weight:500}
-.phones{position:relative;aspect-ratio:1/1.16;max-width:620px;width:100%;margin-inline:auto}
-.phone{position:absolute;width:44%;aspect-ratio:1080/2400;border-radius:28px;border:6px solid #1b242e;background:#000;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
-.phone img{width:100%;height:100%;object-fit:cover}
-.phone.a{left:2%;top:10%;transform:rotate(-6deg)}
-.phone.b{left:28%;top:0;z-index:2}
-.phone.c{left:54%;top:10%;transform:rotate(6deg)}
-.chip{left:50%;bottom:2%;transform:translateX(-50%);max-width:94%;text-align:center;position:absolute;z-index:3;background:var(--fill);color:#0a0e13;font:600 14px Inter,sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
-.figs{background:var(--fill);color:#0a0e13}
-.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
-.fig b{display:block;font-size:clamp(34px,4vw,48px)}
-.fig span{font-size:15px;font-weight:500}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
-.two>div>p+p{margin-top:14px}
-.gaps{display:grid;gap:2px;border-radius:18px;overflow:hidden}
-.gaps div{background:var(--card);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.gaps b{font-weight:600}
-.gaps span{color:var(--mute);font-size:15px}
-.gaps div.ans{background:var(--soft)}
-.gaps div.ans span{color:var(--ink)}
-.alt{background:var(--card)}
-ul.own{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-ul.own li{padding:14px 16px;background:var(--raised);border-radius:14px}
-ul.own li b{display:block;font-weight:600}
-ul.own li span{color:var(--mute);font-size:15px}
-.note{margin-top:20px;padding:14px 16px;border:1px dashed var(--dash);border-radius:14px;color:var(--body);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
-.steps div{border-top:3px solid var(--line);padding-top:12px}
-.steps div.on{border-color:var(--mint)}
-.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:15px;color:var(--mint)}
-.steps span{font-size:15px}
-figure{margin:32px 0 0}
-.dia{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.dia svg{display:block;width:100%;min-width:720px;height:auto;color:var(--ink)}
-figcaption{color:var(--mute);font-size:15px;margin-top:12px;max-width:70ch}
-.fold{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.fold .tab{border-radius:22px;border:6px solid #1b242e;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
-.cards div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.cards h3{margin-bottom:8px}
-.cards p{color:var(--body2);font-size:15.5px}
-.cards small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
-.hard{display:grid;gap:14px;margin-top:28px}
-.hard div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
-.hard h3{color:var(--ink)}
-.hard p{font-size:15.5px;color:var(--body2)}
-.hard p b{display:block;color:var(--mute);font-weight:500;font-size:14px;margin-bottom:4px}
-.status{margin-top:28px}
-.status>div{border-radius:18px;padding:22px}
-.status .ok{background:var(--soft)}
-.status h3{margin-bottom:12px}
-.status ul{margin:0;padding-left:20px;list-style:disc;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px;font-size:15.5px}
-.cta{display:inline-flex;align-items:center;margin-top:24px;min-height:48px;padding:12px 24px;border-radius:99px;background:var(--fill);color:#0a0e13;font-weight:600;text-decoration:none}
-.cta:hover{background:#7ff0cc}
-.ea{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
-.ea h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:10px}
-.ea p{color:var(--body2);font-size:15.5px}
-.ea p+p{margin-top:10px}
-.ea label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.ea .field{display:flex;flex-wrap:wrap;gap:10px}
-.ea input{flex:1 1 220px;min-height:48px;font:16px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--dash);background:var(--card);color:var(--ink)}
-.ea input[aria-invalid=true]{border-color:light-dark(#b42318,#ff8a80)}
-.ea .go{flex:none;min-height:48px;padding:10px 22px;border:0;border-radius:12px;background:var(--fill);color:#0a0e13;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
-.ea .go:hover{background:#7ff0cc}
-.ea input:focus-visible,.ea button:focus-visible,.ea a:focus-visible,.cta:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
-.ea .hint{font-size:14px;color:var(--mute);margin-top:8px}
-.ea .hint.err{color:light-dark(#b42318,#ff8a80)}
-.ea .sent{margin-top:18px;padding:16px;border-radius:14px;background:var(--soft)}
-.ea .sent[hidden]{display:none}
-.ea .go:disabled{opacity:.6;cursor:progress}
-.ea .sent p{color:var(--ink)}
-.ea .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ea .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.ea dl{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
-.ea dt{color:var(--mute)}
-.ea dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:15px}
-@media(max-width:860px){
- .hero .wrap,.two,.fold,.ea{grid-template-columns:minmax(0,1fr)}
- .hard div{grid-template-columns:minmax(0,1fr);gap:8px}
-}
-@media(max-width:520px){.gaps div{grid-template-columns:minmax(0,1fr);gap:4px}.meta{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.chip{white-space:normal;width:max-content;font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Header -->
-  <header class="site-header" id="site-header">
-    <div class="header-container">
-      <a href="../index.html" class="logo" aria-label="Hagos Alema Home">
-        <span class="logo-accent">&lt;</span>Hagos<span class="logo-last"> Alema</span><span class="logo-accent">/&gt;</span>
-      </a>
-      <a href="../index.html#projects" class="back-link">
-        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        Back to Projects
-      </a>
-      <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-      </div>
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="brand" aria-label="Hagos Alema, home">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <span class="brand-name">Hagos Alema</span>
+    </a>
+    <a href="../index.html#projects" class="back-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+      All work
+    </a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Language"><a href="ledgerly.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="ledgerly.ko.html" hreflang="ko" lang="ko">KO</a></nav>
+      <button id="theme-toggle" class="icon-btn theme-toggle-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
+<main id="main" class="case-page">
 <section class="band hero" id="top"><div class="wrap">
+ <p class="case-mast mono"><span><span class="case-no">Case 02</span> <span class="sep">/</span> Android &amp; iOS app <span class="sep">/</span> Solo</span><span class="status"><i class="dot dot-alpha" aria-hidden="true"></i>Closed alpha on Google Play</span></p>
  <div>
-  <p class="kick">Case study · Android &amp; iOS app</p>
   <h1>Ledgerly: a money manager that fills itself in</h1>
   <p class="lede">An offline-first budgeting app that turns the payment alerts already on your phone into transactions you confirm with one tap. No bank login, any currency, one Kotlin codebase for Android and iOS.</p>
   <a class="cta" href="#early-access">Get early access</a>
@@ -228,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
     <rect x="6" y="6" width="888" height="250" rx="18" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="6 6"/>
     <text x="22" y="278" font-size="13" fill="currentColor" opacity=".7">Everything inside the dashed line runs on the phone. Message text never leaves it.</text>
-    <g font-size="13" fill="currentColor" font-family="Inter,sans-serif">
+    <g font-size="13" fill="currentColor" font-family="Instrument Sans,system-ui,sans-serif">
      <g fill="none" stroke="currentColor" stroke-opacity=".5"><rect x="24" y="28" width="190" height="40" rx="10"/><rect x="24" y="84" width="190" height="40" rx="10"/><rect x="24" y="140" width="190" height="40" rx="10"/><rect x="24" y="196" width="190" height="40" rx="10"/></g>
      <text x="119" y="53" text-anchor="middle">Bank / wallet push</text>
      <text x="119" y="109" text-anchor="middle">Bank SMS notification</text>
@@ -245,8 +143,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
      <text x="541" y="148" text-anchor="middle" opacity=".7">10 min window</text>
      <line x1="616" y1="133" x2="662" y2="133" stroke="currentColor" marker-end="url(#ar)"/>
      <text x="639" y="122" text-anchor="middle" font-size="12" opacity=".7">new</text>
-     <rect x="666" y="100" width="100" height="66" rx="12" fill="#4de8b8"/>
-     <text x="716" y="138" text-anchor="middle" font-weight="600" fill="#0a0e13">Inbox</text>
+     <rect x="666" y="100" width="100" height="66" rx="12" style="fill:var(--signal)"/>
+     <text x="716" y="138" text-anchor="middle" font-weight="600" style="fill:var(--on-signal)">Inbox</text>
      <line x1="766" y1="133" x2="790" y2="133" style="stroke:var(--mint)" stroke-width="2" marker-end="url(#ar)"/>
      <text x="778" y="92" text-anchor="middle" font-size="12" style="fill:var(--mint)">1 tap</text>
      <rect x="794" y="100" width="86" height="66" rx="12" fill="none" stroke="currentColor"/>
@@ -269,7 +167,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="dia">
    <svg viewBox="0 0 760 400" role="img" aria-label="Module graph: the Android and iOS apps depend on shared, which depends on core data and the design system; data depends on the pure domain module and the database; both depend on model and money">
     <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-    <g font-size="13" fill="currentColor" font-family="Inter,sans-serif" text-anchor="middle">
+    <g font-size="13" fill="currentColor" font-family="Instrument Sans,system-ui,sans-serif" text-anchor="middle">
      <g fill="none" stroke="currentColor" stroke-opacity=".55">
       <rect x="80" y="16" width="260" height="46" rx="10"/><rect x="420" y="16" width="260" height="46" rx="10"/>
       <rect x="80" y="106" width="600" height="56" rx="10"/>
@@ -277,14 +175,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <rect x="420" y="282" width="260" height="46" rx="10"/>
       <rect x="80" y="342" width="600" height="46" rx="10" stroke-opacity=".35"/>
      </g>
-     <rect x="80" y="282" width="260" height="46" rx="10" fill="#4de8b8"/>
+     <rect x="80" y="282" width="260" height="46" rx="10" style="fill:var(--signal)"/>
      <text x="210" y="44">androidApp</text><text x="550" y="44">iosApp (Swift shell)</text>
      <text x="380" y="130" font-weight="600">shared</text>
      <text x="380" y="149" opacity=".7" font-size="12">all screens, navigation, Koin, biometrics, OCR, capture access</text>
      <text x="210" y="234">core:data · repositories, FX, backup</text>
      <text x="550" y="234">core:designsystem · Calm Ink</text>
-     <text x="210" y="303" fill="#0a0e13" font-weight="600">core:domain</text>
-     <text x="210" y="320" fill="#0a0e13" font-size="12">budget engine, parsers, no platform code</text>
+     <text x="210" y="303" style="fill:var(--on-signal)" font-weight="600">core:domain</text>
+     <text x="210" y="320" style="fill:var(--on-signal)" font-size="12">budget engine, parsers, no platform code</text>
      <text x="550" y="310">core:database · SQLDelight</text>
      <text x="380" y="370">core:model · core:money (integer minor units, exact FX)</text>
      <g stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar2)">
@@ -384,12 +282,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </form>
  </div>
 </div></section>
+</main>
 
-<footer class="band"><div class="wrap">
- <span>Ledgerly · Kotlin Multiplatform · Android &amp; iOS</span>
- <span>Screens are from the v0.1.0 build with sample data.</span>
-</div></footer>
+<nav class="case-next" aria-label="Next case study">
+  <div class="wrap">
+    <a class="next-link" href="pulsecheck.html">
+      <span class="mono">Next case <span class="sep">/</span> 03 of 06</span>
+      <span class="next-title">PulseCheck <span class="arr" aria-hidden="true">→</span></span>
+      <span class="next-sub">Heart-rate variability from the phone camera</span>
+    </a>
+    <a class="all-work btn btn-line" href="../index.html#projects">All work</a>
+  </div>
+</nav>
 
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <p>Hagos Alema<br><span class="mute">Senior Android Engineer, Seoul</span></p>
+    </div>
+    <div class="footer-end">
+      <p class="copyright mono">&copy; 2026 Hagos Alema</p>
+      <a href="#main" class="btn-scroll-top mono" aria-label="Back to top">Top ↑</a>
+    </div>
+  </div>
+</footer>
 <script>
 {
 const KEY='01714c45-e823-41bb-b0db-cfddaa243b60';

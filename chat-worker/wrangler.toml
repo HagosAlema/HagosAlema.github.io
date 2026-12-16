@@ -1,0 +1,14 @@
+name = "hagos-portfolio-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Cloudflare Workers AI runs the model; the free plan includes a daily allowance.
+# `npm run dev` also calls the real model, so local tests use that allowance too.
+[ai]
+binding = "AI"
+
+# Per-visitor limit: 5 questions a minute from one IP address.
+[[ratelimits]]
+name = "CHAT_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }

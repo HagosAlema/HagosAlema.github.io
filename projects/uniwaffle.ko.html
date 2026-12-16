@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniWaffle 암호화폐 지갑 | Hagos Alema(하고스) 포트폴리오</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="UniWaffle 케이스 스터디: 시드 구문이 없는 Android용 멀티체인 비수탁형 암호화폐 지갑. 키를 비밀키 조각으로 나눠 패스코드(PIN), 얼굴, 기기, 서버에 묶었습니다. Hagos Alema(하고스)가 아키텍처를 설계하고 Android 개발을 이끌었습니다.">
+<link rel="alternate" hreflang="en" href="uniwaffle.html">
+<link rel="alternate" hreflang="ko" href="uniwaffle.ko.html">
+<link rel="alternate" hreflang="x-default" href="uniwaffle.html">
+<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../styles/main.css">
+<link rel="stylesheet" href="../styles/case.css">
+<script src="../js/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="../index.ko.html" class="brand" aria-label="Hagos Alema, 홈">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <span class="brand-name">Hagos Alema</span>
+    </a>
+    <a href="../index.ko.html#projects" class="back-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+      전체 프로젝트
+    </a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="언어"><a href="uniwaffle.html" hreflang="en" lang="en">EN</a><a href="uniwaffle.ko.html" hreflang="ko" lang="ko" aria-current="page">KO</a></nav>
+      <button id="theme-toggle" class="icon-btn theme-toggle-btn" type="button" aria-label="라이트/다크 테마 전환">
+        <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case-page">
+<section class="band hero" id="top"><div class="wrap">
+ <p class="case-mast mono"><span><span class="case-no">케이스 01</span> <span class="sep">/</span> Android 앱 <span class="sep">/</span> LTCware</span><span class="status"><i class="dot dot-live" aria-hidden="true"></i>Google Play 출시</span></p>
+ <div>
+  <h1>UniWaffle: 시드 구문 없는 암호화폐 지갑</h1>
+  <p class="lede">개인 키를 한 덩어리로 저장하지 않는 멀티체인 비수탁형(셀프 커스터디) 지갑입니다. 각 키를 비밀키 조각으로 나눠 사용자의 패스코드(PIN), 얼굴, 기기, 그리고 서버에 하나씩 묶습니다. 그래서 요소 하나를 잃어도 복구할 수 있고, 하나를 훔쳐도 쓸모가 없습니다.</p>
+  <div class="meta">
+   <div><span>역할</span><b>Android 엔지니어: 아키텍처 설계자이자 리드 컨트리뷰터</b></div>
+   <div><span>기간</span><b>2022년 9월 ~ 2026년 11월, v0.2 ~ v1.0.8</b></div>
+   <div><span>플랫폼</span><b>Android 8 이상, 스마트폰과 폴더블, 5개 언어</b></div>
+   <div><span>기술 스택</span><b>Kotlin, Jetpack Compose, Hilt, Room, Trust Wallet Core, C++/JNI, Firebase</b></div>
+  </div>
+  <div class="links">
+   <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.ltcware.uniwaffle" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Google Play에서 다운로드" width="186" height="72"></a>
+   <a class="pdf" href="uniwaffle/Hagos_Alema_UniWaffle_Case_Study.pdf" target="_blank" rel="noopener">PDF 케이스 스터디 다운로드</a>
+  </div>
+ </div>
+ <div class="keyart">
+  <svg viewBox="0 0 520 500" role="img" aria-label="개인 키는 기기에서 패스코드, 얼굴, 기기, 서버의 네 비밀키 조각으로 나뉩니다. 복구용 비밀키 조각은 Google Block Store, 클라우드 또는 USB 드라이브에 보관됩니다. 비밀키 조각은 서명할 때만 기기에서 합쳐집니다.">
+   <defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+   <g font-family="Instrument Sans,system-ui,sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
+    <rect x="160" y="14" width="200" height="56" rx="14" fill="none" stroke="currentColor" stroke-dasharray="5 5" stroke-opacity=".6"/>
+    <text x="260" y="38" font-weight="600">개인 키</text>
+    <text x="260" y="57" font-size="12" opacity=".7">한 덩어리로 저장되지 않음</text>
+    <line x1="260" y1="70" x2="260" y2="104" stroke="currentColor" stroke-opacity=".6" marker-end="url(#k)"/>
+    <rect x="110" y="108" width="300" height="50" rx="14" style="fill:var(--fill)"/>
+    <text x="260" y="130" font-weight="600" style="fill:var(--onfill)">기기에서 분할</text>
+    <text x="260" y="148" font-size="12" style="fill:var(--onfill)">Shamir 비밀 분산, JNI 기반 C++</text>
+    <g stroke="currentColor" stroke-opacity=".55" fill="none" marker-end="url(#k)">
+     <path d="M180 158 C180 178 75 180 75 200"/><path d="M230 158 C230 182 200 184 200 200"/><path d="M290 158 C290 182 320 184 320 200"/><path d="M340 158 C340 178 445 180 445 200"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-opacity=".6">
+     <rect x="14" y="204" width="122" height="74" rx="12"/><rect x="139" y="204" width="122" height="74" rx="12"/><rect x="264" y="204" width="122" height="74" rx="12"/><rect x="389" y="204" width="122" height="74" rx="12"/>
+    </g>
+    <text x="75" y="236" font-weight="600">패스코드</text><text x="75" y="256" font-size="12" opacity=".7">내가 아는 것</text>
+    <text x="200" y="236" font-weight="600">얼굴</text><text x="200" y="256" font-size="12" opacity=".7">기기 내 라이브니스</text>
+    <text x="325" y="236" font-weight="600">기기</text><text x="325" y="256" font-size="12" opacity=".7">내가 가진 것</text>
+    <text x="450" y="236" font-weight="600">서버</text><text x="450" y="256" font-size="12" opacity=".7">서버 측에 보관</text>
+    <rect x="14" y="306" width="497" height="82" rx="14" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="6 6"/>
+    <text x="262" y="330" font-weight="600">복구용 비밀키 조각</text>
+    <g font-size="13">
+     <rect x="34" y="344" width="146" height="30" rx="15" fill="currentColor" fill-opacity=".08"/><text x="107" y="364">Google Block Store</text>
+     <rect x="190" y="344" width="146" height="30" rx="15" fill="currentColor" fill-opacity=".08"/><text x="263" y="364">암호화된 클라우드</text>
+     <rect x="346" y="344" width="146" height="30" rx="15" fill="currentColor" fill-opacity=".08"/><text x="419" y="364">USB 콜드 스토리지</text>
+    </g>
+    <line x1="260" y1="388" x2="260" y2="420" stroke="currentColor" stroke-opacity=".6" marker-end="url(#k)"/>
+    <rect x="110" y="424" width="300" height="56" rx="14" fill="none" style="stroke:var(--mint)" stroke-width="2"/>
+    <text x="260" y="448" font-weight="600" style="fill:var(--mint)">서명할 때 기기에서 결합</text>
+    <text x="260" y="467" font-size="12" opacity=".7">비밀키 조각 하나만 훔쳐서는 쓸모없음</text>
+   </g>
+  </svg>
+ </div>
+</div></section>
+
+<section class="band figs" aria-label="주요 수치"><div class="wrap">
+ <div class="fig"><b>1,621</b><span>직접 작성한 커밋, 프로젝트 전체의 40%</span></div>
+ <div class="fig"><b>19</b><span>직접 설계한 아키텍처의 Gradle 모듈</span></div>
+ <div class="fig"><b>203K</b><span>Kotlin 코드 줄 수</span></div>
+ <div class="fig"><b>15</b><span>지원 블록체인 (Bitcoin, Ethereum, Solana, Sui, Tron 포함)</span></div>
+ <div class="fig"><b>~300</b><span>단일 목적 유스케이스</span></div>
+ <div class="fig"><b>4년</b><span>v0.2부터 Google Play의 v1.0.x 버전까지</span></div>
+</div></section>
+
+<section class="band" id="problem"><div class="wrap two">
+ <div>
+  <p class="kick">문제</p>
+  <h2>시드 구문 하나가 분실과 도난 모두의 단일 실패 지점</h2>
+  <p class="lede" style="margin-top:18px">비수탁형 지갑은 개인 키 전체를 12개 또는 24개의 단어에 맡깁니다. 대부분의 사람은 이 단어들을 안전하게 지킬 준비가 되어 있지 않고, 다른 대안들은 결국 다른 누군가를 믿으라고 요구합니다.</p>
+ </div>
+ <div class="gaps">
+  <div><b>구문을 잃어버리면</b><span>자금은 사라집니다. 도움을 청할 곳도 없습니다.</span></div>
+  <div><b>누군가 찾아내면</b><span>세계 어디에서든 자금을 훔쳐 갈 수 있습니다.</span></div>
+  <div><b>수탁형 지갑</b><span>거래소가 키를 보관하므로, 사용자는 자기 자산을 직접 보유하는 것이 아니라 회사를 믿고 맡기는 셈입니다.</span></div>
+  <div class="ans"><b>UniWaffle의 해법</b><span>키를 나누고 각 비밀키 조각을 서로 다른 요소, 즉 알고 있는 것, 자신의 신체, 가지고 있는 것에 하나씩 묶습니다. 요소 하나를 잃어도 복구할 수 있고, 하나를 도난당해도 쓸모가 없습니다.</span></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="role"><div class="wrap two">
+ <div>
+  <p class="kick">나의 역할</p>
+  <h2>아키텍처를 설계하고 지갑 대부분을 구현</h2>
+  <p class="lede" style="margin-top:18px">v0.2 출시 전인 2022년 9월에 합류해 2026년 11월 퇴사할 때까지, Android 엔지니어 4명 안팎의 팀에서 프로젝트에 가장 활발하게 기여한 엔지니어였습니다.</p>
+  <p class="note">수치는 2026년 12월 기준 프로젝트의 git 기록에서 가져왔습니다. 전체 브랜치의 커밋 4,006개 중 1,621개가 제 커밋입니다. 제 커밋 중 250개 이상이 Jira 티켓을 참조하며, 변경 사항은 Bitbucket 풀 리퀘스트를 거칩니다.</p>
+ </div>
+ <div>
+  <ul class="own">
+   <li><b>아키텍처</b><span>팀 전체가 기반으로 삼는 멀티 모듈 클린 아키텍처를 설계했고, 제품이 커지는 데 맞춰 확장했습니다.</span></li>
+   <li><b>지갑과 Web3</b><span>Bitcoin, Ethereum, Solana, Sui, Tron의 서명과 송금, WalletConnect v2와 Sign-In with Ethereum.</span></li>
+   <li><b>보안</b><span>키 관리와 복구, Block Store 기반 스마트 백업, 온디바이스 얼굴 라이브니스 검사, Play Integrity 기반 App Check.</span></li>
+   <li><b>UI</b><span>모든 화면이 사용하는 디자인 시스템 모듈의 주 작성자이며, Compose UI의 상당 부분을 만들었습니다.</span></li>
+   <li><b>릴리스</b><span>서명 빌드를 위한 Bitbucket Pipelines와 fastlane, v1.0.x 릴리스 라인, 크래시 분류와 대응, 스토어 정책 준수.</span></li>
+  </ul>
+ </div>
+</div>
+<div class="wrap steps" aria-label="타임라인">
+ <div class="on"><b>2022</b><span>합류, 암호화폐 가져오기와 자산 관리, v0.2 출시</span></div>
+ <div class="on"><b>2023</b><span>v0.3 ~ v0.5: 송금 파이프라인과 Bitcoin, 체인 추가</span></div>
+ <div class="on"><b>2024</b><span>v0.6 ~ v0.7: WalletConnect, Solana NFT, 네이티브 Tron 서명</span></div>
+ <div class="on"><b>2025</b><span>v0.8 ~ v0.9: Sui, 스테이블코인 계정, 클라우드 복구</span></div>
+ <div class="on"><b>2026</b><span>v1.0.0 ~ v1.0.8: 콜드 스토리지, 라이브니스 검사, Navigation 3, 스마트 백업. 11월 퇴사</span></div>
+</div>
+</section>
+
+<section class="band" id="architecture"><div class="wrap">
+ <div class="two">
+ <div>
+  <p class="kick">아키텍처</p>
+  <h2>보안이 중요한 코드는 독립된 모듈로</h2>
+ </div>
+ <div>
+  <p class="lede">19개의 Gradle 모듈로 이루어진 앱의 클린 아키텍처를 설계했습니다. 도메인 모듈은 순수 Kotlin으로, 엔티티와 리포지토리 인터페이스, 그리고 공통 베이스 클래스 위에 만든 약 300개의 단일 목적 유스케이스로 구성됩니다. 데이터 모듈은 이 인터페이스를 구현하며 Hilt로 바인딩됩니다. UI는 전부 Jetpack Compose이며, 데이터베이스에서 화면까지 Coroutines와 Flow로 이어집니다.</p>
+  <p style="margin-top:14px" class="mute">비밀 분산, 네이티브 얼굴 인식 모듈, 지갑 코어, USB 저장소는 각각 별도 모듈에 있습니다. 그래서 모듈마다 따로 변경하고 리뷰하고 테스트할 수 있으며, 새 체인이나 복구 방식을 추가해도 다른 모듈은 건드리지 않습니다. 그동안 빌드를 Kotlin DSL로 옮기고, 디자인 시스템 모듈과 USB 모듈, Navigation 3 호환 모듈을 추가했으며, 앱에 더 이상 필요 없는 모듈은 제거했습니다.</p>
+ </div>
+ </div>
+ <figure>
+  <div class="dia">
+   <svg viewBox="0 0 760 430" role="img" aria-label="네 개의 계층. 프레젠테이션: app, designsystem. 도메인: crypto, keymanagement, secretsharing, bio, access, user, securechatting, common과 앱 도메인 모듈 두 개. 데이터: datasource, walletcore, secretshare, C++로 작성된 bioinfo, usblib, 콜드 스토리지. 외부: Trust Wallet Core, Reown WalletKit, Firebase, dlib, CameraX와 ML Kit, 체인 RPC.">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-size="13" fill="currentColor" font-family="Instrument Sans,system-ui,sans-serif">
+     <g font-size="12" font-weight="600" opacity=".7" letter-spacing=".06em"><text x="16" y="52">프레젠테이션</text><text x="16" y="152">도메인</text><text x="16" y="262">데이터</text><text x="16" y="372">외부</text></g>
+     <g fill="none" stroke="currentColor" stroke-opacity=".5">
+      <rect x="140" y="22" width="604" height="50" rx="12"/>
+      <rect x="140" y="110" width="604" height="80" rx="12"/>
+      <rect x="140" y="226" width="604" height="72" rx="12" stroke-opacity="0"/>
+      <rect x="140" y="338" width="604" height="72" rx="12" stroke-dasharray="6 6" stroke-opacity=".35"/>
+     </g>
+     <rect x="140" y="226" width="604" height="72" rx="12" fill="none" style="stroke:var(--mint)" stroke-width="1.5"/>
+     <text x="442" y="52" text-anchor="middle">:app (Compose 화면, ViewModel, StateFlow)  ·  :designsystem</text>
+     <text x="442" y="140" text-anchor="middle">:domain:crypto · :domain:keymanagement · :domain:secretsharing</text>
+     <text x="442" y="161" text-anchor="middle">:domain:bio · :domain:access · :domain:user · :domain:securechatting</text>
+     <text x="442" y="181" text-anchor="middle" opacity=".75">:domain:common · :appdomain:access · :appdomain:coldstorage   (순수 Kotlin)</text>
+     <text x="442" y="254" text-anchor="middle">:data:datasource (Room, Retrofit) · :data:walletcore · :data:secretshare</text>
+     <text x="442" y="276" text-anchor="middle">:data:bioinfo (C++/JNI) · :appdata:usblib · :appdata:coldstorage · :appdata:datasource</text>
+     <text x="442" y="366" text-anchor="middle" opacity=".85">Trust Wallet Core · Reown WalletKit · Firebase (Auth, Firestore, FCM, App Check)</text>
+     <text x="442" y="388" text-anchor="middle" opacity=".85">dlib · CameraX + ML Kit · Google Block Store · 체인 RPC 및 인덱서</text>
+     <g stroke="currentColor" stroke-opacity=".6" marker-end="url(#ar2)"><line x1="442" y1="72" x2="442" y2="107"/><line x1="442" y1="223" x2="442" y2="193"/><line x1="442" y1="298" x2="442" y2="335"/></g>
+     <text x="452" y="94" font-size="12" opacity=".7">유스케이스 호출</text>
+     <text x="452" y="214" font-size="12" opacity=".7">리포지토리 인터페이스 구현 (Hilt)</text>
+    </g>
+   </svg>
+  </div>
+  <figcaption>도메인 계층은 어디에도 의존하지 않습니다. UI가 도메인을 호출하고, 데이터 계층이 도메인의 인터페이스를 구현합니다. 네이티브 C++ 코드는 데이터 모듈 뒤에만 둡니다.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band alt" id="built"><div class="wrap">
+ <p class="kick">구현한 것</p>
+ <h2>기기 안의 키부터 브라우저 속 dApp까지</h2>
+ <div class="cards">
+  <div><h3>멀티체인 트랜잭션 엔진</h3><p>하나의 공통 송금 베이스 위에 체인별 서명·송금 유스케이스를 두어 Bitcoin의 UTXO, Ethereum과 Tron의 secp256k1, Solana와 Sui의 Ed25519를 처리합니다. 송금 파이프라인을 리팩터링하고, 네이티브 Tron 서명을 추가했으며, Sui와 NFT 지원을 공동으로 개발했습니다.</p><span class="tagline">Trust Wallet Core · Coroutines · Paging 3 · Room</span></div>
+  <div><h3>키 관리와 복구</h3><p>키 관리 도메인과 콜드 스토리지 기능의 주 작성자입니다. 비밀키 조각 생성과 재설정, 단일·다중 비밀키 조각 복구, 클라우드 복구, 그리고 GPT를 지원하는 USB 대용량 저장장치 라이브러리 기반의 USB 내보내기와 복구를 구현했습니다.</p><span class="tagline">비밀 분산 · Android USB 호스트 · Hilt</span></div>
+  <div><h3>Block Store 기반 스마트 백업</h3><p>암호화된 비밀키 조각을 Google Block Store에 백업하며, 클라우드 사본은 종단 간 암호화됩니다. 기기의 비밀키 조각이 바뀌면 백그라운드 리프레셔가 백업을 다시 쓰고, 복구는 이메일·전화번호 인증, 새 패스코드, 얼굴 등록 순으로 진행됩니다.</p><span class="tagline">Google Block Store · 종단 간 암호화 · Hilt</span></div>
+  <div><h3>온디바이스 얼굴 라이브니스 검사</h3><p>CMake로 빌드한 C++·JNI 래퍼를 통해 dlib을 사용합니다. 제스처 애니메이션과 함께 제시하는 무작위 머리 방향 챌린지와 3프레임 중 2프레임 투표로 사진이나 영상 재생을 이용한 공격을 막습니다.</p><span class="tagline">C++ · JNI · CMake · NDK · CameraX · ML Kit</span></div>
+  <div><h3>WalletConnect와 One-Click Auth</h3><p>WalletConnect v2 페어링, 세션, 서명 요청과 Sign-In with Ethereum 승인 흐름, 그리고 인앱 dApp 브라우저. 요청은 패스코드 화면을 통과할 때까지 대기하며, 서명 키는 내비게이션 경로(route)로 절대 전달되지 않습니다.</p><span class="tagline">Reown WalletKit · SIWE (EIP-4361) · WebView</span></div>
+  <div><h3>플랫폼과 릴리스</h3><p>Navigation 3, AGP 9와 Gradle 9.6, 16 KB 페이지 크기 지원, Play Integrity 기반 Firebase App Check, Remote Config를 이용한 강제 업데이트, 그리고 v1.0.8까지 서명 릴리스를 내보낸 Bitbucket Pipelines와 fastlane.</p><span class="tagline">AGP 9 · NDK 29 · R8 · fastlane · Crashlytics</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="stack" aria-labelledby="stack-title"><div class="wrap">
+ <div class="two">
+  <div>
+   <p class="kick">기술 스택</p>
+   <h2 id="stack-title">UniWaffle을 만든 기술</h2>
+  </div>
+  <div>
+   <p class="lede">v1.0.8 릴리스에 쓰인 라이브러리와 도구를 계층별로 정리했습니다. 대부분은 코드베이스 전반에서 다뤄 본 것이고, 점으로 표시한 항목은 직접 구현했거나 다시 구축했거나 주도한 것입니다.</p>
+   <p class="stack-key mono"><i aria-hidden="true"></i>직접 구현, 재구축 또는 주도</p>
+  </div>
+ </div>
+ <div class="stack">
+  <div>
+   <h3>언어와 플랫폼</h3>
+   <ul>
+    <li><b>Kotlin 2.3</b><span>약 203K줄, JVM 17 대상.</span></li>
+    <li><b>Coroutines와 Flow</b><span>데이터베이스에서 화면까지.</span></li>
+    <li><b>Android 8 ~ 16</b><span>minSdk 26, target SDK 36, 스마트폰과 폴더블 지원.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>16 KB 메모리 페이지</b><span>Android 15의 16 KB 페이지 크기에 맞춰 비밀 분산 라이브러리와 얼굴 인식 라이브러리를 다시 빌드했습니다.</span></li>
+    <li><b>5개 언어</b><span>한국어, 영어, 스페인어, 일본어, 중국어 간체.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>아키텍처</h3>
+   <ul>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>클린 아키텍처, MVVM</b><span>Gradle 모듈 19개. 도메인 모듈은 순수 Kotlin이며 도메인 밖의 어떤 것에도 의존하지 않습니다.</span></li>
+    <li><b>Hilt</b><span>WorkManager 워커를 포함한 모듈 전반의 의존성 주입.</span></li>
+    <li><b>약 300개의 유스케이스</b><span>공통 베이스 클래스 위에서 각각 한 가지 일만 합니다.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>앱과 SDK 분리</b><span>지갑 SDK와 앱을 별도 계층으로 나누고, 각각 자체 데이터베이스를 둡니다.</span></li>
+    <li><b>Dokka</b><span>도메인 모듈 문서 자동 생성.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>UI</h3>
+   <ul>
+    <li><b>Jetpack Compose, Material 3</b><span>모든 화면, Compose BOM 2026.05 기준.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>Navigation 3</b><span>직접 만든 navcompat 모듈을 통해 적용했습니다. Navigation 3 위에 Navigation 2 API를 유지하며, 타입이 지정된 키를 사용합니다.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>디자인 시스템 모듈</b><span>컬러 토큰, 7가지 굵기의 Wanted Sans, 모서리 반경과 간격, 공용 컴포넌트.</span></li>
+    <li><b>Coil, Lottie, Media3</b><span>이미지, 애니메이션, 얼굴 촬영 화면의 가이드 영상.</span></li>
+    <li><b>적응형 레이아웃</b><span>폴더블과 대화면에서 2열 목록, edge-to-edge 화면.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>네이티브 코드와 온디바이스 ML</h3>
+   <ul>
+    <li><b>C++17, JNI, CMake, NDK 29</b><span>네이티브 모듈은 데이터 계층 인터페이스 뒤에만 둡니다.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>임계값 비밀 분산</b><span>C++ 라이브러리가 키를 패스코드, 얼굴, 기기, 서버 비밀키 조각으로 분할하고 다시 복원합니다. 이 위에 다중 비밀키 조각 복구와 클라우드 복구를 구현했습니다.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>dlib 얼굴 인식</b><span>128개 값으로 이루어진 얼굴 디스크립터와, 기기에서 학습하는 사용자별 소형 신경망. 랜드마크 모델을 약 100 MB에서 9 MB로 줄이고, 라이브니스 챌린지와 3프레임 중 2프레임 투표를 추가했습니다.</span></li>
+    <li><b>CameraX, ML Kit</b><span>얼굴 감지와 크롭, 눈·머리 방향 검사, QR 스캔.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>USB 대용량 저장장치</b><span>libaums(SCSI over USB, FAT32)를 리포지토리에 내장하고, GPT 파티션 리더를 직접 추가했습니다.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>블록체인과 Web3</h3>
+   <ul>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>Trust Wallet Core 4.3</b><span>15개 체인의 HD 지갑과 서명. 래퍼 모듈의 대부분을 작성했습니다.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>Reown WalletKit 1.6</b><span>EVM 체인, Solana, Sui, Tron, Bitcoin, XRP용 WalletConnect v2 세션.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>Sign-In with Ethereum</b><span>One-Click Auth (EIP-4361).</span></li>
+    <li><b>BouncyCastle, EdDSA</b><span>Ed25519와 해싱.</span></li>
+    <li><b>WebView dApp 브라우저</b><span>dApp에서 오는 지갑 딥 링크를 가로챕니다.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>보안과 인증</h3>
+   <ul>
+    <li><b>javax.crypto</b><span>저장된 비밀키 조각에 AES-CBC, 그리고 SHA-256, SHA-512, HMAC-SHA512.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>Google Block Store</b><span>스마트 백업. 종단 간 암호화되며 비밀키 조각이 바뀌면 갱신됩니다.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>App Check, Play Integrity</b><span>백엔드 요청에 정품 앱에서 보낸 요청이라는 증명을 담습니다.</span></li>
+    <li><b>BiometricPrompt</b><span>패스코드 화면, 설정 화면, 메인 화면에서 기기 잠금 해제 수단으로 인증.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>Remote Config, In-App Updates</b><span>최소 버전에 못 미치면 업데이트를 강제하는 게이트.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>데이터와 백그라운드 작업</h3>
+   <ul>
+    <li><b>Room 2.8</b><span>엔티티 34개를 담은 데이터베이스 2개, 스키마 버전 30, 자동·수동 마이그레이션.</span></li>
+    <li><b>DataStore</b><span>설정과 Quick Pass 비밀키 조각.</span></li>
+    <li><b>Paging 3</b><span>거래 내역, 채팅, 알림.</span></li>
+    <li><b>WorkManager 2.9</b><span>백그라운드 동기화와 NFT 내역.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>네트워크와 백엔드</h3>
+   <ul>
+    <li><b>Retrofit 2.9, OkHttp 4.11</b><span>9개 서비스 인터페이스에 걸친 REST 엔드포인트 97개.</span></li>
+    <li><b>Gson, kotlinx.serialization</b><span>JNI를 오가는 데이터를 포함한 JSON 처리.</span></li>
+    <li><b>Firebase</b><span>Phone Auth, 보안 채팅용 Firestore, Storage, Cloud Messaging, Analytics, NDK를 포함한 Crashlytics.</span></li>
+    <li><b>libphonenumber</b><span>전화번호 파싱과 검증.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>빌드, 릴리스, 테스트</h3>
+   <ul>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>AGP 9.4, Gradle Kotlin DSL</b><span>버전 카탈로그와 KSP. 빌드를 Groovy에서 Kotlin DSL로 옮겼습니다.</span></li>
+    <li><b>R8</b><span>릴리스 빌드의 코드 축소와 리소스 축소.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>Bitbucket Pipelines</b><span>Docker 빌드, 서명된 AAB, Google Play 내부 테스트 트랙 업로드.</span></li>
+    <li class="me"><b><span class="sr-only">직접 구현: </span>fastlane</b><span>test, beta, release 레인과 Screengrab 스크린샷.</span></li>
+    <li><b>JUnit 4, MockK, Robolectric, Truth</b><span>여기에 코루틴, Room, Paging, Compose UI 테스트까지, 테스트 파일 163개.</span></li>
+   </ul>
+  </div>
+ </div>
+ <h3 class="stack-sub">역량</h3>
+ <ul class="skills">
+  <li>Android 아키텍처</li>
+  <li>Kotlin과 Jetpack Compose</li>
+  <li>Coroutines와 Flow</li>
+  <li>C++와 JNI</li>
+  <li>응용 암호학</li>
+  <li>온디바이스 머신러닝</li>
+  <li>멀티체인 서명</li>
+  <li>WalletConnect</li>
+  <li>USB 호스트와 파일 시스템</li>
+  <li>보안 강화</li>
+  <li>데이터베이스 설계와 마이그레이션</li>
+  <li>CI/CD와 릴리스</li>
+  <li>테스트</li>
+  <li>4인 팀에서의 기술 오너십</li>
+ </ul>
+</div></section>
+
+<section class="band screens" id="screens" aria-labelledby="screens-title"><div class="wrap">
+ <p class="kick">인터페이스</p>
+ <h2 id="screens-title">UI로 보는 지갑</h2>
+ <p class="lede">UniWaffle의 실제 UI 화면입니다. 가입할 때 키를 생성하는 과정, 다크·라이트 테마의 스테이블코인 탭과 디지털 자산 탭, 복구가 필요한 기기의 상태, 네 가지 복구 방법, 가격 차트, 보안 채팅에서 자산을 요청하고 보내는 화면, 그리고 dApp이 WalletConnect로 연결해 지갑에 서명을 요청하는 DeFi 탭을 담았습니다.</p>
+ <h3 class="screen-group">키 생성</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-1-passcode.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'패스코드 생성' 화면: 패스코드 입력란, 다시 한 번 입력하는 입력란, 그리고 '기억하기 쉽지만 다른 사람이 추측하기 어려운 패스코드를 설정하세요'라는 팁."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>01 · 패스코드</b>첫 번째 비밀키 조각은 두 번 입력하는 패스코드입니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-2-blink.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'얼굴 등록' 화면: 점선 원 안에 비친 얼굴 카메라 화면과 '눈을 깜빡여 주세요'라는 애니메이션 안내."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>02 · 라이브니스 검사</b>눈을 깜빡이도록 요구하는 라이브니스 챌린지가 있어 정지 사진으로는 통과할 수 없습니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-3-processing.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="얼굴 등록 진행 중: 점선 원 안에서 빛나는 보라색 구체와 '잠시만 기다려주세요' 메시지."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>03 · 처리 중</b>C++·JNI 래퍼 뒤에 있는 dlib 모델이 기기 안에서 얼굴을 확인합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-4-registered.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="얼굴 등록 완료: 점선 고리 안의 파란 체크 표시와 '등록 완료' 메시지."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>04 · 등록 완료</b>얼굴이 두 번째 비밀키 조각이 됩니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-5-setup.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="초기 설정 화면: '초기 설정을 완료하는 중입니다.'라는 문구, 톱니바퀴·열쇠·반짝임 아이콘, '잠시만 기다려주세요' 메시지."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>05 · 설정 중</b>설정이 마무리되는 동안 키가 생성되고 비밀키 조각으로 나뉘므로, 키가 한 덩어리로 저장되는 일은 없습니다.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">지갑이 준비되면</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="스테이블코인 홈, 다크 테마, 스크롤 가능"><img src="uniwaffle/ui-home-1-stablecoin-dark.jpg" width="588" height="1798" loading="lazy" decoding="async" alt="다크 테마의 스테이블코인 홈: 금액이 가려진 스테이블코인 잔액 카드, QR 결제 버튼, 보내기·받기 버튼, '30초만에 백업하고 평생 안심하세요' 배너, USDT·USDC·VISA 보유 내역, 그리고 수신 완료 1건과 처리중인 송금 2건이 있는 거래 내역."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-1-stablecoin-dark-tabs.jpg" width="588" height="80" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>06 · 스테이블코인 홈, 다크</b>스테이블코인 탭: 잔액, QR 결제, 보내기·받기, 보유 자산과 최근 거래, 그리고 30초 백업을 권하는 배너.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="스테이블코인 홈, 라이트 테마, 스크롤 가능"><img src="uniwaffle/ui-home-1-stablecoin-light.jpg" width="588" height="1798" loading="lazy" decoding="async" alt="라이트 테마의 스테이블코인 홈: 금액이 가려진 스테이블코인 잔액 카드, QR 결제 버튼, 보내기·받기 버튼, '30초만에 백업하고 평생 안심하세요' 배너, USDT·USDC·VISA 보유 내역, 그리고 수신 완료 1건과 처리중인 송금 2건이 있는 거래 내역."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-1-stablecoin-light-tabs.jpg" width="588" height="80" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>07 · 스테이블코인 홈, 라이트</b>같은 화면의 라이트 테마.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="디지털 자산, 다크 테마, 스크롤 가능"><img src="uniwaffle/ui-home-2-digital-assets-dark.jpg" width="738" height="1746" loading="lazy" decoding="async" alt="다크 테마의 디지털 자산 화면: BTC·ETH 가격 티커, 370,200 KRW의 총 잔액 카드, QR 촬영 버튼, 보내기·받기 버튼, 비트코인 계정과 이더리움 계정에 나뉜 BTC·ETH·ZRX 보유 내역, 그리고 처리중인 NFT 송금이 포함된 최근 거래."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-2-digital-assets-dark-tabs.jpg" width="738" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>08 · 디지털 자산, 다크</b>Bitcoin·Ethereum 계정별 보유 자산, 실시간 가격 티커, NFT 송금을 포함한 최근 거래 내역.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="디지털 자산, 라이트 테마, 스크롤 가능"><img src="uniwaffle/ui-home-2-digital-assets-light.jpg" width="738" height="1746" loading="lazy" decoding="async" alt="라이트 테마의 디지털 자산 화면: BTC·ETH 가격 티커, 370,200 KRW의 총 잔액 카드, QR 촬영 버튼, 보내기·받기 버튼, 비트코인 계정과 이더리움 계정에 나뉜 BTC·ETH·ZRX 보유 내역, 그리고 처리중인 NFT 송금이 포함된 최근 거래."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-2-digital-assets-light-tabs.jpg" width="738" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>09 · 디지털 자산, 라이트</b>같은 화면의 라이트 테마.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">기기에 복구가 필요할 때</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="복구 필요, 다크 테마, 스크롤 가능"><img src="uniwaffle/ui-recovery-dark.jpg" width="611" height="1790" loading="lazy" decoding="async" alt="복구를 기다리는 다크 테마의 디지털 자산 화면: 송금·결제·디지털 자산 관리 서비스는 복구를 완료해야 이용할 수 있다고 알리는 '복구가 필요합니다!' 카드, 가려진 총 잔액, 30초 백업 배너, BTC·ETH·ZRX 보유 내역, 처리중인 NFT 송금."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-recovery-dark-tabs.jpg" width="611" height="83" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>10 · 복구 필요, 다크</b>기기의 비밀키 조각을 복원해야 할 때는 복구가 끝날 때까지 송금, 결제, 자산 관리를 이용할 수 없습니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="복구 필요, 라이트 테마, 스크롤 가능"><img src="uniwaffle/ui-recovery-light.jpg" width="611" height="1790" loading="lazy" decoding="async" alt="복구를 기다리는 라이트 테마의 디지털 자산 화면: 송금·결제·디지털 자산 관리 서비스는 복구를 완료해야 이용할 수 있다고 알리는 '복구가 필요합니다!' 카드, 가려진 총 잔액, 30초 백업 배너, BTC·ETH·ZRX 보유 내역, 처리중인 NFT 송금."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-recovery-light-tabs.jpg" width="611" height="83" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>11 · 복구 필요, 라이트</b>같은 화면의 라이트 테마.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">지갑 복구</h3>
+ <p class="screen-note">사용자에게 무엇이 남아 있느냐에 따라 네 가지 복구 방법이 있습니다. UniWaffle 서버가 필요한 것은 첫 번째 방법뿐이고, 나머지 세 가지는 회사의 도움 없이도 작동합니다. 어느 방법이든 마지막에는 같은 설정 과정을 거칩니다.</p>
+ <h4 class="screen-path"><span>A</span>UniWaffle 복구 서비스로 복구</h4>
+ <p class="screen-note">패스코드, 등록한 얼굴, 기기 중 적어도 하나의 비밀키 조각이 남아 있을 때. 빠진 비밀키 조각은 UniWaffle 복구 서비스의 서버에서 되찾기 때문에, 이 방법은 회사가 서버를 운영하는 동안에만 쓸 수 있습니다.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-1-shares.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="두 가지 질문이 있는 '비밀키 암호 복구' 화면: '이전에 사용하던 패스코드를 기억하고 있음'에는 '아니오', '이전에 등록한 얼굴로 인증할 수 있음'에는 '예'를 선택함."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>12 · 남은 비밀키 조각 확인</b>아직 쓸 수 있는 것을 앱에 알려 줍니다. 이 예에서는 예전 패스코드는 잊었지만 등록한 얼굴은 아직 쓸 수 있습니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-2-passcode.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="패스코드 입력란 하나가 있는 '패스코드 확인' 화면."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>13 · 패스코드</b>예전 패스코드를 기억한다면 그 패스코드로 해당 비밀키 조각을 엽니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-3-face.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'얼굴 인증' 화면: 점선 원 안의 예시 얼굴과 '원 안에 얼굴을 맞춰주세요' 안내."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>14 · 얼굴</b>기억하지 못한다면 등록한 얼굴로 엽니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-4-email.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'본인 확인' 1/2단계: 계정 이메일과 인증코드 발송 버튼."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>15 · 이메일 인증</b>이어서 본인 확인 1/2단계: 계정 이메일로 받은 인증코드를 입력합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-5-sms.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'본인 확인' 2/2단계: 재발송 버튼이 있는 전화번호, 10분 타이머가 있는 인증코드 입력란, 그리고 '인증코드 발송 완료' 알림."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>16 · 전화번호 인증</b>2/2단계: 문자 메시지로 받은 인증코드, 10분간 유효합니다.</figcaption>
+  </figure></li>
+ </ol>
+ <h4 class="screen-path"><span>B</span>스마트 백업 또는 Block Store로 복구</h4>
+ <p class="screen-note">이전에 암호화된 파일이나 Google Block Store에 백업해 둔 경우.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-sb-1-file.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'스마트 백업 업로드' 화면: 백업 파일을 불러오는 영역, 확장자는 zip만 가능."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>17 · 백업 파일</b>.zip 파일로 된 스마트 백업을 불러옵니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-sb-2-password.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="비밀번호 입력란이 있는 '스마트 백업 비밀번호' 화면."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>18 · 백업 비밀번호</b>백업을 만들 때 설정한 비밀번호로 잠금을 풉니다.</figcaption>
+  </figure></li>
+ </ol>
+ <h4 class="screen-path"><span>C</span>USB 콜드 스토리지로 복구</h4>
+ <p class="screen-note">USB 드라이브나 다른 오프라인 저장장치에 백업해 둔 경우.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-usb-1-disconnected.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="영문으로 표시된 저장장치 연결(Connect Storage Device) 화면: 휴대폰 아래 USB 드라이브 그림, '연결 안 됨(Not connected)' 표시, 비활성화된 다음(Next) 버튼."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>19 · 연결 안 됨</b>백업에 사용한 드라이브를 꽂습니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-usb-2-connected.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="드라이브를 꽂은 같은 화면: '연결됨(Connected)' 표시와 활성화된 다음(Next) 버튼."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>20 · 연결됨</b>연결되면 앱이 이를 표시합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-usb-3-password.jpg" width="375" height="734" loading="lazy" decoding="async" alt="비밀번호 입력란이 있는 '콜드 스토리지 비밀번호' 화면."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>21 · 저장장치 비밀번호</b>비밀번호로 콜드 스토리지의 잠금을 풉니다.</figcaption>
+  </figure></li>
+ </ol>
+ <h4 class="screen-path"><span>D</span>시드 구문으로 복구</h4>
+ <p class="screen-note">시드 구문을 적어 둔 경우.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-seed-1-enter.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'시드 구문 입력' 화면: 스테이블코인용과 디지털 자산용 입력란 두 개, 각각 '붙여넣기' 버튼이 있음."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>22 · 시드 구문</b>구문을 입력하거나 붙여 넣습니다. 스테이블코인 지갑과 디지털 자산은 각각 별도의 구문이 있습니다.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">복구 후 설정</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-1-confirmed.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'키 확인 완료!' 화면: 스캔되는 문서 그림과 '이제 새로운 비밀키 암호를 설정할 차례예요.' 메시지."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>23 · 키 확인 완료</b>모든 방법이 여기로 모입니다. 키가 확인되면 사용자는 새 비밀키 암호를 설정합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-2-passcode.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'새 패스코드 생성' 화면: 패스코드 입력란, 확인 입력란, 팁."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>24 · 새 패스코드</b>복구한 지갑에 쓸 새 패스코드를 만듭니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-3-face.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="'얼굴 등록' 화면: 점선 원 안의 예시 얼굴과 '원 안에 얼굴을 맞춰주세요' 안내."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>25 · 얼굴</b>얼굴을 다시 등록합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-4-blink.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="어둡게 처리된 같은 화면, 얼굴 위에 눈 깜빡임 애니메이션."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>26 · 라이브니스 검사</b>눈을 깜빡여 실제 살아 있는 얼굴임을 증명합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-5-processing.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="앱이 처리하는 동안 분홍색과 파란색 그라데이션으로 채워진 원."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>27 · 처리 중</b>얼굴을 처리합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-6-registered.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="점선 원 안의 파란 체크 표시와 '등록 완료' 문구."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>28 · 등록 완료</b>얼굴 등록이 끝납니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-7-success.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="색종이가 흩날리는 '복구 완료!' 화면: 성공 4개 계정(비트코인, 이더리움, 솔라나, 비엔비)과 실패 2개 계정(베이스, 두 번째 이더리움 계정), 그리고 '확인' 버튼."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>29 · 복구 완료</b>복구가 끝나면 어떤 계정이 복구되었고 어떤 계정이 복구되지 않았는지 알려 줍니다.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">암호화폐 시세</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #1F1F23; --nb-bg: #303034;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-price-dark.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="다크 테마의 '디지털 자산 가격' 화면(Ethereum): 1,293,293 KRW, 1.39% 상승, 변동률이 '마지막 업데이트 시점의 24시간 전과 비교한 변동률'임을 설명하는 툴팁, 한 지점이 선택된 1개월 선 차트, 현재가·최고가·최저가 요약 정보."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>30 · 시세, 다크</b>자산별 가격 추이를 1일 또는 1개월 단위로 보여 주고 현재가, 최고가, 최저가를 함께 표시합니다. 툴팁으로 변동률의 비교 기준을 설명합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light" style="--sb-bg: #FFFFFF; --nb-bg: #FFFFFF;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-price-light.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="라이트 테마의 '디지털 자산 가격' 화면(Ethereum): 1,293,293 KRW, 1.39% 상승, 1 Day가 선택된 1 Day·1 Month 버튼, 한 지점이 선택된 선 차트, 최근 24시간의 현재가·최고가·최저가 요약 정보."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>31 · 시세, 라이트</b>같은 화면의 라이트 테마, 1일 보기.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">채팅에서 요청하고 송금하기</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #000000; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="채팅, 요청하는 쪽 화면, 스크롤 가능"><img src="uniwaffle/ui-chat-request.jpg" width="750" height="1448" loading="lazy" decoding="async" alt="연락처와의 채팅: 100 USDT를 요청하는 사용자의 '송금 요청해요' 카드, 이어서 100 USDT를 보냈다는 상대방의 '송금 보냈어요' 카드와 '거래 상태 확인' 버튼, 그리고 메시지 입력창."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-chat-request-input.jpg" width="750" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>32 · 채팅으로 요청</b>보안 채팅에서 연락처에 100 USDT를 요청합니다. 상대방의 응답은 송금을 확인하는 버튼이 달린 카드로 도착합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #000000; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="채팅, 송금하는 쪽 화면, 스크롤 가능"><img src="uniwaffle/ui-chat-pay.jpg" width="750" height="1560" loading="lazy" decoding="async" alt="송금하는 쪽에서 본 같은 대화: 파란 '송금하기' 버튼이 있는 상대방의 100 USDT '송금 요청해요' 카드, 이어서 100 USDT 송금을 확인하는 사용자의 '송금 보냈어요' 카드와 '거래 상태 확인' 버튼."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-chat-pay-input.jpg" width="750" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>33 · 채팅에서 송금</b>송금하는 쪽 화면: 요청에 송금하기 버튼이 함께 오므로 대화를 벗어나지 않고 돈을 보낼 수 있습니다.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">DeFi와 WalletConnect 트랜잭션</h3>
+ <p class="screen-note">DeFi 탭에는 거래소, 스테이킹, 대출 프로토콜 같은 Web3 서비스가 모여 있습니다. 사용자가 서비스를 열면, 지갑과 dApp을 잇는 개방형 프로토콜인 WalletConnect를 통해 UniWaffle과 연결됩니다. dApp이 요청하는 모든 트랜잭션은 지갑으로 돌아오고, 사용자는 지갑에서 내용을 확인하고 가스비를 고른 뒤 서명합니다. dApp은 키에 절대 접근하지 못합니다.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="DeFi 탭, 스크롤 가능"><img src="uniwaffle/ui-home-3-defi.jpg" width="371" height="1872" loading="lazy" decoding="async" alt="DeFi 탭: 'Web3 서비스를 검색해보세요' 검색창, HEX·TEL·ENS·CRV 상승률을 보여 주는 HOT 토큰 카드, 1inch, Curve, PancakeSwap, Uniswap, Aave, Yearn Finance, Compound, MakerDAO 같은 프로토콜이 담긴 Dex·Staking·Lending 섹션, 그리고 Derivatives·Aggregators·NFT Marketplace 필터가 있는 More 섹션."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-3-defi-tabs.jpg" width="371" height="50" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>34 · DeFi 탭</b>출발점입니다. 인기 토큰과 함께 Web3 서비스 목록을 보여 주고, 거래소·스테이킹·대출 프로토콜을 기능별로 묶었습니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #080809; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="스마트 컨트랙트 호출, 스크롤 가능"><img src="uniwaffle/ui-wc-1-request.jpg" width="750" height="1648" loading="lazy" decoding="async" alt="'거부' 링크가 있는 '스마트 컨트랙트 호출' 시트: 0.33829 ETH(약 1,072,326 KRW) 송금. 자산, 금액, 송금 주소와 요청한 dApp(Uniswap, app.uniswap.org)이 표시되고 dApp에는 경고 표시가 붙어 있음. 빨간 '알려진 보안 위험' 상자는 여러 보안 업체에서 이 도메인을 안전하지 않은 것으로 확인했다고 알림. 그 아래 0.000921 ETH의 가스비와 '가스비 변경' 링크."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-wc-1-request-action.jpg" width="750" height="138" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>35 · 컨트랙트 호출</b>WalletConnect로 연결된 dApp이 지갑에 서명을 요청합니다. 시트는 무엇을 누구에게 어느 사이트를 위해 보내는지 보여 주고, 사이트가 알려진 위협 목록에 있으면 경고하며, 송금하기 버튼을 하단에 고정합니다.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #080809; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen is-tall" tabindex="0" role="region" aria-label="가스비 선택, 스크롤 가능"><img src="uniwaffle/ui-wc-2-gas.jpg" width="750" height="1532" loading="lazy" decoding="async" alt="컨트랙트 호출 화면 위에 열린 '가스비를 선택하세요.' 바텀 시트: High 0.071354 ETH '비싸지만 빠른 새', Medium 0.02389 ETH '귀여운 고양이', Low 0.000921 ETH '느리지만 저렴한 거북이'. 아래에는 '디지털 자산 송금이 처음이신가요?'라는 제목으로 가스비가 어디에서 빠져나가는지, 속도에 어떤 영향을 주는지 알려 주는 팁."></div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">스크롤 ↓</span>
+   </div></div>
+   <figcaption><b>36 · 가스비</b>'가스비 변경'을 누르면 새, 고양이, 거북이로 표현한 세 가지 속도를 고르는 시트가 열리고, 처음 송금하는 사용자를 위한 팁도 함께 보여 줍니다.</figcaption>
+  </figure></li>
+ </ol>
+</div></section>
+
+<section class="band" id="hard"><div class="wrap">
+ <p class="kick">어려웠던 점</p>
+ <h2>실서비스에서만 드러나는 문제들</h2>
+ <div class="hard">
+  <div><h3>전면 재작성 없이 Navigation 3로</h3><p><b>문제</b>큰 앱을 한 번에 Navigation 3로 옮기면 기능 개발이 멈추고 모든 화면을 손봐야 했습니다.</p><p><b>해결</b>Navigation 3 위에 Navigation 2 API를 유지하는 호환 모듈을 만들어, 릴리스를 계속 내보내면서 화면을 하나씩 타입 지정 키로 옮겼습니다.</p></div>
+  <div><h3>중급형 스마트폰에서의 얼굴 인증</h3><p><b>문제</b>얼굴 모델이 크고 느렸으며, 네이티브 오류 하나로 앱 프로세스 전체가 종료될 수 있었습니다.</p><p><b>해결</b>dlib의 68점 랜드마크 모델을 5점 모델로 바꿔 크기와 지연 시간을 줄이고, 네이티브 오류는 복구 가능한 오류로 Kotlin에 반환하도록 했습니다.</p></div>
+  <div><h3>최신 상태를 잃는 백업</h3><p><b>문제</b>비밀키 조각을 재설정하면 Block Store 백업이 기기의 비밀키 조각과 더 이상 일치하지 않았고, 암호문을 비교하는 것만으로는 비밀키 조각이 실제로 바뀌었는지 알 수 없었습니다.</p><p><b>해결</b>비밀키 조각 자체를 비교해 백업을 자동으로 다시 쓰는 리프레셔를 만들고, 이 작업이 실패할 때만 사용자에게 다시 백업하도록 요청합니다.</p></div>
+  <div><h3>있어서는 안 될 곳의 비밀 정보</h3><p><b>문제</b>비밀키 조각 값과 복호화된 백업이 디버그 로그에 남을 수 있었고, 서명 키가 내비게이션 경로로 전달되었으며, WalletConnect 요청이 패스코드 잠금 화면 위에 표시될 수 있었습니다.</p><p><b>해결</b>로그와 경로에서 비밀 정보를 없애고, 프로세스가 종료된 뒤에는 앱을 잠그며, 사용자가 잠금을 해제할 때까지 dApp 요청을 보류합니다.</p></div>
+  <div><h3>Android 15의 16 KB 페이지</h3><p><b>문제</b>16 KB 메모리 페이지를 쓰는 기기는 4 KB로 정렬된 네이티브 라이브러리를 불러올 수 없는데, 앱에는 얼굴 인식용 C++ 코드가 들어 있습니다.</p><p><b>해결</b>네이티브 얼굴 인식 모듈을 16 KB로 정렬된 라이브러리로 다시 빌드해 이런 기기에서도 로드되도록 했습니다.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="status"><div class="wrap">
+ <p class="kick">현황</p>
+ <h2>Google Play 출시, 현재 v1.0.8</h2>
+ <p class="lede" style="margin-top:18px">UniWaffle은 LTCware가 개발합니다. 한국어, 영어, 스페인어, 일본어, 중국어 간체로 제공됩니다.</p>
+ <div class="status">
+  <div class="ok"><h3>출시된 기능</h3><ul>
+   <li>15개 블록체인의 암호화폐, 스테이블코인, NFT 계정</li>
+   <li>시드 없는 키: 패스코드, 얼굴, 기기, 서버 비밀키 조각</li>
+   <li>Block Store, 클라우드, USB 드라이브 또는 시드 구문(니모닉)으로 복구</li>
+   <li>WalletConnect v2, One-Click Auth, dApp 브라우저</li>
+   <li>Firestore 기반 보안 채팅</li>
+   <li>폴더블과 대화면용 레이아웃</li>
+  </ul></div>
+ </div>
+</div></section>
+</main>
+
+<nav class="case-next" aria-label="다음 케이스 스터디">
+  <div class="wrap">
+    <a class="next-link" href="ledgerly.ko.html">
+      <span class="mono">다음 케이스 <span class="sep">/</span> 02 / 06</span>
+      <span class="next-title">Ledgerly <span class="arr" aria-hidden="true">→</span></span>
+      <span class="next-sub">알아서 채워지는 가계부</span>
+    </a>
+    <a class="all-work btn btn-line" href="../index.ko.html#projects">전체 프로젝트</a>
+  </div>
+</nav>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <p>Hagos Alema(하고스)<br><span class="mute">시니어 Android 엔지니어, 서울</span></p>
+    </div>
+    <div class="footer-end">
+      <p class="copyright mono">&copy; 2026 Hagos Alema</p>
+      <a href="#main" class="btn-scroll-top mono" aria-label="맨 위로">위로 ↑</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

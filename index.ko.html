@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hagos Alema(하고스) | Android 전문가 & 블록체인 개발자</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Jetpack Compose, Kotlin, 시드 구문 없는 암호화폐 지갑, 탈중앙화 애플리케이션(DApp)을 전문으로 하는 시니어 Android 엔지니어이자 블록체인 개발자 Hagos Alema(하고스)의 포트폴리오입니다.">
+  <meta name="keywords" content="Hagos Alema, 하고스, Android 엔지니어, 안드로이드 개발자, Kotlin, Jetpack Compose, 암호화폐 지갑, 임계값 비밀 분산, Web3, 블록체인 개발자, Solidity, 서울대학교">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ko" href="index.ko.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Hagos Alema(하고스) | Android 전문가 & 블록체인 개발자">
+  <meta property="og:description" content="완성도 높은 Android 아키텍처, 시드 구문 없는 암호화폐 지갑, 풀스택 DApp을 소개합니다. 서울대학교 석사, 6년 이상의 경력.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hagosalema.dev">
+  <meta property="og:locale" content="ko_KR">
+
+  <!-- Set the theme before first paint -->
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t}catch(e){}})();</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="Hagos Alema, 맨 위로">
+        <span class="brand-mark" aria-hidden="true">HA</span>
+        <span class="brand-name">Hagos Alema</span>
+      </a>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <ul class="nav-list">
+          <li><a href="#projects" class="nav-link"><span class="nav-num">01</span>프로젝트</a></li>
+          <li><a href="#open-source" class="nav-link"><span class="nav-num">02</span>라이브러리</a></li>
+          <li><a href="#skills" class="nav-link"><span class="nav-num">03</span>기술 스택</a></li>
+          <li><a href="#timeline" class="nav-link"><span class="nav-num">04</span>경력</a></li>
+          <li><a href="#playroom" class="nav-link"><span class="nav-num">05</span>플레이룸</a></li>
+          <li><a href="#references" class="nav-link"><span class="nav-num">06</span>레퍼런스</a></li>
+          <li><a href="#contact" class="nav-link nav-link-cta"><span class="nav-num">07</span>연락</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="header-chat" type="button" data-open-chat aria-label="AI 어시스턴트에게 제 경력 질문하기">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12.5a7.5 7.5 0 0 1-11.2 6.5L4 20l1.1-4.3A7.5 7.5 0 1 1 20 12.5Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01" stroke-width="2.4"/></svg>
+          <span class="header-chat-label">AI 채팅</span>
+        </button>
+        <nav class="lang-switch" aria-label="언어"><a href="index.html" hreflang="en" lang="en">EN</a><a href="index.ko.html" hreflang="ko" lang="ko" aria-current="page">KO</a></nav>
+        <button id="theme-toggle" class="icon-btn theme-toggle-btn" type="button" aria-label="라이트/다크 테마 전환">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <button class="icon-btn mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="메뉴 열기">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Sheet -->
+  <div class="mobile-nav-drawer" id="mobile-nav" aria-hidden="true">
+    <nav aria-label="모바일 메뉴">
+      <ul class="mobile-nav-list">
+        <li><a href="#projects" class="mobile-nav-link"><span class="nav-num">01</span>프로젝트</a></li>
+        <li><a href="#open-source" class="mobile-nav-link"><span class="nav-num">02</span>라이브러리</a></li>
+        <li><a href="#skills" class="mobile-nav-link"><span class="nav-num">03</span>기술 스택</a></li>
+        <li><a href="#timeline" class="mobile-nav-link"><span class="nav-num">04</span>경력</a></li>
+        <li><a href="#playroom" class="mobile-nav-link"><span class="nav-num">05</span>플레이룸</a></li>
+        <li><a href="#references" class="mobile-nav-link"><span class="nav-num">06</span>레퍼런스</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span class="nav-num">07</span>연락</a></li>
+      </ul>
+      <p class="mobile-nav-foot mono">hagosalema.mit@gmail.com</p>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- §00 Hero -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="masthead mono">
+          <span>포트폴리오 <span class="sep">/</span> Rev. 2026.12</span>
+          <span class="masthead-mid">Android <span class="sep">·</span> Kotlin <span class="sep">·</span> Web3</span>
+          <span class="masthead-status"><i class="dot dot-live" aria-hidden="true"></i>시니어 Android·Web3·컨설팅 제안 환영</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-main">
+            <p class="eyebrow mono">시니어 Android 엔지니어 <span class="sep">—</span> 대한민국 서울</p>
+            <h1 class="hero-name" id="hero-title"><span class="hero-name-line">Hagos</span> <span class="hero-name-line">Alema<span class="hero-dot" aria-hidden="true">.</span><span class="hero-name-ko">(하고스)</span></span></h1>
+            <p class="hero-statement">
+              화면 아래에 어려운 기술이 숨어 있는, 보안을 최우선으로 하는 Android 앱을 만듭니다.
+              <a href="projects/uniwaffle.ko.html">시드 구문 없는 멀티체인 암호화폐 지갑</a>,
+              <a href="projects/pulsecheck.ko.html">휴대폰 카메라로 측정하는 심박변이도(HRV)</a>, 그리고
+              <a href="#open-source">compose-grid</a>와 <a href="#open-source">LazyCanvas</a> 같은 오픈소스 Jetpack Compose 라이브러리가 그 예입니다.
+            </p>
+            <p class="hero-sub">
+              Kotlin, 클린 아키텍처, JNI 기반 C++로 오프라인 우선 네이티브 Android 앱을 만들고, 임계값 암호, 스마트 컨트랙트, 탈중앙화 모바일 프로토콜 등 블록체인 개발도 합니다. 서울대학교 석사.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-signal">
+                프로젝트 보기
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>
+              </a>
+              <a href="#contact" class="btn btn-line">연락하기</a>
+              <a href="https://github.com/HagosAlema" class="text-link mono" target="_blank" rel="noopener">github.com/HagosAlema ↗</a>
+            </div>
+          </div>
+
+          <aside class="spec-card" aria-label="한눈에 보기">
+            <p class="spec-card-head mono"><span>한눈에 보기</span><span>HA-01</span></p>
+            <dl class="spec">
+              <div><dt>최근 경력</dt><dd>Android 엔지니어, LTCWare · 한양대학교, 2026.11까지</dd></div>
+              <div><dt>경력</dt><dd>Android, 블록체인, 백엔드 분야 6년 이상</dd></div>
+              <div><dt>핵심 기술</dt><dd>Kotlin · Jetpack Compose · C/C++ (JNI) · Solidity</dd></div>
+              <div class="spec-hl"><dt>학력</dt><dd><mark class="hl">서울대학교 컴퓨터공학부 석사</mark></dd></div>
+              <div><dt>언어</dt><dd>암하라어, 티그리냐어(모국어) · 영어(유창) · 한국어(일상 회화)</dd></div>
+              <div><dt>거주지</dt><dd>서울 강남구</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <ul class="figures" aria-label="주요 수치">
+          <li class="figure"><span class="figure-num">1,621</span><span class="figure-label">UniWaffle 커밋 수, 프로젝트 전체의 40%</span></li>
+          <li class="figure"><span class="figure-num">19</span><span class="figure-label">직접 설계한 지갑 아키텍처의 Gradle 모듈 수</span></li>
+          <li class="figure"><span class="figure-num">0.45<small>ms</small></span><span class="figure-label">30 fps 신호 테스트에서 측정한 PulseCheck의 RMSSD 오차</span></li>
+          <li class="figure"><span class="figure-num">3</span><span class="figure-label">Maven Central에 배포한 오픈소스 라이브러리</span></li>
+        </ul>
+      </div>
+      <div class="hero-trace" aria-hidden="true">
+        <svg viewBox="0 0 8000 80" width="6400" height="64" focusable="false"><path d="M0 52h130l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h240l14-5 12 5h60l12-40 18 66 14-36 10 10h130"/></svg>
+      </div>
+    </section>
+
+    <!-- §01 Work -->
+    <section id="projects" class="section" aria-labelledby="work-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-ref mono"><span class="sec-num">§01</span><span>주요 프로젝트</span><span class="sec-count">06건</span></p>
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="work-title">수치로 보는 최근 프로젝트.</h2>
+            <p class="sec-desc">보안 중심 아키텍처, 저수준 네이티브 통합, 블록체인 프로토콜. 각 케이스 스터디에서 문제, 나의 역할, 아키텍처, 그리고 개발 과정에서 문제가 생긴 부분을 다룹니다.</p>
+          </div>
+        </header>
+
+        <div class="cases">
+          <!-- Case 01: UniWaffle -->
+          <article class="case reveal" data-project-id="p1">
+            <div class="case-visual case-visual-diagram" aria-hidden="true">
+              <svg viewBox="0 0 320 240" focusable="false">
+                <g font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor">
+                  <rect x="100" y="22" width="120" height="40" class="dg-key"/>
+                  <text x="160" y="40" class="dg-key-t" font-weight="700">개인 키</text>
+                  <text x="160" y="54" class="dg-key-t" font-size="9">통째로 존재하지 않음</text>
+                  <path d="M160 62v28M160 90H46v30M160 90h-38v30M160 90h38v30M160 90h114v30" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                  <g fill="none" stroke="currentColor" stroke-width="1.2">
+                    <rect x="14" y="120" width="64" height="44"/><rect x="90" y="120" width="64" height="44"/><rect x="166" y="120" width="64" height="44"/><rect x="242" y="120" width="64" height="44"/>
+                  </g>
+                  <text x="46" y="140" font-weight="700">패스코드</text><text x="46" y="154" font-size="9" opacity=".7">아는 것</text>
+                  <text x="122" y="140" font-weight="700">얼굴</text><text x="122" y="154" font-size="9" opacity=".7">나 자신</text>
+                  <text x="198" y="140" font-weight="700">기기</text><text x="198" y="154" font-size="9" opacity=".7">가진 것</text>
+                  <text x="274" y="140" font-weight="700">서버</text><text x="274" y="154" font-size="9" opacity=".7">맡긴 것</text>
+                  <path d="M46 164v22h228v-22M122 164v22M198 164v22M160 186v18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <text x="160" y="222" font-weight="700" class="dg-sign">서명할 때만 결합</text>
+                </g>
+              </svg>
+            </div>
+            <div class="case-body">
+              <p class="case-ref mono"><span>케이스 01</span><span class="status"><i class="dot dot-live" aria-hidden="true"></i>Google Play 출시</span></p>
+              <h3 class="case-title"><a href="projects/uniwaffle.ko.html" class="stretched">UniWaffle</a></h3>
+              <p class="case-text">시드 구문이 없는 멀티체인 암호화폐 지갑입니다. 각 키를 비밀키 조각으로 나누어 패스코드(PIN), 얼굴, 기기, 서버에 각각 묶어 둡니다. 19개 모듈로 이루어진 아키텍처를 설계하고 서명, 지갑 복구, 얼굴 라이브니스 검사를 구현했습니다.</p>
+              <dl class="case-figs">
+                <div><dt>내 커밋</dt><dd>1,621</dd></div>
+                <div><dt>지원 블록체인</dt><dd>15</dd></div>
+              </dl>
+              <p class="case-stack mono">Android · C++ JNI · 암호학</p>
+              <span class="case-cta mono" aria-hidden="true">케이스 스터디 보기 <span class="arr">→</span></span>
+            </div>
+          </article>
+
+          <!-- Case 02: Ledgerly -->
+          <article class="case reveal" data-project-id="p6">
+            <div class="case-visual case-visual-phone">
+              <img src="projects/ledgerly/6-inbox.jpg" alt="Ledgerly의 자동 기록함: 확인을 기다리는 결제 알림" width="1080" height="2400" loading="lazy" decoding="async">
+            </div>
+            <div class="case-body">
+              <p class="case-ref mono"><span>케이스 02</span><span class="status"><i class="dot dot-alpha" aria-hidden="true"></i>비공개 알파</span></p>
+              <h3 class="case-title"><a href="projects/ledgerly.ko.html" class="stretched">Ledgerly</a></h3>
+              <p class="case-text">오프라인 우선, 다중 통화를 지원하는 가계부 앱입니다. 은행·지갑 결제 알림이 거래 내역으로 바뀌어 탭 한 번으로 확인할 수 있고, 온디바이스 영수증 OCR과 제로 기반 예산 기능을 갖췄습니다. Android와 iOS를 하나의 Kotlin 코드베이스로 만듭니다.</p>
+              <dl class="case-figs">
+                <div><dt>코드베이스</dt><dd>1<small>개로 OS 2종 지원</small></dd></div>
+                <div><dt>단위 테스트</dt><dd>145</dd></div>
+              </dl>
+              <p class="case-stack mono">Android / iOS · Kotlin Multiplatform · 핀테크</p>
+              <span class="case-cta mono" aria-hidden="true">케이스 스터디 보기 <span class="arr">→</span></span>
+            </div>
+          </article>
+
+          <!-- Case 03: PulseCheck -->
+          <article class="case reveal" data-project-id="p5">
+            <div class="case-visual case-visual-phone case-visual-night">
+              <img src="projects/img/pulsecheck/06_measure_recording.jpg" alt="실시간 맥박 파형이 표시되는 PulseCheck 측정 화면" width="540" height="1201" loading="lazy" decoding="async">
+            </div>
+            <div class="case-body">
+              <p class="case-ref mono"><span>케이스 03</span><span class="status"><i class="dot dot-live" aria-hidden="true"></i>Google Play 출시</span></p>
+              <h3 class="case-title"><a href="projects/pulsecheck.ko.html" class="stretched">PulseCheck</a></h3>
+              <p class="case-text">네트워크를 전혀 사용하지 않는 프라이버시 우선 Android 앱으로, 휴대폰 카메라로 심박변이도(HRV / RMSSD)를 측정합니다. 영위상(zero-phase) 대역통과 필터링과 포물선 보간을 이용한 서브샘플 단위 피크 추정을 적용했습니다.</p>
+              <dl class="case-figs">
+                <div><dt>네트워크 권한</dt><dd>0</dd></div>
+                <div><dt>RMSSD 오차</dt><dd>0.45<small>ms</small></dd></div>
+              </dl>
+              <p class="case-stack mono">카메라 PPG / HRV · Kotlin DSP · CameraX</p>
+              <span class="case-cta mono" aria-hidden="true">케이스 스터디 보기 <span class="arr">→</span></span>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="sub-head mono">이전 프로젝트 <span class="sub-rule" aria-hidden="true"></span></h3>
+        <ol class="index-list">
+          <li class="index-row reveal" data-project-id="p2">
+            <span class="idx mono">04</span>
+            <span class="yrs mono">2023–2025</span>
+            <h4 class="index-title"><a href="projects/boomplay.ko.html" class="stretched">BOOM PLAY</a></h4>
+            <p class="index-text">EVM과 Solana(SVM) 블록체인에서 스마트 컨트랙트로 동작하는 탈중앙화 예측 플랫폼입니다. MetaMask, Phantom, Privy 지갑과 연동했습니다.</p>
+            <span class="index-stack mono">Solidity · Next.js · DApp</span>
+            <span class="index-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="index-row reveal" data-project-id="p3">
+            <span class="idx mono">05</span>
+            <span class="yrs mono">2019–2023</span>
+            <h4 class="index-title"><a href="projects/buzzi.ko.html" class="stretched">Buzzi</a></h4>
+            <p class="index-text">리워드 기반 UGC 커머스 모바일 앱입니다. 크리에이터가 영상·이미지 리뷰를 공유하고, 기프트 카드로 교환할 수 있는 리워드 포인트를 받습니다.</p>
+            <span class="index-stack mono">Android / iOS · Java · MVVM</span>
+            <span class="index-arrow" aria-hidden="true">→</span>
+          </li>
+          <li class="index-row reveal" data-project-id="p4">
+            <span class="idx mono">06</span>
+            <span class="yrs mono">2023–2025</span>
+            <h4 class="index-title"><a href="projects/unilapse.ko.html" class="stretched">Unilapse</a></h4>
+            <p class="index-text">EIP-2981 로열티, 레이지 민팅, IPFS 기반 탈중앙화 에셋 저장소를 갖춘 엔드투엔드 NFT 마켓플레이스 겸 디지털 자산 민팅 플랫폼입니다.</p>
+            <span class="index-stack mono">NFT · Solidity · React / IPFS</span>
+            <span class="index-arrow" aria-hidden="true">→</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- §02 Libraries -->
+    <section id="open-source" class="section section-alt" aria-labelledby="oss-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-ref mono"><span class="sec-num">§02</span><span>오픈소스</span><span class="sec-count">저장소 04개</span></p>
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="oss-title">Kotlin과 Jetpack Compose를 위한 라이브러리.</h2>
+            <p class="sec-desc">직접 만들어 GitHub와 Maven Central에 공개한 Android 및 Jetpack Compose 라이브러리입니다.</p>
+          </div>
+        </header>
+
+        <ul class="oss-stats" aria-label="GitHub 한눈에 보기">
+          <li><span class="oss-stat-num">14+</span><span class="oss-stat-label mono">공개 저장소</span></li>
+          <li><span class="oss-stat-num">Sonatype</span><span class="oss-stat-label mono">Maven Central 배포</span></li>
+          <li><span class="oss-stat-num">Compose</span><span class="oss-stat-label mono">가상화 전문</span></li>
+          <li class="oss-stat-cta">
+            <a href="https://github.com/HagosAlema" target="_blank" rel="noopener" class="btn btn-ink">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              @HagosAlema 팔로우
+            </a>
+          </li>
+        </ul>
+
+        <div class="libs">
+          <article class="lib reveal">
+            <p class="lib-tags mono">Kotlin · Jetpack Compose · Maven Central</p>
+            <h3 class="lib-title"><a href="https://github.com/HagosAlema/compose-grid" target="_blank" rel="noopener">compose-grid <span aria-hidden="true">↗</span></a></h3>
+            <div class="coord"><code>io.github.hagosalema:grid-core</code><button class="copy-btn mono" type="button" data-copy="io.github.hagosalema:grid-core" aria-label="Maven 좌표 io.github.hagosalema:grid-core 복사">복사</button></div>
+            <p class="lib-text">Jetpack Compose용 고성능 데이터 테이블입니다. 2D 행·열 가상화, 고정 및 크기 조절이 가능한 열, 다중 열 정렬, 행 선택, Paging 3 연동, Material 3 디자인 토큰을 지원합니다.</p>
+            <p class="lib-meta mono"><span>Sonatype Central에 배포</span><a href="https://github.com/HagosAlema/compose-grid" target="_blank" rel="noopener" aria-label="GitHub의 compose-grid">GitHub 저장소 →</a></p>
+          </article>
+
+          <article class="lib reveal">
+            <p class="lib-tags mono">Kotlin · Jetpack Compose · 2D 캔버스 엔진</p>
+            <h3 class="lib-title"><a href="https://github.com/HagosAlema/LazyCanvas" target="_blank" rel="noopener">LazyCanvas <span aria-hidden="true">↗</span></a></h3>
+            <div class="coord"><code>io.github.hagosalema:lazycanvas</code><button class="copy-btn mono" type="button" data-copy="io.github.hagosalema:lazycanvas" aria-label="Maven 좌표 io.github.hagosalema:lazycanvas 복사">복사</button></div>
+            <p class="lib-text">Jetpack Compose UI에 최적화된 가상화 2D 렌더링 캔버스 엔진으로, 무한히 이동하고 확대·축소할 수 있습니다. 뷰포트 컬링과 부드러운 제스처 변환을 처리합니다.</p>
+            <p class="lib-meta mono"><span>무한 팬 &amp; 줌 가상화</span><a href="https://github.com/HagosAlema/LazyCanvas" target="_blank" rel="noopener" aria-label="GitHub의 LazyCanvas">GitHub 저장소 →</a></p>
+          </article>
+
+          <article class="lib reveal">
+            <p class="lib-tags mono">Kotlin · Android SDK · NLP / 음역</p>
+            <h3 class="lib-title"><a href="https://github.com/HagosAlema/habesha-names-android" target="_blank" rel="noopener">habesha-names-android <span aria-hidden="true">↗</span></a></h3>
+            <div class="coord"><code>io.github.hagosalema:names-core</code><button class="copy-btn mono" type="button" data-copy="io.github.hagosalema:names-core" aria-label="Maven 좌표 io.github.hagosalema:names-core 복사">복사</button></div>
+            <p class="lib-text">Kotlin과 Android를 위한 에티오피아/에리트레아 이름 처리 라이브러리입니다. 피델(Fidel) 문자 파싱, 음역 매핑, 철자 변형 생성, 부칭(父稱)을 고려한 퍼지 매칭 기능을 제공합니다.</p>
+            <p class="lib-meta mono"><span>Fidel 음역 &amp; 퍼지 매칭</span><a href="https://github.com/HagosAlema/habesha-names-android" target="_blank" rel="noopener" aria-label="GitHub의 habesha-names-android">GitHub 저장소 →</a></p>
+          </article>
+
+          <article class="lib reveal">
+            <p class="lib-tags mono">Kotlin · 클린 아키텍처 · 멀티 모듈</p>
+            <h3 class="lib-title"><a href="https://github.com/HagosAlema/modular-navigation" target="_blank" rel="noopener">modular-navigation <span aria-hidden="true">↗</span></a></h3>
+            <div class="coord coord-none"><code>github.com/HagosAlema/modular-navigation</code></div>
+            <p class="lib-text">멀티 모듈 Android 아키텍처를 위한 디커플링된 내비게이션 패턴입니다. 화면 라우팅과 딥 링크 처리 시 기능 모듈 간의 직접 의존성을 없앱니다.</p>
+            <p class="lib-meta mono"><span>멀티 모듈 Android 라우터</span><a href="https://github.com/HagosAlema/modular-navigation" target="_blank" rel="noopener" aria-label="GitHub의 modular-navigation">GitHub 저장소 →</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- §03 Toolchain -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-ref mono"><span class="sec-num">§03</span><span>기술 스택</span><span class="sec-count">28개 항목</span></p>
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="skills-title">개발에 쓰는 도구.</h2>
+            <p class="sec-desc">회사 업무, 블록체인 프로젝트, 학술 연구에서 사용해 온 언어, 프레임워크, 도구입니다.</p>
+          </div>
+        </header>
+
+        <div class="toolchain">
+          <div class="tool-col reveal">
+            <h3 class="tool-head"><span class="tool-key mono">A</span>Android 핵심</h3>
+            <ul class="tool-list">
+              <li>Kotlin &amp; Java</li>
+              <li>Jetpack Compose &amp; XML</li>
+              <li>C / C++ 네이티브 모듈 (JNI)</li>
+              <li>임계값 비밀 분산</li>
+              <li>클린 아키텍처 &amp; MVVM</li>
+              <li>Room, Flow, Coroutines</li>
+              <li>Trust Wallet Core &amp; usblib</li>
+            </ul>
+          </div>
+          <div class="tool-col reveal">
+            <h3 class="tool-head"><span class="tool-key mono">B</span>블록체인 &amp; 웹</h3>
+            <ul class="tool-list">
+              <li>Solidity &amp; Rust 스마트 컨트랙트</li>
+              <li>NodeJS, Express &amp; NestJS</li>
+              <li>Next.js, VueJS &amp; ReactJS</li>
+              <li>Web3.js, ethers.js &amp; Hardhat</li>
+              <li>EVM &amp; Solana 연동</li>
+              <li>PostgreSQL, MongoDB, SQLite</li>
+              <li>Nginx &amp; Apache 웹 서버</li>
+            </ul>
+          </div>
+          <div class="tool-col reveal">
+            <h3 class="tool-head"><span class="tool-key mono">C</span>DevOps &amp; 인프라</h3>
+            <ul class="tool-list">
+              <li>Docker 컨테이너화</li>
+              <li>AWS (EC2, S3, IPFS) &amp; GCP</li>
+              <li>CI/CD (GitHub Actions)</li>
+              <li>Git (GitHub, Bitbucket)</li>
+              <li>Dokka 문서화</li>
+              <li>Jira, Confluence, Trello</li>
+              <li>Figma &amp; Postman</li>
+            </ul>
+          </div>
+          <div class="tool-col reveal">
+            <h3 class="tool-head"><span class="tool-key mono">D</span>모바일 AI &amp; 엣지 ML</h3>
+            <ul class="tool-list">
+              <li>Gemini Nano &amp; AICore</li>
+              <li>Google AI Edge SDK (LiteRT)</li>
+              <li>Google ML Kit (Vision &amp; NLP)</li>
+              <li>MediaPipe Kit &amp; 모델</li>
+              <li>온디바이스 벡터 DB</li>
+              <li>모바일 RAG 아키텍처</li>
+              <li>Whisper 음성 인식 연동</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §04 Experience -->
+    <section id="timeline" class="section section-alt" aria-labelledby="timeline-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-ref mono"><span class="sec-num">§04</span><span>경력</span><span class="sec-count">2009 — 2026</span></p>
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="timeline-title">경력과 학력.</h2>
+          </div>
+        </header>
+
+        <ol class="log">
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2021.11 — 2026.11</span></p>
+            <div class="log-body">
+              <h3>Android 엔지니어, 암호화폐 지갑</h3>
+              <p class="log-org">한양대학교 · LTCWare, 대한민국 서울</p>
+              <p>시드 구문 없는 멀티체인 암호화폐 지갑 UniWaffle의 19개 모듈 클린 아키텍처를 설계했고, 개발을 이끌었습니다(커밋 1,621개, 프로젝트 전체의 40%). Trust Wallet Core로 Bitcoin, Ethereum, Solana, Sui, Tron 서명을 구현했고, Google Block Store·클라우드·USB 콜드 스토리지에서 복구할 수 있는 비밀키 조각 기반 키 관리, JNI 기반 C++로 동작하는 온디바이스 얼굴 라이브니스 검사, Sign-In with Ethereum을 포함한 WalletConnect v2를 구축했습니다. 앱을 Navigation 3와 AGP 9로 이전했고, Bitbucket Pipelines와 fastlane으로 릴리스를 운영했습니다.</p>
+            </div>
+          </li>
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2023.05 — 2025.09</span></p>
+            <div class="log-body">
+              <h3>블록체인 개발자 (파트타임)</h3>
+              <p class="log-org">Unilapse, 대한민국 서울</p>
+              <p>EVM 체인에서 Solidity 스마트 컨트랙트를 개발하고 배포했습니다. MetaMask, Phantom, Privy 지갑을 연동한 Web3 플랫폼(NFT 마켓플레이스, 예측 마켓)을 구축했습니다. Chainstack, Infura, Alchemy로 노드를 구성했습니다.</p>
+            </div>
+          </li>
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2021.11 — 2023.04</span></p>
+            <div class="log-body">
+              <h3>개발 컨설턴트 (파트타임)</h3>
+              <p class="log-org">Merchsquare, 대한민국 서울</p>
+              <p>모바일 팀에 애플리케이션 아키텍처, 데이터베이스 최적화, 백엔드 클라우드 서버 구성에 대해 자문했습니다.</p>
+            </div>
+          </li>
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2019.02 — 2021.10</span></p>
+            <div class="log-body">
+              <h3>개발 팀장</h3>
+              <p class="log-org">Merchsquare, 대한민국 서울</p>
+              <p>개발 팀을 이끌며 Java/Kotlin으로 MVVM 구조의 Android 앱을 설계했습니다. PHP/Node.js REST API를 개발하고 AWS EC2에 대시보드 시스템을 배포했습니다.</p>
+            </div>
+          </li>
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2018.09 — 2019.01</span></p>
+            <div class="log-body">
+              <h3>백엔드 개발자</h3>
+              <p class="log-org">Rhythmn, 대한민국 서울</p>
+              <p>Node.js/Express로 확장 가능한 RESTful API를 설계했습니다. MariaDB와 MongoDB 데이터베이스를 관리하고, Jest로 폭넓은 단위 테스트를 작성했습니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="sub-head mono">학력 <span class="sub-rule" aria-hidden="true"></span></h3>
+        <ol class="log log-edu">
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2016.09 — 2018.08</span></p>
+            <div class="log-body">
+              <h3>컴퓨터공학부 석사</h3>
+              <p class="log-org">서울대학교, 대한민국</p>
+              <p>계산 이론, 복잡도 분석, 알고리즘을 전공했습니다.</p>
+            </div>
+          </li>
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2015.09 — 2016.08</span></p>
+            <div class="log-body">
+              <h3>한국어 및 한국 문화 과정 수료</h3>
+              <p class="log-org">충남대학교, 대한민국</p>
+              <p>회화와 학술 한국어 능력에 중점을 둔 집중 몰입 과정입니다.</p>
+            </div>
+          </li>
+          <li class="log-item reveal">
+            <p class="log-date mono"><span>2009.09 — 2014.08</span></p>
+            <div class="log-body">
+              <h3>컴퓨터공학 학사</h3>
+              <p class="log-org">메켈레 대학교, 에티오피아</p>
+              <p>우등(High Honors)으로 졸업했습니다. 소프트웨어 설계 원칙, 컴파일러 구성, 데이터베이스 아키텍처를 중점적으로 공부했습니다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- §05 Playroom (Interactive Android Device Simulator) -->
+    <section id="playroom" class="section section-ink" aria-labelledby="playroom-title">
+      <div class="container playroom-grid">
+        <div class="playroom-text">
+          <header class="sec-head sec-head-stack">
+            <p class="sec-ref mono"><span class="sec-num">§05</span><span>플레이룸</span><span class="sec-count">인터랙티브</span></p>
+            <h2 class="sec-title" id="playroom-title">브라우저에서 돌아가는 작은 Android 폰.</h2>
+          </header>
+          <p class="sec-desc">제 개발 작업을 시뮬레이션한 앱이 담긴 가상 Android 기기입니다. 앱을 열어 보고, Compose 샌드박스를 사용해 보고, 챗봇에게 제 경력에 대해 물어보세요.</p>
+          <ol class="howto">
+            <li><span class="mono">01</span>앱 아이콘(소개, Compose, GitHub, 챗봇)을 탭해 앱을 엽니다.</li>
+            <li><span class="mono">02</span>Compose 앱에서 템플릿을 고르면 코드와 렌더링 결과를 볼 수 있습니다.</li>
+            <li><span class="mono">03</span>앱에서 나가려면 폰 하단의 뒤로 가기 버튼이나 홈 버튼을 누릅니다.</li>
+          </ol>
+        </div>
+
+        <div class="playroom-simulator">
+          <!-- Simulated Smartphone Container -->
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+
+            <div class="phone-screen" id="phone-screen">
+              <!-- Android Status Bar -->
+              <div class="phone-status-bar">
+                <span class="status-time" id="status-time">12:00</span>
+                <div class="status-icons" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M2 20h3v-4H2zm5 0h3v-8H7zm5 0h3V8h-3zm5 0h3V4h-3z"/></svg>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="17" height="10" rx="1"></rect><path d="M22 11v2"></path><rect x="4" y="9" width="11" height="6" fill="currentColor" stroke="none"></rect></svg>
+                </div>
+              </div>
+
+              <!-- Main Screen Content Window -->
+              <div class="phone-window-container" id="phone-window">
+
+                <!-- Home Screen (Active by default) -->
+                <div class="phone-home-screen active" id="phone-home">
+                  <div class="phone-hero">
+                    <p class="phone-greeting">안녕하세요, 채용 담당자님</p>
+                    <p class="phone-date" id="phone-date">7월 19일 일요일</p>
+                  </div>
+
+                  <div class="app-drawer-grid">
+                    <!-- Bio App -->
+                    <button class="app-icon-wrapper" type="button" data-app="bio" aria-label="소개 앱 열기">
+                      <span class="app-icon app-icon-bio" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                      </span>
+                      <span class="app-label">소개</span>
+                    </button>
+
+                    <!-- Compose Sandbox -->
+                    <button class="app-icon-wrapper" type="button" data-app="compose" aria-label="Compose 샌드박스 앱 열기">
+                      <span class="app-icon app-icon-compose" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 12.5h-13L12 6.5z"/></svg>
+                      </span>
+                      <span class="app-label">Compose</span>
+                    </button>
+
+                    <!-- Github Simulator -->
+                    <button class="app-icon-wrapper" type="button" data-app="github" aria-label="GitHub 커밋 앱 열기">
+                      <span class="app-icon app-icon-github" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482C19.138 20.197 22 16.44 22 12.017 22 6.484 17.522 2 12 2z"/></svg>
+                      </span>
+                      <span class="app-label">GitHub</span>
+                    </button>
+
+                    <!-- Recruiter Chat -->
+                    <button class="app-icon-wrapper" type="button" data-app="chat" aria-label="채용 담당자용 채팅 앱 열기">
+                      <span class="app-icon app-icon-chat" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                      </span>
+                      <span class="app-label">챗봇</span>
+                    </button>
+                  </div>
+
+                  <p class="phone-hint">앱을 탭하세요</p>
+                </div>
+
+                <!-- Bio App Window -->
+                <div class="phone-app-window" id="app-bio">
+                  <div class="app-header"><span>개발자 프로필</span></div>
+                  <div class="app-body scrollable">
+                    <div class="app-profile-header">
+                      <div class="app-avatar-placeholder" aria-hidden="true">HA</div>
+                      <h5>Hagos Alema(하고스)</h5>
+                      <p>서울대학교 컴퓨터공학부 석사</p>
+                    </div>
+                    <div class="app-profile-info">
+                      <h6>Hagos 소개</h6>
+                      <p>6년 이상 보안을 최우선으로 하는 블록체인 애플리케이션과 완성도 높은 모바일 제품을 만들어 온 Android 개발자입니다.</p>
+                      <h6>주요 분야</h6>
+                      <ul>
+                        <li>온디바이스 AI &amp; 엣지 ML (Gemini, LiteRT)</li>
+                        <li>Jetpack Compose UI/UX</li>
+                        <li>클린 아키텍처 &amp; 멀티 모듈</li>
+                        <li>네이티브 JNI 개발 (C/C++)</li>
+                        <li>스마트 컨트랙트 엔지니어링</li>
+                      </ul>
+                      <h6>전문 분야</h6>
+                      <p>임계값 비밀 분산, 하드웨어 연동(USB 콜드 백업), 반응형 프로그래밍(Kotlin Flow, RxJava), 온디바이스 ML(ML Kit, MediaPipe).</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Compose Sandbox Window -->
+                <div class="phone-app-window" id="app-compose">
+                  <div class="app-header"><span>Compose 플레이그라운드</span></div>
+                  <div class="app-body">
+                    <div class="compose-sandbox-container">
+                      <p class="sandbox-instruction">Compose 레이아웃 템플릿을 선택하면 화면에 렌더링됩니다.</p>
+
+                      <div class="compose-options">
+                        <button class="compose-option-btn active" type="button" data-template="button">인사 버튼</button>
+                        <button class="compose-option-btn" type="button" data-template="profile">프로필 카드</button>
+                        <button class="compose-option-btn" type="button" data-template="counter">인터랙티브 카운터</button>
+                      </div>
+
+                      <div class="sandbox-scroll-area">
+                        <div class="code-editor-preview">
+                          <h6>Kotlin / Compose</h6>
+                          <pre><code id="compose-code">@Composable
+fun Greeting() {
+    Button(onClick = { }) {
+        Text("Hello Android!")
+    }
+}</code></pre>
+                        </div>
+
+                        <div class="compose-output-preview">
+                          <h6>렌더링 결과</h6>
+                          <div class="compose-render-target" id="compose-render">
+                            <button class="simulated-android-btn" type="button">Hello Android!</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- GitHub Feed Simulator Window -->
+                <div class="phone-app-window" id="app-github">
+                  <div class="app-header"><span>github.com/hagosalema</span></div>
+                  <div class="app-body scrollable">
+                    <div class="github-header"><span>최근 커밋</span></div>
+                    <ul class="github-commits-list" id="commits-list">
+                      <!-- Filled by phone.js -->
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Recruiter Chat App Window -->
+                <div class="phone-app-window" id="app-chat">
+                  <div class="app-header"><span>Hagos와 채팅</span></div>
+                  <div class="app-body chat-flex">
+                    <div class="chat-messages-container" id="chat-messages" aria-live="polite">
+                      <div class="chat-message bot">
+                        <div class="msg-bubble">안녕하세요! Hagos의 프로젝트, 학위 논문 연구, 경력에 대해 무엇이든 물어보세요.</div>
+                      </div>
+                    </div>
+                    <div class="chat-input-area">
+                      <button class="chat-suggest-toggle" type="button" aria-expanded="false" aria-controls="chat-options">
+                        <span>추천 질문</span>
+                        <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                      <div class="chat-options-grid" id="chat-options" hidden>
+                        <button class="chat-query-btn" type="button" data-query="stack">기술 스택이 어떻게 되나요?</button>
+                        <button class="chat-query-btn" type="button" data-query="availability">새로운 기회를 찾고 있나요?</button>
+                        <button class="chat-query-btn" type="button" data-query="projects">대표 앱을 소개해 주세요</button>
+                        <button class="chat-query-btn" type="button" data-query="opensource">어떤 오픈소스 프로젝트를 관리하나요?</button>
+                      </div>
+                      <form class="chat-ask" id="chat-ask" data-endpoint="https://hagos-portfolio-chat.hagosalema-mit.workers.dev/chat" autocomplete="off">
+                        <input id="chat-input" name="question" type="text" maxlength="500" placeholder="제 경력이나 프로젝트를 물어보세요" aria-label="질문" required>
+                        <button type="submit">보내기</button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+              </div> <!-- End Screen Content Window -->
+
+              <!-- Android Navigation Bar -->
+              <div class="phone-nav-bar">
+                <button class="nav-btn-back" id="phone-back" type="button" aria-label="휴대폰: 뒤로 가기">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="15 19 8 12 15 5 15 19"/></svg>
+                </button>
+                <button class="nav-btn-home" id="phone-home-btn" type="button" aria-label="휴대폰: 홈">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>
+                </button>
+              </div>
+
+            </div> <!-- End Screen -->
+          </div> <!-- End Phone Frame -->
+        </div> <!-- End Playroom Simulator -->
+      </div>
+    </section>
+
+    <!-- §06 References -->
+    <section id="references" class="section" aria-labelledby="refs-title">
+      <div class="container">
+        <header class="sec-head">
+          <p class="sec-ref mono"><span class="sec-num">§06</span><span>레퍼런스</span><span class="sec-count">03명</span></p>
+          <div class="sec-title-wrap">
+            <h2 class="sec-title" id="refs-title">제 업무를 감독한 분들.</h2>
+            <p class="sec-desc">모바일, 블록체인, 연구실에서 제 업무를 감독한 학계와 기업의 리더들입니다.</p>
+          </div>
+        </header>
+
+        <div class="refs">
+          <article class="ref reveal">
+            <p class="ref-key mono">R1 <span class="sep">—</span> UniWaffle</p>
+            <h3 class="ref-name">유민수 교수님 <span class="ref-native" lang="en">Prof. MinSoo Ryu</span></h3>
+            <p class="ref-role">LTCware Inc. 대표 / 한양대학교 교수</p>
+            <p class="ref-text">Uniwaffle 비밀 분산 암호화폐 지갑의 코어와 네이티브 C++ 통합 작업을 감독했습니다.</p>
+            <dl class="ref-contact mono">
+              <div><dt>전화</dt><dd><a href="tel:+82222201737">+82-2-2220-1737</a></dd></div>
+              <div><dt>이메일</dt><dd><a href="mailto:msryu@hanyang.ac.kr">msryu@hanyang.ac.kr</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="ref reveal">
+            <p class="ref-key mono">R2 <span class="sep">—</span> Buzzi</p>
+            <h3 class="ref-name">송상우 대표님 <span class="ref-native" lang="en">Sangwoo Song</span></h3>
+            <p class="ref-role">Merchsquare Inc. 대표</p>
+            <p class="ref-text">Buzzi UGC 모바일 플랫폼에서 팀을 이끈 제 업무를 감독했습니다.</p>
+            <dl class="ref-contact mono">
+              <div><dt>전화</dt><dd><a href="tel:+821027921469">+82-10-2792-1469</a></dd></div>
+              <div><dt>이메일</dt><dd><a href="mailto:swsong@merchsquare.com">swsong@merchsquare.com</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="ref reveal">
+            <p class="ref-key mono">R3 <span class="sep">—</span> BOOM PLAY</p>
+            <h3 class="ref-name">박원배 박사님 <span class="ref-native" lang="en">WonBae Park</span></h3>
+            <p class="ref-role">Unilapse 대표</p>
+            <p class="ref-text">BOOM PLAY DApp의 스마트 컨트랙트 배포와 노드 최적화 작업을 감독했습니다.</p>
+            <dl class="ref-contact mono">
+              <div><dt>전화</dt><dd><a href="tel:+821093650330">+82-10-9365-0330</a></dd></div>
+              <div><dt>이메일</dt><dd><a href="mailto:dev@boomplay.io">dev@boomplay.io</a></dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- §07 Contact -->
+    <section id="contact" class="section section-alt contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="sec-ref sec-ref-solo mono"><span class="sec-num">§07</span><span>연락</span><span class="sec-count">서울 · KST, UTC+9</span></p>
+        <div class="contact-grid">
+          <div class="contact-info-panel">
+            <h2 class="contact-title" id="contact-title">이야기 나눠요<span class="hero-dot" aria-hidden="true">.</span></h2>
+            <p class="contact-lede">암호화폐 지갑, DApp 스마트 컨트랙트, Android 아키텍처에 관한 기술적인 질문이나 컨설팅 제안이 있으신가요? 직접 연락 주세요.</p>
+            <a class="contact-email" href="mailto:hagosalema.mit@gmail.com">hagosalema.mit@gmail.com <span aria-hidden="true">↗</span></a>
+
+            <dl class="spec contact-details">
+              <div><dt>전화</dt><dd><a href="tel:+821062355118">+82-10-6235-5118</a></dd></div>
+              <div><dt>위치</dt><dd>대한민국 서울 강남구</dd></div>
+              <div><dt>온라인</dt><dd class="social-links">
+                <a href="https://github.com/hagosalema" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/hagosalema/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              </dd></div>
+            </dl>
+          </div>
+
+          <div class="contact-form-panel">
+            <form id="contact-form" class="contact-form" novalidate>
+              <p class="form-head mono"><span>메시지 양식</span><span>모든 항목 필수</span></p>
+              <div class="form-group">
+                <label for="form-name" class="mono">01 — 이름</label>
+                <input type="text" id="form-name" name="name" autocomplete="name" required placeholder="이름" aria-describedby="err-name">
+                <span class="error-msg" id="err-name">이름을 입력해 주세요.</span>
+              </div>
+              <div class="form-group">
+                <label for="form-email" class="mono">02 — 이메일</label>
+                <input type="email" id="form-email" name="email" autocomplete="email" required placeholder="you@company.com" aria-describedby="err-email">
+                <span class="error-msg" id="err-email">올바른 이메일 주소를 입력해 주세요.</span>
+              </div>
+              <div class="form-group">
+                <label for="form-message" class="mono">03 — 메시지</label>
+                <textarea id="form-message" name="message" rows="5" required placeholder="안녕하세요 Hagos 님, 함께 일하고 싶습니다..." aria-describedby="err-message"></textarea>
+                <span class="error-msg" id="err-message">메시지를 입력해 주세요.</span>
+              </div>
+              <input type="checkbox" id="form-botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+              <button type="submit" class="btn btn-signal btn-full">
+                메시지 보내기
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </form>
+
+            <div id="contact-toast" class="toast-notification" role="status" aria-live="polite" aria-hidden="true">
+              <span id="toast-message"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">HA</span>
+        <p>Hagos Alema(하고스)<br><span class="mute">시니어 Android 엔지니어, 서울</span></p>
+      </div>
+      <div class="footer-end">
+        <p class="copyright mono">&copy; 2026 Hagos Alema</p>
+        <a href="#hero" class="btn-scroll-top mono" aria-label="맨 위로">위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/phone.js"></script>
+</body>
+</html>

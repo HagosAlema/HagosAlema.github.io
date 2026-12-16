@@ -8,142 +8,51 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Case study of UniWaffle: a multi-chain self-custody crypto wallet for Android with no seed phrase. Keys are split into secret shares bound to PIN, face, device and server. Architecture design and lead Android engineering by Hagos Alema.">
+<link rel="alternate" hreflang="en" href="uniwaffle.html">
+<link rel="alternate" hreflang="ko" href="uniwaffle.ko.html">
+<link rel="alternate" hreflang="x-default" href="uniwaffle.html">
+<meta name="theme-color" content="#F2F0EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles/main.css">
+<link rel="stylesheet" href="../styles/case.css">
 <script src="../js/app.js" defer></script>
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f6f9,#0f0f10);--card:light-dark(#fff,#1e1e22);--raised:light-dark(#f2f2f7,#151518);--line:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.1));--ink:light-dark(#000,#fff);--body:light-dark(#56565b,#a6a6a7);--body2:light-dark(#56565b,#a6a6a7);--mute:light-dark(#727276,#838385);--mint:light-dark(#4d2ced,#5d9bff);--fill:light-dark(#4d2ced,#5d9bff);--onfill:light-dark(#fff,#000);--soft:light-dark(rgba(173,157,255,.15),rgba(93,155,255,.2));--navbg:light-dark(rgba(246,246,249,.9),rgba(15,15,16,.88));--dash:light-dark(#c7c7c7,#313135);--glow:light-dark(rgba(77,44,237,.16),rgba(93,155,255,.2));--shadow:light-dark(rgba(45,41,62,.14),rgba(0,0,0,.55))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Wanted Sans Variable","Wanted Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.fig b{font-family:"Wanted Sans Variable","Wanted Sans",system-ui,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(36px,5.4vw,56px);font-weight:700;letter-spacing:-.025em}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.01em;max-width:22ch}
-h3{font-size:19px;font-weight:600}
-p{margin:0}
-a{color:var(--mint)}
-img{max-width:100%;display:block}
-.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.lede{font-size:clamp(17px,1.6vw,20px);color:var(--body);max-width:60ch}
-.mute{color:var(--mute)}
-.kick{color:var(--mint);font-weight:600;font-size:15px;margin-bottom:12px}
-.hero{background:radial-gradient(120% 90% at 85% 10%,var(--glow),transparent 60%),var(--bg);padding-top:calc(clamp(32px,5vw,72px) + 80px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{margin-bottom:18px}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
-.meta div span{display:block;color:var(--mute);font-size:14px}
-.meta div b{font-weight:500}
-.phones{position:relative;aspect-ratio:1/1.16;max-width:620px;width:100%;margin-inline:auto}
-.phone{position:absolute;width:44%;aspect-ratio:1080/2400;border-radius:28px;border:6px solid #1b242e;background:#000;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
-.phone img{width:100%;height:100%;object-fit:cover}
-.phone.a{left:2%;top:10%;transform:rotate(-6deg)}
-.phone.b{left:28%;top:0;z-index:2}
-.phone.c{left:54%;top:10%;transform:rotate(6deg)}
-.chip{left:50%;bottom:2%;transform:translateX(-50%);max-width:94%;text-align:center;position:absolute;z-index:3;background:var(--fill);color:var(--onfill);font:600 14px "Wanted Sans Variable",system-ui,sans-serif;padding:6px 12px;border-radius:99px;white-space:nowrap}
-.figs{background:var(--fill);color:var(--onfill)}
-.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
-.fig b{display:block;font-size:clamp(34px,4vw,48px)}
-.fig span{font-size:15px;font-weight:500}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
-.two>div>p+p{margin-top:14px}
-.gaps{display:grid;gap:2px;border-radius:18px;overflow:hidden}
-.gaps div{background:var(--card);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.gaps b{font-weight:600}
-.gaps span{color:var(--mute);font-size:15px}
-.gaps div.ans{background:var(--soft)}
-.gaps div.ans span{color:var(--ink)}
-.alt{background:var(--card)}
-ul.own{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-ul.own li{padding:14px 16px;background:var(--raised);border-radius:14px}
-ul.own li b{display:block;font-weight:600}
-ul.own li span{color:var(--mute);font-size:15px}
-.note{margin-top:20px;padding:14px 16px;border:1px dashed var(--dash);border-radius:14px;color:var(--body);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:28px}
-.steps div{border-top:3px solid var(--line);padding-top:12px}
-.steps div.on{border-color:var(--mint)}
-.steps b{display:block;font-weight:700;font-size:15px;color:var(--mint)}
-.steps span{font-size:15px}
-figure{margin:32px 0 0}
-.dia{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-.dia svg{display:block;width:100%;min-width:720px;height:auto;color:var(--ink)}
-figcaption{color:var(--mute);font-size:15px;margin-top:12px;max-width:70ch}
-.fold{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.fold .tab{border-radius:22px;border:6px solid #1b242e;overflow:hidden;box-shadow:0 30px 60px var(--shadow)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}
-.cards div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.cards h3{margin-bottom:8px}
-.cards p{color:var(--body2);font-size:15.5px}
-.cards small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
-.hard{display:grid;gap:14px;margin-top:28px}
-.hard div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
-.hard h3{color:var(--ink)}
-.hard p{font-size:15.5px;color:var(--body2)}
-.hard p b{display:block;color:var(--mute);font-weight:500;font-size:14px;margin-bottom:4px}
-.status{margin-top:28px}
-.status>div{border-radius:18px;padding:22px}
-.status .ok{background:var(--soft)}
-.status h3{margin-bottom:12px}
-.status ul{margin:0;padding-left:20px;list-style:disc;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px;font-size:15.5px}
-.gp-badge{display:inline-block;margin:18px 0 0 -8px;line-height:0}
-.gp-badge img{height:72px;width:auto}
-.links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.links .pdf{margin-top:18px;font-weight:600}
-.keyart{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 30px 60px var(--shadow)}
-.keyart svg{display:block;width:100%;height:auto;color:var(--ink)}
-.cards div .tagline{display:block;margin-top:10px;color:var(--mute);font:500 12.5px "Fira Code",monospace}
-#built .cards{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
-.facts div{background:var(--raised);border-radius:14px;padding:14px 16px}
-.facts b{display:block;font-weight:600}
-.facts span{color:var(--mute);font-size:15px}
-footer{border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--mute);font-size:15px}
-@media(max-width:860px){
- .hero .wrap,.two,.fold{grid-template-columns:minmax(0,1fr)}
- .hard div{grid-template-columns:minmax(0,1fr);gap:8px}
-}
-@media(max-width:520px){.gaps div{grid-template-columns:minmax(0,1fr);gap:4px}.meta{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.chip{white-space:normal;width:max-content;font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+</head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-
-<!-- Header -->
-  <header class="site-header" id="site-header">
-    <div class="header-container">
-      <a href="../index.html" class="logo" aria-label="Hagos Alema Home">
-        <span class="logo-accent">&lt;</span>Hagos<span class="logo-last"> Alema</span><span class="logo-accent">/&gt;</span>
-      </a>
-      <a href="../index.html#projects" class="back-link">
-        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        Back to Projects
-      </a>
-      <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
-          <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-      </div>
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="brand" aria-label="Hagos Alema, home">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <span class="brand-name">Hagos Alema</span>
+    </a>
+    <a href="../index.html#projects" class="back-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+      All work
+    </a>
+    <div class="header-actions">
+      <nav class="lang-switch" aria-label="Language"><a href="uniwaffle.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="uniwaffle.ko.html" hreflang="ko" lang="ko">KO</a></nav>
+      <button id="theme-toggle" class="icon-btn theme-toggle-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
+<main id="main" class="case-page">
 <section class="band hero" id="top"><div class="wrap">
+ <p class="case-mast mono"><span><span class="case-no">Case 01</span> <span class="sep">/</span> Android app <span class="sep">/</span> LTCware</span><span class="status"><i class="dot dot-live" aria-hidden="true"></i>Live on Google Play</span></p>
  <div>
-  <p class="kick">Case study · Android app · LTCware</p>
   <h1>UniWaffle: a crypto wallet without a seed phrase</h1>
   <p class="lede">A multi-chain self-custody wallet that never stores a private key in one piece. Each key is split into secret shares bound to the user's PIN, face, device and a server, so losing one factor can be recovered and stealing one is useless.</p>
   <div class="meta">
    <div><span>Role</span><b>Android engineer: architecture designer and lead contributor</b></div>
-   <div><span>Timeline</span><b>September 2022 to now, v0.2 to v1.0.8</b></div>
+   <div><span>Timeline</span><b>September 2022 to November 2026, v0.2 to v1.0.8</b></div>
    <div><span>Platform</span><b>Android 8+, phones and foldables, 5 languages</b></div>
    <div><span>Stack</span><b>Kotlin, Jetpack Compose, Hilt, Room, Trust Wallet Core, C++/JNI, Firebase</b></div>
   </div>
@@ -155,7 +64,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <div class="keyart">
   <svg viewBox="0 0 520 500" role="img" aria-label="A private key is split on the device into four shares, PIN, face, device and server. Recovery shares are kept in Google Block Store, the cloud or a USB drive. The shares are combined on the device only to sign.">
    <defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-   <g font-family="Wanted Sans Variable,system-ui,sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
+   <g font-family="Instrument Sans,system-ui,sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
     <rect x="160" y="14" width="200" height="56" rx="14" fill="none" stroke="currentColor" stroke-dasharray="5 5" stroke-opacity=".6"/>
     <text x="260" y="38" font-weight="600">Private key</text>
     <text x="260" y="57" font-size="12" opacity=".7">never stored in one piece</text>
@@ -216,7 +125,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <div>
   <p class="kick">My role</p>
   <h2>I designed the architecture and built most of the wallet</h2>
-  <p class="lede" style="margin-top:18px">I joined in September 2022, before v0.2, and have been the project's most active engineer since, on a team of about four Android engineers.</p>
+  <p class="lede" style="margin-top:18px">I joined in September 2022, before v0.2, and was the project's most active engineer until I left in November 2026, on a team of about four Android engineers.</p>
   <p class="note">Figures come from the project's git history as of December 2026: 4,006 commits across all branches, 1,621 of them mine. More than 250 of my commits reference Jira tickets, and changes go through Bitbucket pull requests.</p>
  </div>
  <div>
@@ -234,7 +143,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  <div class="on"><b>2023</b><span>v0.3 to v0.5: send pipeline and Bitcoin, more chains</span></div>
  <div class="on"><b>2024</b><span>v0.6 to v0.7: WalletConnect, Solana NFTs, native Tron signing</span></div>
  <div class="on"><b>2025</b><span>v0.8 to v0.9: Sui, stablecoin account, cloud recovery</span></div>
- <div class="on"><b>2026</b><span>v1.0.0 to v1.0.8: cold storage, liveness, Navigation 3, Smart Backup</span></div>
+ <div class="on"><b>2026</b><span>v1.0.0 to v1.0.8: cold storage, liveness, Navigation 3, Smart Backup. Left in November</span></div>
 </div>
 </section>
 
@@ -253,7 +162,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="dia">
    <svg viewBox="0 0 760 430" role="img" aria-label="Four layers. Presentation: app and designsystem. Domain: crypto, keymanagement, secretsharing, bio, access, user, securechatting, common and two app-domain modules. Data: datasource, walletcore, secretshare, bioinfo in C++, usblib and cold storage. External: Trust Wallet Core, Reown WalletKit, Firebase, dlib, CameraX and ML Kit, chain RPC.">
     <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-    <g font-size="13" fill="currentColor" font-family="Wanted Sans Variable,system-ui,sans-serif">
+    <g font-size="13" fill="currentColor" font-family="Instrument Sans,system-ui,sans-serif">
      <g font-size="12" font-weight="600" opacity=".7" letter-spacing=".06em"><text x="16" y="52">PRESENTATION</text><text x="16" y="152">DOMAIN</text><text x="16" y="262">DATA</text><text x="16" y="372">EXTERNAL</text></g>
      <g fill="none" stroke="currentColor" stroke-opacity=".5">
       <rect x="140" y="22" width="604" height="50" rx="12"/>
@@ -293,6 +202,501 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  </div>
 </div></section>
 
+<section class="band" id="stack" aria-labelledby="stack-title"><div class="wrap">
+ <div class="two">
+  <div>
+   <p class="kick">Stack</p>
+   <h2 id="stack-title">What UniWaffle is built with</h2>
+  </div>
+  <div>
+   <p class="lede">The libraries and tools in the v1.0.8 release, grouped by layer. Most of them I worked with across the codebase; the ones marked with a dot I built, rebuilt or led.</p>
+   <p class="stack-key mono"><i aria-hidden="true"></i>Built, rebuilt or led by me</p>
+  </div>
+ </div>
+ <div class="stack">
+  <div>
+   <h3>Language and platform</h3>
+   <ul>
+    <li><b>Kotlin 2.3</b><span>About 203K lines, targeting JVM 17.</span></li>
+    <li><b>Coroutines and Flow</b><span>From the database to the screen.</span></li>
+    <li><b>Android 8 to 16</b><span>minSdk 26, target SDK 36, on phones and foldables.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>16 KB memory pages</b><span>Rebuilt the secret-sharing and face libraries for Android 15&#39;s 16 KB page size.</span></li>
+    <li><b>Five languages</b><span>Korean, English, Spanish, Japanese and Simplified Chinese.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Architecture</h3>
+   <ul>
+    <li class="me"><b><span class="sr-only">Mine: </span>Clean architecture, MVVM</b><span>19 Gradle modules. Domain modules are pure Kotlin and depend on nothing outside the domain.</span></li>
+    <li><b>Hilt</b><span>Dependency injection across modules, including WorkManager workers.</span></li>
+    <li><b>About 300 use cases</b><span>Each does one thing, on a shared base class.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>App and SDK split</b><span>The wallet SDK and the app as separate layers, each with its own database.</span></li>
+    <li><b>Dokka</b><span>Generated docs for the domain modules.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>UI</h3>
+   <ul>
+    <li><b>Jetpack Compose, Material 3</b><span>Every screen, on the 2026.05 Compose BOM.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Navigation 3</b><span>Through navcompat, a module I built that keeps the Navigation 2 API on top, with typed keys.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Design system module</b><span>Colour tokens, Wanted Sans in seven weights, radius and spacing, shared components.</span></li>
+    <li><b>Coil, Lottie, Media3</b><span>Images, animation, and guide videos on the face capture screen.</span></li>
+    <li><b>Adaptive layouts</b><span>Two-column lists on foldables and large screens, edge to edge.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Native code and on-device ML</h3>
+   <ul>
+    <li><b>C++17, JNI, CMake, NDK 29</b><span>Native modules sit behind data-layer interfaces only.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Threshold secret sharing</b><span>A C++ library splits and rebuilds the key from PIN, face, device and server shares. I built multi-share and cloud recovery on it.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>dlib face recognition</b><span>A 128-number face descriptor and a small per-user network trained on the device. I cut the landmark model from about 100 MB to 9 MB, and added liveness challenges and a 2-of-3 frame vote.</span></li>
+    <li><b>CameraX, ML Kit</b><span>Face detection and cropping, eye and head-pose checks, QR scanning.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>USB mass storage</b><span>libaums brought into the repo (SCSI over USB, FAT32), with a GPT partition reader I added.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Blockchain and Web3</h3>
+   <ul>
+    <li class="me"><b><span class="sr-only">Mine: </span>Trust Wallet Core 4.3</b><span>HD wallets and signing for 15 chains. I wrote most of the wrapper module.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Reown WalletKit 1.6</b><span>WalletConnect v2 sessions for EVM chains, Solana, Sui, Tron, Bitcoin and XRP.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Sign-In with Ethereum</b><span>One-Click Auth (EIP-4361).</span></li>
+    <li><b>BouncyCastle, EdDSA</b><span>Ed25519 and hashing.</span></li>
+    <li><b>WebView dApp browser</b><span>Catches wallet deep links from dApps.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Security and identity</h3>
+   <ul>
+    <li><b>javax.crypto</b><span>AES-CBC for stored shares; SHA-256, SHA-512 and HMAC-SHA512.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Google Block Store</b><span>Smart Backup, end-to-end encrypted and refreshed when the shares change.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>App Check, Play Integrity</b><span>Backend requests carry proof that they come from the genuine app.</span></li>
+    <li><b>BiometricPrompt</b><span>Device unlock on the PIN, settings and main screens.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Remote Config, In-App Updates</b><span>A minimum-version gate that forces an update.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Data and background work</h3>
+   <ul>
+    <li><b>Room 2.8</b><span>Two databases with 34 entities; schema version 30 with auto and manual migrations.</span></li>
+    <li><b>DataStore</b><span>Settings and Quick Pass shares.</span></li>
+    <li><b>Paging 3</b><span>Transaction history, chat and notifications.</span></li>
+    <li><b>WorkManager 2.9</b><span>Background sync and NFT history.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Network and backend</h3>
+   <ul>
+    <li><b>Retrofit 2.9, OkHttp 4.11</b><span>97 REST endpoints across 9 service interfaces.</span></li>
+    <li><b>Gson, kotlinx.serialization</b><span>JSON, including data passed across JNI.</span></li>
+    <li><b>Firebase</b><span>Phone Auth, Firestore for secure chat, Storage, Cloud Messaging, Analytics, Crashlytics with NDK.</span></li>
+    <li><b>libphonenumber</b><span>Phone number parsing and validation.</span></li>
+   </ul>
+  </div>
+  <div>
+   <h3>Build, release and testing</h3>
+   <ul>
+    <li class="me"><b><span class="sr-only">Mine: </span>AGP 9.4, Gradle Kotlin DSL</b><span>Version catalog and KSP. I moved the build from Groovy.</span></li>
+    <li><b>R8</b><span>Minify and resource shrinking on release builds.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Bitbucket Pipelines</b><span>Docker build, signed AAB, upload to Google Play&#39;s internal track.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>fastlane</b><span>Test, beta and release lanes, and Screengrab screenshots.</span></li>
+    <li><b>JUnit 4, MockK, Robolectric, Truth</b><span>Plus coroutines, Room, Paging and Compose UI tests, across 163 test files.</span></li>
+   </ul>
+  </div>
+ </div>
+ <h3 class="stack-sub">Skills</h3>
+ <ul class="skills">
+  <li>Android architecture</li>
+  <li>Kotlin and Jetpack Compose</li>
+  <li>Coroutines and Flow</li>
+  <li>C++ and JNI</li>
+  <li>Applied cryptography</li>
+  <li>On-device machine learning</li>
+  <li>Multi-chain signing</li>
+  <li>WalletConnect</li>
+  <li>USB host and file systems</li>
+  <li>Security hardening</li>
+  <li>Database design and migrations</li>
+  <li>CI/CD and release</li>
+  <li>Testing</li>
+  <li>Technical ownership on a team of four</li>
+ </ul>
+</div></section>
+
+<section class="band screens" id="screens" aria-labelledby="screens-title"><div class="wrap">
+ <p class="kick">Interface</p>
+ <h2 id="screens-title">The wallet, from its UI</h2>
+ <p class="lede">Screens from UniWaffle's UI: creating the key when a user signs up, the stablecoin and digital assets tabs in dark and light themes, the state a device is in when it needs recovery, the four ways to recover it, the price charts, requesting and sending assets in the secure chat, and the DeFi tab, where dApps connect through WalletConnect and ask the wallet to sign.</p>
+ <h3 class="screen-group">Creating the key</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-1-passcode.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Create passcode screen: a passcode field, a field to enter it again, and a tip to choose a passcode that's easy to remember but hard for others to guess."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>01 · Passcode</b>The first share is a passcode, entered twice.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-2-blink.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Face registration: a camera view of a face inside a dotted circle, with an animated prompt asking the user to blink."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>02 · Liveness</b>A liveness challenge asks the user to blink, so a still photo won't pass.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-3-processing.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Face registration in progress: a glowing purple orb inside the dotted circle and a 'please wait' message."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>03 · Processing</b>The face is checked on the device, by the dlib model behind a C++ and JNI wrapper.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-4-registered.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Face registration complete: a blue check mark inside a dotted ring and the message 'Registration complete'."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>04 · Registered</b>The face becomes the second share.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-key-5-setup.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Initial setup screen: 'Completing initial setup' with gear, key and sparkle icons and a 'please wait' message."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>05 · Setting up</b>The key is created and split into shares while setup finishes, so it is never stored in one piece.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">Once the wallet is ready</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Stablecoin home, dark theme, scrollable"><img src="uniwaffle/ui-home-1-stablecoin-dark.jpg" width="588" height="1798" loading="lazy" decoding="async" alt="Stablecoin home in the dark theme: a stablecoin balance card with the amount hidden, a QR pay button, send and receive buttons, a banner offering a 30-second backup, USDT, USDC and VISA holdings, and a transaction history with one received and two pending sends."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-1-stablecoin-dark-tabs.jpg" width="588" height="80" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>06 · Stablecoin home, dark</b>The stablecoin tab: balance, QR pay, send and receive, holdings and recent transactions, with a banner offering a 30-second backup.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Stablecoin home, light theme, scrollable"><img src="uniwaffle/ui-home-1-stablecoin-light.jpg" width="588" height="1798" loading="lazy" decoding="async" alt="Stablecoin home in the light theme: a stablecoin balance card with the amount hidden, a QR pay button, send and receive buttons, a banner offering a 30-second backup, USDT, USDC and VISA holdings, and a transaction history with one received and two pending sends."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-1-stablecoin-light-tabs.jpg" width="588" height="80" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>07 · Stablecoin home, light</b>The same screen in the light theme.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Digital assets, dark theme, scrollable"><img src="uniwaffle/ui-home-2-digital-assets-dark.jpg" width="738" height="1746" loading="lazy" decoding="async" alt="Digital assets in the dark theme: a price ticker for BTC and ETH, a total balance card of 370,200 KRW, a QR scan button, send and receive buttons, BTC, ETH and ZRX holdings across a Bitcoin account and an Ethereum account, and recent transactions including a pending NFT send."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-2-digital-assets-dark-tabs.jpg" width="738" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>08 · Digital assets, dark</b>Holdings across Bitcoin and Ethereum accounts, a live price ticker and recent transfers, including an NFT send.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Digital assets, light theme, scrollable"><img src="uniwaffle/ui-home-2-digital-assets-light.jpg" width="738" height="1746" loading="lazy" decoding="async" alt="Digital assets in the light theme: a price ticker for BTC and ETH, a total balance card of 370,200 KRW, a QR scan button, send and receive buttons, BTC, ETH and ZRX holdings across a Bitcoin account and an Ethereum account, and recent transactions including a pending NFT send."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-2-digital-assets-light-tabs.jpg" width="738" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>09 · Digital assets, light</b>The same screen in the light theme.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">When a device needs recovery</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Recovery needed, dark theme, scrollable"><img src="uniwaffle/ui-recovery-dark.jpg" width="611" height="1790" loading="lazy" decoding="async" alt="Digital assets in the dark theme, waiting for recovery: a 'recovery needed' card saying sending, payments and asset management are available only after recovery, a hidden total balance, a banner offering a 30-second backup, BTC, ETH and ZRX holdings, and a pending NFT send."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-recovery-dark-tabs.jpg" width="611" height="83" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>10 · Recovery needed, dark</b>When the shares on a device need restoring, sending, payments and asset management wait until recovery is done.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Recovery needed, light theme, scrollable"><img src="uniwaffle/ui-recovery-light.jpg" width="611" height="1790" loading="lazy" decoding="async" alt="Digital assets in the light theme, waiting for recovery: a 'recovery needed' card saying sending, payments and asset management are available only after recovery, a hidden total balance, a banner offering a 30-second backup, BTC, ETH and ZRX holdings, and a pending NFT send."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-recovery-light-tabs.jpg" width="611" height="83" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>11 · Recovery needed, light</b>The same screen in the light theme.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">Recovering the wallet</h3>
+ <p class="screen-note">There are four ways back in, depending on what the user still has. Only the first needs UniWaffle&#39;s servers; the other three work without any help from the company. All of them end in the same setup.</p>
+ <h4 class="screen-path"><span>A</span>With the UniWaffle service</h4>
+ <p class="screen-note">When the user still has at least one of their shares: the passcode, the registered face or the device. The missing share comes back with help from UniWaffle&#39;s recovery share server, so this path works only while the company is running it.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-1-shares.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Recover the key password screen with two questions: remembers the previous passcode, answered No; can verify with the registered face, answered Yes."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>12 · Which shares</b>Tell the app what is still available. Here the old passcode is forgotten, but the registered face still works.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-2-passcode.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Confirm passcode screen with a single passcode field."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>13 · Passcode</b>If the user remembers the old passcode, it unlocks its share.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-3-face.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Face verification screen: a sample face inside a dotted circle, asking to fit the face in the circle."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>14 · Face</b>Otherwise the registered face does.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-4-email.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Identity check, step 1 of 2: the account email with a button to send a verification code."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>15 · Email check</b>Then an identity check, step 1 of 2: a code sent to the account email.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-ws-5-sms.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Identity check, step 2 of 2: the phone number with a resend button, a code field with a 10-minute timer, and a &quot;code sent&quot; notice."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>16 · Phone check</b>Step 2 of 2: a code by text message, valid for 10 minutes.</figcaption>
+  </figure></li>
+ </ol>
+ <h4 class="screen-path"><span>B</span>From a smart backup or Block Store</h4>
+ <p class="screen-note">When the user made a backup before, as an encrypted file or in Google Block Store.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-sb-1-file.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Upload smart backup screen with an area to load the backup file, zip only."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>17 · Backup file</b>Load the smart backup, a .zip file.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-sb-2-password.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Smart backup password screen with a password field."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>18 · Backup password</b>Unlock it with the password set when the backup was made.</figcaption>
+  </figure></li>
+ </ol>
+ <h4 class="screen-path"><span>C</span>From a USB cold storage</h4>
+ <p class="screen-note">When the user backed up to a USB drive or other offline storage.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-usb-1-disconnected.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Connect storage device screen: an illustration of a USB drive below a phone, marked Not connected, and a disabled Next button."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>19 · Not connected</b>Plug in the drive used for the backup.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-usb-2-connected.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="The same screen with the drive plugged in, marked Connected, and the Next button enabled."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>20 · Connected</b>The app shows when it is connected.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-usb-3-password.jpg" width="375" height="734" loading="lazy" decoding="async" alt="Cold storage password screen with a password field."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>21 · Storage password</b>Unlock the cold storage with its password.</figcaption>
+  </figure></li>
+ </ol>
+ <h4 class="screen-path"><span>D</span>From the seed phrase</h4>
+ <p class="screen-note">When the user copied down the seed phrase.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-seed-1-enter.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Enter seed phrase screen with two fields, one for the stablecoin wallet and one for digital assets, each with a Paste button."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>22 · Seed phrase</b>Type or paste the phrase. The stablecoin wallet and digital assets each have their own.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">Setting up after recovery</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-1-confirmed.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Key confirmed screen: an illustration of a scanned document and the message that it is time to set a new key password."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>23 · Key confirmed</b>Every path ends here: the key checks out, and the user sets a new key password.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-2-passcode.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Create new passcode screen with a passcode field, a confirmation field and tips."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>24 · New passcode</b>A new passcode for the recovered wallet.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-3-face.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Face registration screen: a sample face inside a dotted circle, asking to fit the face in the circle."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>25 · Face</b>The face is registered again.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-4-blink.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="The same screen, dimmed, with a blink animation over the face."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>26 · Liveness</b>A blink proves it is a live face.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-5-processing.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="The circle filled with a pink and blue gradient while the app waits."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>27 · Processing</b>The face is processed.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-6-registered.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="A blue check mark inside a dotted circle with the text &quot;Registered&quot;."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>28 · Registered</b>The face is registered.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-rec-setup-7-success.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Recovery complete screen with confetti: 4 accounts succeeded (Bitcoin, Ethereum, Solana and BNB) and 2 failed (Base and a second Ethereum account), and an OK button."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>29 · Recovered</b>Recovery complete, with a report of which accounts came back and which did not.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">Crypto prices</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #1F1F23; --nb-bg: #303034;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-price-dark.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Ethereum price screen in the dark theme: 1,293,293 KRW, up 1.39%, a tooltip explaining the change is measured against 24 hours before the last update, a one-month line chart with a selected point, and a summary of the current, high and low price."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>30 · Prices, dark</b>Price history for each asset by day or month, with the current, high and low price. A tooltip explains what the change is measured against.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display is-light" style="--sb-bg: #FFFFFF; --nb-bg: #FFFFFF;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen"><img src="uniwaffle/ui-price-light.jpg" width="750" height="1468" loading="lazy" decoding="async" alt="Ethereum price screen in the light theme: 1,293,293 KRW, up 1.39%, 1 Day and 1 Month buttons with 1 Day selected, a line chart with a selected point, and a 24-hour summary of the current, high and low price."></div>
+     <div class="nb" aria-hidden="true"></div>
+   </div></div>
+   <figcaption><b>31 · Prices, light</b>The same screen in the light theme, on the one-day view.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">Requests and payments in chat</h3>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #000000; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Chat, requester's view, scrollable"><img src="uniwaffle/ui-chat-request.jpg" width="750" height="1448" loading="lazy" decoding="async" alt="A chat with a contact: the user's 'Transfer request' card asking for 100 USDT, then the contact's 'Transfer sent' card saying 100 USDT was sent, with a button to check the transaction status, and a message input bar."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-chat-request-input.jpg" width="750" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>32 · Request in chat</b>Ask a contact for 100 USDT in the secure chat. Their reply arrives as a card with a button to check the transfer.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #000000; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Chat, payer's view, scrollable"><img src="uniwaffle/ui-chat-pay.jpg" width="750" height="1560" loading="lazy" decoding="async" alt="The same exchange from the payer's side: the contact's 'Transfer request' card for 100 USDT with a blue Send button, then the user's 'Transfer sent' card confirming 100 USDT, with a button to check the transaction status."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-chat-pay-input.jpg" width="750" height="100" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>33 · Pay from chat</b>The payer's side: the request comes with a Send button, so the money moves without leaving the conversation.</figcaption>
+  </figure></li>
+ </ol>
+ <h3 class="screen-group">DeFi and WalletConnect transactions</h3>
+ <p class="screen-note">The DeFi tab lists Web3 services such as exchanges, staking and lending protocols. When the user opens one, it connects to UniWaffle through WalletConnect, an open protocol that links wallets to dApps. Every transaction the dApp wants comes back to the wallet, where the user checks it, picks a gas fee and signs. The dApp never touches the keys.</p>
+ <ol class="screen-row">
+  <li><figure>
+   <div class="device"><div class="display">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="DeFi tab, scrollable"><img src="uniwaffle/ui-home-3-defi.jpg" width="371" height="1872" loading="lazy" decoding="async" alt="The DeFi tab: a search bar for Web3 services, a hot tokens card with HEX, TEL, ENS and CRV gains, then Dex, Staking and Lending sections listing protocols such as 1inch, Curve, PancakeSwap, Uniswap, Aave, Yearn Finance, Compound and MakerDAO, and a More section with Derivatives, Aggregators and NFT marketplace filters."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-home-3-defi-tabs.jpg" width="371" height="50" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>34 · DeFi tab</b>Where it starts: a directory of Web3 services with trending tokens, then exchanges, staking and lending protocols, grouped by what they do.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #080809; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="app">
+       <div class="screen is-tall" tabindex="0" role="region" aria-label="Smart contract call, scrollable"><img src="uniwaffle/ui-wc-1-request.jpg" width="750" height="1648" loading="lazy" decoding="async" alt="A smart contract call sheet with a Reject link: send 0.33829 ETH, about 1,072,326 KRW, with the asset, amount, sending address and the requesting dApp, Uniswap at app.uniswap.org, marked with a warning. A red 'known security risk' box says several security vendors have flagged the domain as unsafe. Below it, the gas fee of 0.000921 ETH with a link to change it."></div>
+       <div class="tabbar"><img src="uniwaffle/ui-wc-1-request-action.jpg" width="750" height="138" loading="lazy" decoding="async" alt=""></div>
+     </div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>35 · Contract call</b>A dApp connected through WalletConnect asks the wallet to sign. The sheet shows what will be sent, to whom and for which site, warns when the site is on known threat lists, and keeps Send pinned at the bottom.</figcaption>
+  </figure></li>
+  <li><figure>
+   <div class="device"><div class="display" style="--sb-bg: #080809; --nb-bg: #313135;">
+     <div class="sb" aria-hidden="true"></div>
+     <div class="screen is-tall" tabindex="0" role="region" aria-label="Gas fee choice, scrollable"><img src="uniwaffle/ui-wc-2-gas.jpg" width="750" height="1532" loading="lazy" decoding="async" alt="A bottom sheet over the contract call titled 'Choose a gas fee': High, 0.071354 ETH, a fast but expensive bird; Medium, 0.02389 ETH, a cute cat; Low, 0.000921 ETH, a slow but cheap turtle. Below, tips for first-time senders about where the gas fee is taken from and how it affects speed."></div>
+     <div class="nb" aria-hidden="true"></div>
+     <span class="screen-hint mono" aria-hidden="true">Scroll ↓</span>
+   </div></div>
+   <figcaption><b>36 · Gas fee</b>Change gas opens a sheet with three speeds, a bird, a cat and a turtle, plus tips for anyone sending for the first time.</figcaption>
+  </figure></li>
+ </ol>
+</div></section>
+
 <section class="band" id="hard"><div class="wrap">
  <p class="kick">Hard parts</p>
  <h2>Problems that only show up on a live product</h2>
@@ -320,11 +724,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </ul></div>
  </div>
 </div></section>
+</main>
 
-<footer class="band"><div class="wrap">
- <span>UniWaffle · Kotlin · Jetpack Compose · Android</span>
- <span><a href="uniwaffle/Hagos_Alema_UniWaffle_Case_Study.pdf" target="_blank" rel="noopener">PDF case study</a> · <a href="https://play.google.com/store/apps/details?id=com.ltcware.uniwaffle" target="_blank" rel="noopener">Google Play</a></span>
-</div></footer>
+<nav class="case-next" aria-label="Next case study">
+  <div class="wrap">
+    <a class="next-link" href="ledgerly.html">
+      <span class="mono">Next case <span class="sep">/</span> 02 of 06</span>
+      <span class="next-title">Ledgerly <span class="arr" aria-hidden="true">→</span></span>
+      <span class="next-sub">A money manager that fills itself in</span>
+    </a>
+    <a class="all-work btn btn-line" href="../index.html#projects">All work</a>
+  </div>
+</nav>
 
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">HA</span>
+      <p>Hagos Alema<br><span class="mute">Senior Android Engineer, Seoul</span></p>
+    </div>
+    <div class="footer-end">
+      <p class="copyright mono">&copy; 2026 Hagos Alema</p>
+      <a href="#main" class="btn-scroll-top mono" aria-label="Back to top">Top ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
