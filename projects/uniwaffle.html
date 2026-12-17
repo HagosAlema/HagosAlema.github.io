@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Case study of UniWaffle: a multi-chain self-custody crypto wallet for Android with no seed phrase. Keys are split into secret shares bound to PIN, face, device and server. Architecture design and lead Android engineering by Hagos Alema.">
+<meta name="description" content="Case study of UniWaffle: a multi-chain self-custody crypto wallet for Android with no seed phrase. Keys are split into secret shares bound to passcode, face, device and server. Architecture design and lead Android engineering by Hagos Alema.">
 <link rel="alternate" hreflang="en" href="uniwaffle.html">
 <link rel="alternate" hreflang="ko" href="uniwaffle.ko.html">
 <link rel="alternate" hreflang="x-default" href="uniwaffle.html">
@@ -49,7 +49,7 @@
  <p class="case-mast mono"><span><span class="case-no">Case 01</span> <span class="sep">/</span> Android app <span class="sep">/</span> LTCware</span><span class="status"><i class="dot dot-live" aria-hidden="true"></i>Live on Google Play</span></p>
  <div>
   <h1>UniWaffle: a crypto wallet without a seed phrase</h1>
-  <p class="lede">A multi-chain self-custody wallet that never stores a private key in one piece. Each key is split into secret shares bound to the user's PIN, face, device and a server, so losing one factor can be recovered and stealing one is useless.</p>
+  <p class="lede">A multi-chain self-custody wallet that never stores a private key in one piece. Each key is split into secret shares bound to the user's passcode, face, device and a server, so losing one factor can be recovered and stealing one is useless.</p>
   <div class="meta">
    <div><span>Role</span><b>Android engineer: architecture designer and lead contributor</b></div>
    <div><span>Timeline</span><b>September 2022 to November 2026, v0.2 to v1.0.8</b></div>
@@ -62,7 +62,7 @@
   </div>
  </div>
  <div class="keyart">
-  <svg viewBox="0 0 520 500" role="img" aria-label="A private key is split on the device into four shares, PIN, face, device and server. Recovery shares are kept in Google Block Store, the cloud or a USB drive. The shares are combined on the device only to sign.">
+  <svg viewBox="0 0 520 500" role="img" aria-label="A private key is split on the device into four shares: passcode, face, device and server. Recovery shares are kept in Google Block Store, the cloud or a USB drive. The shares are combined on the device only to sign.">
    <defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
    <g font-family="Instrument Sans,system-ui,sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
     <rect x="160" y="14" width="200" height="56" rx="14" fill="none" stroke="currentColor" stroke-dasharray="5 5" stroke-opacity=".6"/>
@@ -78,7 +78,7 @@
     <g fill="none" stroke="currentColor" stroke-opacity=".6">
      <rect x="14" y="204" width="122" height="74" rx="12"/><rect x="139" y="204" width="122" height="74" rx="12"/><rect x="264" y="204" width="122" height="74" rx="12"/><rect x="389" y="204" width="122" height="74" rx="12"/>
     </g>
-    <text x="75" y="236" font-weight="600">PIN</text><text x="75" y="256" font-size="12" opacity=".7">you know it</text>
+    <text x="75" y="236" font-weight="600">Passcode</text><text x="75" y="256" font-size="12" opacity=".7">you know it</text>
     <text x="200" y="236" font-weight="600">Face</text><text x="200" y="256" font-size="12" opacity=".7">on-device liveness</text>
     <text x="325" y="236" font-weight="600">Device</text><text x="325" y="256" font-size="12" opacity=".7">you hold it</text>
     <text x="450" y="236" font-weight="600">Server</text><text x="450" y="256" font-size="12" opacity=".7">held server-side</text>
@@ -195,9 +195,9 @@
  <div class="cards">
   <div><h3>Multi-chain transaction engine</h3><p>Per-chain sign and transfer use cases behind one shared transfer base, for Bitcoin's UTXOs, Ethereum and Tron's secp256k1 and Solana and Sui's Ed25519. I refactored the send pipeline, added native Tron signing and co-built Sui and NFT support.</p><span class="tagline">Trust Wallet Core · Coroutines · Paging 3 · Room</span></div>
   <div><h3>Key management and recovery</h3><p>Main author of the key-management domain and the cold-storage feature: share creation, reset, single- and multi-share recovery, cloud recovery, and USB export and recovery on a USB mass-storage library with GPT support.</p><span class="tagline">Secret sharing · Android USB host · Hilt</span></div>
-  <div><h3>Smart Backup on Block Store</h3><p>Encrypted shares backed up to Google Block Store, with the cloud copy end-to-end encrypted. A background refresher rewrites the backup when the shares on the device change, and recovery runs through email and phone verification, a new PIN and face.</p><span class="tagline">Google Block Store · end-to-end encryption · Hilt</span></div>
+  <div><h3>Smart Backup on Block Store</h3><p>Encrypted shares backed up to Google Block Store, with the cloud copy end-to-end encrypted. A background refresher rewrites the backup when the shares on the device change, and recovery runs through email and phone verification, a new passcode and face.</p><span class="tagline">Google Block Store · end-to-end encryption · Hilt</span></div>
   <div><h3>On-device face liveness</h3><p>dlib through a C++ and JNI wrapper built with CMake. Randomized head-pose challenges with gesture animations and a 2-of-3 frame vote resist photos and replays.</p><span class="tagline">C++ · JNI · CMake · NDK · CameraX · ML Kit</span></div>
-  <div><h3>WalletConnect and One-Click Auth</h3><p>WalletConnect v2 pairing, sessions and signing requests, and the Sign-In with Ethereum approval flow, plus the in-app dApp browser. Requests wait until the PIN screen is cleared, and signing keys never travel through navigation routes.</p><span class="tagline">Reown WalletKit · SIWE (EIP-4361) · WebView</span></div>
+  <div><h3>WalletConnect and One-Click Auth</h3><p>WalletConnect v2 pairing, sessions and signing requests, and the Sign-In with Ethereum approval flow, plus the in-app dApp browser. Requests wait until the passcode screen is cleared, and signing keys never travel through navigation routes.</p><span class="tagline">Reown WalletKit · SIWE (EIP-4361) · WebView</span></div>
   <div><h3>Platform and release</h3><p>Navigation 3, AGP 9 and Gradle 9.6, 16 KB page-size support, Firebase App Check with Play Integrity, a Remote Config force update, and Bitbucket Pipelines with fastlane for signed releases up to v1.0.8.</p><span class="tagline">AGP 9 · NDK 29 · R8 · fastlane · Crashlytics</span></div>
  </div>
 </div></section>
@@ -248,7 +248,7 @@
    <h3>Native code and on-device ML</h3>
    <ul>
     <li><b>C++17, JNI, CMake, NDK 29</b><span>Native modules sit behind data-layer interfaces only.</span></li>
-    <li class="me"><b><span class="sr-only">Mine: </span>Threshold secret sharing</b><span>A C++ library splits and rebuilds the key from PIN, face, device and server shares. I built multi-share and cloud recovery on it.</span></li>
+    <li class="me"><b><span class="sr-only">Mine: </span>Threshold secret sharing</b><span>A C++ library splits and rebuilds the key from passcode, face, device and server shares. I built multi-share and cloud recovery on it.</span></li>
     <li class="me"><b><span class="sr-only">Mine: </span>dlib face recognition</b><span>A 128-number face descriptor and a small per-user network trained on the device. I cut the landmark model from about 100 MB to 9 MB, and added liveness challenges and a 2-of-3 frame vote.</span></li>
     <li><b>CameraX, ML Kit</b><span>Face detection and cropping, eye and head-pose checks, QR scanning.</span></li>
     <li class="me"><b><span class="sr-only">Mine: </span>USB mass storage</b><span>libaums brought into the repo (SCSI over USB, FAT32), with a GPT partition reader I added.</span></li>
@@ -270,7 +270,7 @@
     <li><b>javax.crypto</b><span>AES-CBC for stored shares; SHA-256, SHA-512 and HMAC-SHA512.</span></li>
     <li class="me"><b><span class="sr-only">Mine: </span>Google Block Store</b><span>Smart Backup, end-to-end encrypted and refreshed when the shares change.</span></li>
     <li class="me"><b><span class="sr-only">Mine: </span>App Check, Play Integrity</b><span>Backend requests carry proof that they come from the genuine app.</span></li>
-    <li><b>BiometricPrompt</b><span>Device unlock on the PIN, settings and main screens.</span></li>
+    <li><b>BiometricPrompt</b><span>Device unlock on the passcode, settings and main screens.</span></li>
     <li class="me"><b><span class="sr-only">Mine: </span>Remote Config, In-App Updates</b><span>A minimum-version gate that forces an update.</span></li>
    </ul>
   </div>
@@ -693,7 +693,7 @@
   <div><h3>Navigation 3 without a rewrite</h3><p><b>Problem</b>Moving a large app to Navigation 3 at once would freeze feature work and touch every screen.</p><p><b>Fix</b>A compatibility module that keeps the Navigation 2 API on top of Navigation 3, so screens moved to typed keys one at a time while releases kept shipping.</p></div>
   <div><h3>Face checks on mid-range phones</h3><p><b>Problem</b>The face model was large and slow, and a native failure could take down the whole app process.</p><p><b>Fix</b>Switch from dlib's 68-point to its 5-point landmark model to cut size and latency, and return native failures to Kotlin as recoverable errors.</p></div>
   <div><h3>A backup that goes stale</h3><p><b>Problem</b>After a share reset, the Block Store backup no longer matched the shares on the device, and comparing encrypted text can't tell whether the shares really changed.</p><p><b>Fix</b>A refresher that compares the shares themselves and rewrites the backup automatically, and only asks the user to back up again if that fails.</p></div>
-  <div><h3>Secrets in the wrong places</h3><p><b>Problem</b>Share values and decrypted backups could appear in debug logs, a signing key was passed through a navigation route, and WalletConnect requests could show above the PIN lock.</p><p><b>Fix</b>Remove secrets from logs and routes, lock the app after process death, and hold dApp requests until the user has unlocked.</p></div>
+  <div><h3>Secrets in the wrong places</h3><p><b>Problem</b>Share values and decrypted backups could appear in debug logs, a signing key was passed through a navigation route, and WalletConnect requests could show above the passcode lock.</p><p><b>Fix</b>Remove secrets from logs and routes, lock the app after process death, and hold dApp requests until the user has unlocked.</p></div>
   <div><h3>16 KB pages on Android 15</h3><p><b>Problem</b>Devices with 16 KB memory pages can't load native libraries aligned for 4 KB, and the app ships C++ for face recognition.</p><p><b>Fix</b>Rebuild the native face module with 16 KB-aligned libraries so it loads on these devices.</p></div>
  </div>
 </div></section>
@@ -705,7 +705,7 @@
  <div class="status">
   <div class="ok"><h3>Shipped</h3><ul>
    <li>Crypto, stablecoin and NFT accounts across 15 blockchains</li>
-   <li>Seedless keys: PIN, face, device and server shares</li>
+   <li>Seedless keys: passcode, face, device and server shares</li>
    <li>Recovery from Block Store, the cloud, a USB drive or a mnemonic</li>
    <li>WalletConnect v2, One-Click Auth and a dApp browser</li>
    <li>Secure chat backed by Firestore</li>
