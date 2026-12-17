@@ -213,11 +213,11 @@
  <p class="lede" style="margin-top:18px">The repo keeps a log of 52 decisions. These shaped the product most.</p>
  <div class="cards">
   <div><h3>Money is an integer, never a float</h3><p>Every amount is a Long of minor units. KRW and JPY have no decimals and USD has two, so floats would drift. Foreign transactions store both the original and the converted amount.</p></div>
-  <div><h3>No SMS permission</h3><p>READ_SMS needs a Play policy exemption a budgeting app is unlikely to get. Reading the Messages app's notification gets the same text with a narrower permission.</p><small>Decision #7</small></div>
-  <div><h3>Automation fills an Inbox, not the ledger</h3><p>Parsers can be wrong, so a capture waits for one tap. Duplicates are the same amount and direction within 10 minutes, unless the two messages name different merchants.</p><small>Decision #34</small></div>
-  <div><h3>Tracking first, budgeting when you're ready</h3><p>Zero-based budgeting is opt-in and off by default, so the app is useful from day one without learning a method.</p><small>Decision #28</small></div>
-  <div><h3>The lock screen covers the app</h3><p>Replacing the screen on re-lock lost half-typed transactions and pending camera results. Covering it keeps them, while blocking Back and hiding the UI from accessibility.</p><small>Decision #29</small></div>
-  <div><h3>Analytics never see money</h3><p>Events carry screen and feature names only, never amounts, names, memos or message text, and can be turned off. Android's automatic cloud backup is off; backups are encrypted and user-placed.</p><small>Decisions #27, #50</small></div>
+  <div><h3>No SMS permission</h3><p>READ_SMS needs a Play policy exemption a budgeting app is unlikely to get. Reading the Messages app's notification gets the same text with a narrower permission.</p></div>
+  <div><h3>Automation fills an Inbox, not the ledger</h3><p>Parsers can be wrong, so a capture waits for one tap. Duplicates are the same amount and direction within 10 minutes, unless the two messages name different merchants.</p></div>
+  <div><h3>Tracking first, budgeting when you're ready</h3><p>Zero-based budgeting is opt-in and off by default, so the app is useful from day one without learning a method.</p></div>
+  <div><h3>The lock screen covers the app</h3><p>Replacing the screen on re-lock lost half-typed transactions and pending camera results. Covering it keeps them, while blocking Back and hiding the UI from accessibility.</p></div>
+  <div><h3>Analytics never see money</h3><p>Events carry screen and feature names only, never amounts, names, memos or message text, and can be turned off. Android's automatic cloud backup is off; backups are encrypted and user-placed.</p></div>
  </div>
 </div></section>
 
